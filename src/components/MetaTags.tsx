@@ -1,0 +1,106 @@
+import { useEffect } from 'react';
+import { ENV } from '../utils/env';
+
+const metadata = {
+  title: "Shlok Ramteke - Portfolio",
+  description:
+    "Welcome to my personal portfolio! I am a passionate developer showcasing my projects, skills, and experiences. Created with v0.",
+  applicationName: "Shlok Ramteke Portfolio",
+  keywords: [
+    "Shlok Ramteke",
+    "Portfolio",
+    "Developer",
+    "Projects",
+    "Skills",
+    "Experiences",
+    "Web Development",
+    "Software Engineer",
+  ],
+  author: "Shlok Ramteke",
+  creator: "Shlok Ramteke",
+  publisher: "Shlok Ramteke",
+};
+
+export function MetaTags() {
+  useEffect(() => {
+    const websiteUrl = ENV.WEBSITE_URL || '';
+    
+    // Update document title
+    document.title = metadata.title;
+
+    // Helper function to set or create meta tag
+    const setMetaTag = (name: string, content: string, attribute: string = 'name') => {
+      let meta = document.querySelector(`meta[${attribute}="${name}"]`);
+      if (!meta) {
+        meta = document.createElement('meta');
+        meta.setAttribute(attribute, name);
+        document.head.appendChild(meta);
+      }
+      meta.setAttribute('content', content);
+    };
+
+    // Basic meta tags
+    setMetaTag('description', metadata.description);
+    setMetaTag('application-name', metadata.applicationName);
+    setMetaTag('keywords', metadata.keywords.join(', '));
+    setMetaTag('author', metadata.author);
+    setMetaTag('creator', metadata.creator);
+    setMetaTag('publisher', metadata.publisher);
+    setMetaTag('referrer', 'origin-when-cross-origin');
+
+    // Format detection
+    setMetaTag('format-detection', 'email=no, address=no, telephone=no');
+
+    // Google Site Verification
+    if (ENV.GOOGLE_SITE_VERIFICATION) {
+      setMetaTag('google-site-verification', ENV.GOOGLE_SITE_VERIFICATION);
+    }
+
+    // Robots
+    setMetaTag('robots', 'index, follow, nocache');
+    setMetaTag('googlebot', 'index, follow, noimageindex, max-video-preview:-1, max-image-preview:large, max-snippet:-1');
+
+    // Open Graph tags
+    if (websiteUrl) {
+      setMetaTag('og:type', 'website', 'property');
+      setMetaTag('og:url', websiteUrl, 'property');
+      setMetaTag('og:title', metadata.title, 'property');
+      setMetaTag('og:description', metadata.description, 'property');
+      setMetaTag('og:site_name', metadata.applicationName, 'property');
+      setMetaTag('og:locale', 'en_US', 'property');
+      setMetaTag('og:image', `${websiteUrl}/photo.jpeg`, 'property');
+      setMetaTag('og:image:width', '1200', 'property');
+      setMetaTag('og:image:height', '630', 'property');
+      setMetaTag('og:image:alt', metadata.title, 'property');
+    }
+
+    // Twitter Card tags
+    setMetaTag('twitter:card', 'summary_large_image', 'name');
+    setMetaTag('twitter:title', metadata.title, 'name');
+    setMetaTag('twitter:description', metadata.description, 'name');
+    if (websiteUrl) {
+      setMetaTag('twitter:url', websiteUrl, 'name');
+      setMetaTag('twitter:image', `${websiteUrl}/photo.png`, 'name');
+    }
+
+    // Icons
+    const setLinkTag = (rel: string, href: string, sizes?: string) => {
+      let link = document.querySelector(`link[rel="${rel}"]`);
+      if (!link) {
+        link = document.createElement('link');
+        link.setAttribute('rel', rel);
+        document.head.appendChild(link);
+      }
+      link.setAttribute('href', href);
+      if (sizes) {
+        link.setAttribute('sizes', sizes);
+      }
+    };
+
+    setLinkTag('icon', '/favicon.ico');
+    setLinkTag('shortcut icon', '/favicon.ico');
+    setLinkTag('apple-touch-icon', '/favicon.ico');
+  }, []);
+
+  return null;
+}
