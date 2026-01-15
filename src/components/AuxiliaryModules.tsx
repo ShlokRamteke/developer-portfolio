@@ -30,10 +30,6 @@ const MODULES: Module[] = [
         title: 'Departmental Postgraduate Representative',
         description: 'Material Science Center, IIT Kharagpur (Aug 2023 - July 2024)',
       },
-      {
-        title: 'Team Lead',
-        description: 'Led engineering team at Pepper Square through agile cycles, architecture discussions, and code reviews',
-      },
     ],
   },
   {
@@ -41,11 +37,11 @@ const MODULES: Module[] = [
     items: [
       {
         title: 'AI & LLM Systems',
-        description: 'Built AI-driven systems with FAISS, ChromaDB, multi-agent RAG workflows, and LLM-powered chatbots',
+        description: 'Built AI-driven systems with FAISS, ChromaDB, multi-agent RAG workflows, and LLM-powered chatbots. Experience with transformer architectures, fine-tuning models, vector embeddings, semantic search, and production deployment of AI applications',
       },
       {
         title: 'Full-Stack Development',
-        description: 'Expert in MERN stack, NestJS, microservices architecture, and enterprise payment integrations',
+        description: 'Expert in MERN stack, NestJS, system architecture, and enterprise payment integrations',
       },
     ],
   },
