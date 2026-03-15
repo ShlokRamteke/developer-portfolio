@@ -18,4 +18,10 @@ export const ENV = {
   
   // Website
   WEBSITE_URL: env.VITE_WEBSITE_URL || '',
+
+  // Analytics
+  GA_MEASUREMENT_ID: env.VITE_GA_MEASUREMENT_ID || '',
+
+  // Session Recording / Clarity
+  CLARITY_ID: env.VITE_CLARITY_ID || '',
 };
