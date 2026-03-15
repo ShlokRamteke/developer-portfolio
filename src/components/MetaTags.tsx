@@ -65,7 +65,7 @@ export function MetaTags() {
     setMetaTag('author', metadata.author);
     setMetaTag('creator', metadata.creator);
     setMetaTag('publisher', metadata.publisher);
-    setMetaTag('referrer', 'origin-when-cross-origin');
+    setMetaTag('referrer', 'strict-origin-when-cross-origin');
 
     // Format detection
     setMetaTag('format-detection', 'email=no, address=no, telephone=no');
@@ -81,6 +81,7 @@ export function MetaTags() {
       if (!document.querySelector(`script[src*="googletagmanager.com/gtag/js?id=${gaId}"]`)) {
         const script = document.createElement('script');
         script.async = true;
+        script.referrerPolicy = 'strict-origin-when-cross-origin';
         script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
         document.head.appendChild(script);
       }
@@ -94,7 +95,7 @@ export function MetaTags() {
       gtag('config', gaId);
     }
 
-    // Microsoft Clarity
+    // Microsoft Clarity — no-referrer often needed when Clarity is blocked by extensions or strict referrer policies
     if (clarityId && !(window as any).clarity) {
       const script = document.createElement('script');
       script.type = 'text/javascript';
