@@ -11,7 +11,7 @@ export function SystemHeader() {
   const [displayedText, setDisplayedText] = useState("");
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
   const fullText =
-    "I specialize in building scalable, responsive, and user-friendly web applications using modern technologies like Next.js, React, Node.js, and Tailwind CSS.";
+    "Software Engineer in India building fast, reliable web apps with React, Next.js, Node.js, and TypeScript — often with AI in the mix (RAG, LLMs, and data-heavy products).";
 
   useEffect(() => {
     const timer = setTimeout(() => setStatus("running"), 1000);

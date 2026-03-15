@@ -2,19 +2,36 @@ import { useEffect } from 'react';
 import { ENV } from '../utils/env';
 
 const metadata = {
-  title: "Shlok Ramteke - Portfolio",
+  title: "Shlok Ramteke | Software Engineer  | React & Next.js Developer",
   description:
-    "Welcome to my personal portfolio! I am a passionate developer showcasing my projects, skills, and experiences. Created with v0.",
+    "Software Engineer  in India building fast, reliable web apps with React, Next.js, Node.js and TypeScript. I work on AI-powered products, RAG systems, and full‑stack platforms that ship to production.",
   applicationName: "Shlok Ramteke Portfolio",
   keywords: [
+    // Branded
     "Shlok Ramteke",
-    "Portfolio",
-    "Developer",
-    "Projects",
-    "Skills",
-    "Experiences",
-    "Web Development",
-    "Software Engineer",
+    "Shlok Ramteke portfolio",
+    "shlok-ramteke",
+    // Role / seniority
+    "Software Engineer II",
+    "senior frontend engineer",
+    "full stack engineer",
+    // Location + role
+    "software engineer Bengaluru",
+    "React developer Bengaluru",
+    "Next.js developer Bengaluru",
+    // Tech stack
+    "React developer",
+    "Next.js developer",
+    "Node.js developer",
+    "TypeScript developer",
+    "MERN stack developer",
+    "full stack JavaScript developer",
+    // Domain / work type
+    "AI powered applications",
+    "RAG systems developer",
+    "LLM applications developer",
+    "SaaS product engineer",
+    "web application developer",
   ],
   author: "Shlok Ramteke",
   creator: "Shlok Ramteke",

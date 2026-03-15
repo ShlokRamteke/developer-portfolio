@@ -18,7 +18,7 @@ interface Service {
 const SERVICES: Service[] = [
   {
     name: 'Budget Beam',
-    description: 'Personal Finance Tracker - Engineered a performant expense tracker with 30% faster data retrieval using Drizzle ORM. Implemented Clerk authentication, advanced budgeting features, and financial dashboard.',
+    description: 'Personal finance tracker built with Next.js — engineered a fast expense tracker with 30% faster data retrieval using Drizzle ORM, with Clerk auth, smart budgeting features, and a clean financial dashboard.',
     stack: ['Next.js', 'Drizzle ORM', 'Clerk', 'PostgreSQL', 'Tailwind CSS'],
     status: 'live',
     image: '/budgetBeam.png',
@@ -29,7 +29,7 @@ const SERVICES: Service[] = [
   },
   {
     name: 'FormInsight',
-    description: 'Form Data Analysis Tool - Built an AI-powered RAG system using Google\'s Gemini and embeddings to analyze form responses dynamically. Developed a full-stack app (React + Node.js) for storing and processing form data with context-aware search.',
+    description: 'AI form analytics tool — an AI-powered RAG system using Google\'s Gemini and embeddings to analyse form responses. Full‑stack React + Node.js app that stores data and lets you run context‑aware searches over it.',
     stack: ['React', 'Node.js', 'Express.js', 'RAG', 'Gemini', 'LLM'],
     status: 'live',
     image: '/formInsight.png',
@@ -40,7 +40,7 @@ const SERVICES: Service[] = [
   },
   {
     name: 'ConvertZone',
-    description: 'Media Conversion Application - Created a browser-based tool for converting 15+ video/image formats with no server uploads needed. Enabled media conversion entirely on the user\'s browser, ensuring fast, secure, and private processing.',
+    description: 'Media conversion app in Next.js — converts 15+ video/image formats directly in the browser with no uploads, keeping things fast, secure, and private.',
     stack: ['Next.js', 'FFMPEG', 'React'],
     status: 'live',
     image: '/convert-zone.png',
@@ -51,7 +51,7 @@ const SERVICES: Service[] = [
   },
   {
     name: 'The Inkling',
-    description: 'A Full-Stack Blog Application - Modern blogging platform with rich text editing, comments, and user authentication. Built with Next.js and MongoDB for a seamless content management experience.',
+    description: 'Full‑stack blog built with Next.js and MongoDB — modern editor, comments, and auth wrapped in a simple content management flow.',
     stack: ['Next.js', 'React', 'MongoDB', 'Node.js'],
     status: 'live',
     image: '/inkling.png',
@@ -62,7 +62,7 @@ const SERVICES: Service[] = [
   },
   {
     name: 'Game Manager',
-    description: 'A Game Library Manager - Organize and manage your game collection with detailed information and tracking. Built with React and modern state management for a smooth user experience.',
+    description: 'Game library manager in React — organise and track a game collection with a smooth UI and simple filters.',
     stack: ['React', 'Node.js', 'Tailwind CSS'],
     status: 'live',
     image: '/game-library.png',
