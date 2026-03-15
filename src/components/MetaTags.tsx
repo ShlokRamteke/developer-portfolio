@@ -24,6 +24,8 @@ const metadata = {
 export function MetaTags() {
   useEffect(() => {
     const websiteUrl = ENV.WEBSITE_URL || '';
+    const gaId = ENV.GA_MEASUREMENT_ID;
+     const clarityId = ENV.CLARITY_ID;
     
     // Update document title
     document.title = metadata.title;
@@ -54,6 +56,40 @@ export function MetaTags() {
     // Google Site Verification
     if (ENV.GOOGLE_SITE_VERIFICATION) {
       setMetaTag('google-site-verification', ENV.GOOGLE_SITE_VERIFICATION);
+    }
+
+    // Google Analytics (gtag)
+    if (gaId) {
+      // Load gtag script if not already present
+      if (!document.querySelector(`script[src*="googletagmanager.com/gtag/js?id=${gaId}"]`)) {
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+        document.head.appendChild(script);
+      }
+
+      // Initialize dataLayer and gtag
+      (window as any).dataLayer = (window as any).dataLayer || [];
+      function gtag(...args: any[]) {
+        (window as any).dataLayer.push(args);
+      }
+      gtag('js', new Date());
+      gtag('config', gaId);
+    }
+
+    // Microsoft Clarity
+    if (clarityId && !(window as any).clarity) {
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.async = true;
+      script.innerHTML = `
+        (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "${clarityId}");
+      `;
+      document.head.appendChild(script);
     }
 
     // Robots

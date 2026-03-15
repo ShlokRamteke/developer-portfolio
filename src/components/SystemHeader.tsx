@@ -201,7 +201,7 @@ export function SystemHeader() {
                 animate={{ x: 0, opacity: 1 }}
                 transition={{ delay: 0.4 }}
               >
-                ROLE: MERN Stack Developer
+                ROLE: Software Engineer II
               </motion.div>
               <motion.div
                 initial={{ x: -20, opacity: 0 }}
@@ -289,7 +289,7 @@ function SystemButton({
   variant = "primary",
 }: {
   href: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
   variant?: "primary" | "secondary";
 }) {
   const [isHovered, setIsHovered] = useState(false);

@@ -18,7 +18,7 @@ export default function App() {
       <SystemHeader />
       {/* <AtAGlance /> */}
       <Capabilities />
-      {/* <ExecutionLog /> */}
+      <ExecutionLog />
       <AuxiliaryModules />
       <RunningServices />
       

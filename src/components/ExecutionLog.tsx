@@ -5,31 +5,31 @@ interface LogEntry {
   timestamp: string;
   company: string;
   role: string;
-  duration: string;
+  duration?: string;
   outcomes: string[];
 }
 
 const EXECUTION_LOG: LogEntry[] = [
   {
-    timestamp: '2024-Present',
+    timestamp: 'Sep 2024 — Jan 2026',
     company: 'Pepper Square',
-    role: 'MERN Stack Developer',
-    duration: 'Ongoing',
+    role: 'Software Engineer II',
+    // duration: '1 yr 5 mos',
     outcomes: [
-      'Architected and developed AI-driven systems using FAISS, ChromaDB, and multi-agent RAG workflows for large-scale semantic search and domain-specific analysis',
-      'Built LLM-powered chatbots handling large document volumes through optimized chunking, context routing, and multi-agent coordination',
-      'Spearheaded migration of core backend services from .NET to NestJS, improving development velocity and performance',
-      'Created scalable frontend systems using React, Next.js, Zustand, and Redux with atomic design principles',
-      'Integrated secure enterprise payment gateways (Billdesk, CCavenue) for apps with 10,000+ monthly users',
-      'Independently built end-to-end products from architecture to production deployment',
-      'Led engineering team through agile cycles, driving architecture discussions and code reviews',
+      'Built AI stuff that actually searches through heaps of data—RAG, embeddings, a few agents talking to each other. It worked.',
+      'Made chatbots that answer from real docs instead of making stuff up. Took a lot of tuning but got there.',
+      'Built and shipped a full product myself—from “what are we building” to “it’s live.” Architecture, code, deploys, the lot.',
+      'Moved our main backend off from one legacy technology to another new one. Messy at first but the codebase is way easier to work in now.',
+      'Put together the frontend in React/Next with a proper component system so we weren’t copy-pasting everything.',
+      'Hooked up payments  for apps that had a decent chunk of users. Callbacks and edge cases were fun.',
+      'Helped run the team—design discussions, reviews, breaking work into sprints so we actually finished things.',
     ],
   },
 ];
 
 export function ExecutionLog() {
   return (
-    <section className="border-b border-[#1a1a1a] px-6 py-20 md:px-12 lg:px-20">
+    <section id="experience" className="border-b border-[#1a1a1a] px-6 py-20 md:px-12 lg:px-20">
       <div className="mx-auto max-w-6xl">
         <div className="mb-12">
           <motion.h2
@@ -38,7 +38,7 @@ export function ExecutionLog() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            Execution Log
+            Experience
           </motion.h2>
           <motion.div
             className="h-[1px] bg-[#00e6ff]"
