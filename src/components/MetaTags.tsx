@@ -77,21 +77,42 @@ export function MetaTags() {
 
     // Google Analytics (gtag)
     if (gaId) {
-      // Load gtag script if not already present
-      if (!document.querySelector(`script[src*="googletagmanager.com/gtag/js?id=${gaId}"]`)) {
+      const w = window as any;
+      const isDevHost =
+        window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+      w.dataLayer = w.dataLayer || [];
+      w.gtag =
+        w.gtag ||
+        function (...args: any[]) {
+          w.dataLayer.push(args);
+        };
+
+      const initializeGa = () => {
+        w.gtag('js', new Date());
+        w.gtag('config', gaId, {
+          page_path: window.location.pathname + window.location.search,
+          debug_mode: isDevHost,
+        });
+        w.gtag('event', 'page_view', {
+          page_title: document.title,
+          page_location: window.location.href,
+          page_path: window.location.pathname + window.location.search,
+        });
+      };
+
+      const existingGaScript = document.querySelector(
+        `script[src*="googletagmanager.com/gtag/js?id=${gaId}"]`
+      ) as HTMLScriptElement | null;
+
+      if (!existingGaScript) {
         const script = document.createElement('script');
         script.async = true;
         script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+        script.onload = initializeGa;
         document.head.appendChild(script);
+      } else {
+        initializeGa();
       }
-
-      // Initialize dataLayer and gtag
-      (window as any).dataLayer = (window as any).dataLayer || [];
-      function gtag(...args: any[]) {
-        (window as any).dataLayer.push(args);
-      }
-      gtag('js', new Date());
-      gtag('config', gaId);
     }
 
     // Microsoft Clarity — no-referrer often needed when Clarity is blocked by extensions or strict referrer policies
