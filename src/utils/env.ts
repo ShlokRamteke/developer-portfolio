@@ -7,7 +7,7 @@ export const ENV = {
   ACCESS_KEY_FORM: env.VITE_ACCESS_KEY_FORM || '',
   
   // Google Verification
-  GOOGLE_SITE_VERIFICATION: env.GOOGLE_SITE_VERIFICATION || '',
+  GOOGLE_SITE_VERIFICATION: env.VITE_GOOGLE_SITE_VERIFICATION || '',
   
   // Contact
   EMAIL_ID: env.VITE_EMAIL_ID || '',
