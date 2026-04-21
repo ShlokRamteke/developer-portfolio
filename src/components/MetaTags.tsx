@@ -75,9 +75,12 @@ export function MetaTags() {
       setMetaTag('google-site-verification', ENV.GOOGLE_SITE_VERIFICATION);
     }
 
+    let removeGaListeners: (() => void) | undefined;
+
     // Google Analytics (gtag)
     if (gaId) {
       const w = window as any;
+      const normalizedGaId = gaId.trim();
       const isDevHost =
         window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
       w.dataLayer = w.dataLayer || [];
@@ -87,12 +90,7 @@ export function MetaTags() {
           w.dataLayer.push(args);
         };
 
-      const initializeGa = () => {
-        w.gtag('js', new Date());
-        w.gtag('config', gaId, {
-          page_path: window.location.pathname + window.location.search,
-          debug_mode: isDevHost,
-        });
+      const trackPageView = () => {
         w.gtag('event', 'page_view', {
           page_title: document.title,
           page_location: window.location.href,
@@ -100,19 +98,63 @@ export function MetaTags() {
         });
       };
 
+      const initializeGa = () => {
+        if (w.__portfolioGaInitializedId === normalizedGaId) return;
+        w.gtag('js', new Date());
+        w.gtag('config', normalizedGaId, {
+          debug_mode: isDevHost,
+          send_page_view: false,
+        });
+        w.__portfolioGaInitializedId = normalizedGaId;
+        trackPageView();
+      };
+
+      const bindSpaNavigationTracking = () => {
+        const originalPushState = history.pushState;
+        const originalReplaceState = history.replaceState;
+
+        const onNavigation = () => {
+          trackPageView();
+        };
+
+        history.pushState = function (...args) {
+          const result = originalPushState.apply(this, args as any);
+          onNavigation();
+          return result;
+        };
+
+        history.replaceState = function (...args) {
+          const result = originalReplaceState.apply(this, args as any);
+          onNavigation();
+          return result;
+        };
+
+        window.addEventListener('popstate', onNavigation);
+        window.addEventListener('hashchange', onNavigation);
+
+        removeGaListeners = () => {
+          history.pushState = originalPushState;
+          history.replaceState = originalReplaceState;
+          window.removeEventListener('popstate', onNavigation);
+          window.removeEventListener('hashchange', onNavigation);
+        };
+      };
+
       const existingGaScript = document.querySelector(
-        `script[src*="googletagmanager.com/gtag/js?id=${gaId}"]`
+        `script[src*="googletagmanager.com/gtag/js?id=${normalizedGaId}"]`
       ) as HTMLScriptElement | null;
 
       if (!existingGaScript) {
         const script = document.createElement('script');
         script.async = true;
-        script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${normalizedGaId}`;
         script.onload = initializeGa;
         document.head.appendChild(script);
       } else {
         initializeGa();
       }
+
+      bindSpaNavigationTracking();
     }
 
     // Microsoft Clarity — no-referrer often needed when Clarity is blocked by extensions or strict referrer policies
@@ -174,6 +216,12 @@ export function MetaTags() {
     setLinkTag('icon', '/favicon.ico');
     setLinkTag('shortcut icon', '/favicon.ico');
     setLinkTag('apple-touch-icon', '/favicon.ico');
+
+    return () => {
+      if (removeGaListeners) {
+        removeGaListeners();
+      }
+    };
   }, []);
 
   return null;
