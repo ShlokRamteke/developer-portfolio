@@ -41,7 +41,10 @@ export function SystemHeader() {
   }, []);
 
   return (
-    <section className="relative border-b border-[#1a1a1a] px-6 py-20 md:px-12 lg:px-20 overflow-hidden">
+    <section
+      id="hero"
+      className="relative border-b border-[#1a1a1a] px-6 py-20 md:px-12 lg:px-20 overflow-hidden"
+    >
       {/* Animated gradient mesh background */}
       <div className="absolute inset-0 overflow-hidden">
         {/* Gradient orbs */}

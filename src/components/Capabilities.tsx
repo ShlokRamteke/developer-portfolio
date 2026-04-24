@@ -112,9 +112,9 @@ const CAPABILITIES: ModuleGroup[] = [
 
 export function Capabilities() {
   return (
-    <section className="border-b border-[#1a1a1a] px-6 py-20 md:px-12 lg:px-20">
+    <section id="capabilities" className="border-b border-[#1a1a1a] px-6 py-20 md:px-12 lg:px-20">
       <div className="mx-auto max-w-6xl">
-        <SectionHeader>Capabilities</SectionHeader>
+        <SectionHeader title="Capabilities" />
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {CAPABILITIES.map((group, index) => (
@@ -294,7 +294,7 @@ function ModuleItem({ module, isHighlighted }: { module: Module; isHighlighted?:
   );
 }
 
-function SectionHeader({ children }: { children: React.ReactNode }) {
+function SectionHeader({ title }: { title: string }) {
   return (
     <div className="mb-12">
       <motion.h2 
@@ -303,7 +303,7 @@ function SectionHeader({ children }: { children: React.ReactNode }) {
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
       >
-        {children}
+        {title}
       </motion.h2>
       <motion.div 
         className="h-[1px] bg-[#00e6ff]"
