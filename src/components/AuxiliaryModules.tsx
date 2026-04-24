@@ -49,7 +49,7 @@ const MODULES: Module[] = [
 
 export function AuxiliaryModules() {
   return (
-    <section className="border-b border-[#1a1a1a] px-6 py-20 md:px-12 lg:px-20">
+    <section id="auxiliary-modules" className="border-b border-[#1a1a1a] px-6 py-20 md:px-12 lg:px-20">
       <div className="mx-auto max-w-6xl">
         <div className="mb-12">
           <motion.h2
