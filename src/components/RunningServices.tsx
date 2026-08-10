@@ -24,7 +24,7 @@ const SERVICES: Service[] = [
     image: '/budgetBeam.png',
     links: {
       demo: 'https://budget-beam-buddy.vercel.app/',
-      code: 'https://github.com/shlok-ramteke/budget-beam',
+      code: 'https://github.com/ShlokRamteke/Budget-Beam',
     },
   },
   {
@@ -35,7 +35,7 @@ const SERVICES: Service[] = [
     image: '/formInsight.png',
     links: {
       demo: 'https://rag-forms.vercel.app/',
-      code: 'https://github.com/shlok-ramteke/forminsight',
+      code: 'https://github.com/ShlokRamteke/rag_forms',
     },
   },
   {
@@ -46,7 +46,7 @@ const SERVICES: Service[] = [
     image: '/convert-zone.png',
     links: {
       demo: 'https://convertzone.vercel.app/',
-      code: 'https://github.com/shlok-ramteke/convertzone',
+      code: 'https://github.com/ShlokRamteke/convert-zone',
     },
   },
   {
@@ -57,7 +57,7 @@ const SERVICES: Service[] = [
     image: '/inkling.png',
     links: {
       demo: 'https://inklings-tech.netlify.app/',
-      code: 'https://github.com/shlok-ramteke/the-inkling',
+      code: 'https://github.com/ShlokRamteke/the-inkling',
     },
   },
   {
@@ -68,7 +68,7 @@ const SERVICES: Service[] = [
     image: '/game-library.png',
     links: {
       demo: 'https://mygamemanager.netlify.app/',
-      code: 'https://github.com/shlok-ramteke/game-manager',
+      code: 'https://github.com/ShlokRamteke/game-manger',
     },
   },
 ];
