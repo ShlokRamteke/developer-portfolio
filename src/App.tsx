@@ -9,8 +9,11 @@ import { Contact } from './components/Contact';
 import { SystemFooter } from './components/SystemFooter';
 import { ScrollProgress } from './components/ScrollProgress';
 import { MetaTags } from './components/MetaTags';
+import { startVisitorTracking } from './utils/visitorTracking';
 
 export default function App() {
+  useEffect(() => startVisitorTracking(), []);
+
   useEffect(() => {
     const w = window as Window & {
       gtag?: (...args: unknown[]) => void;
