@@ -34,7 +34,7 @@ const SERVICES: Service[] = [
     status: 'live',
     image: '/convertzone.png',
     links: {
-      demo: 'https://convert-zone.vercel.app',
+      demo: 'https://convertzone.vercel.app/',
       code: 'https://github.com/ShlokRamteke/convert-zone',
     },
   },

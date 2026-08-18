@@ -86,12 +86,12 @@ export function SystemFooter() {
             <motion.div
               whileHover={{ color: '#00e6ff' }}
             >
-              <span className="text-[#888]">BUILD:</span> 2026.01.01
+              <span className="text-[#888]">BUILD:</span> 2026.08.18
             </motion.div>
             <motion.div
               whileHover={{ color: '#00e6ff' }}
             >
-              <span className="text-[#888]">VERSION:</span> 1.0.23
+              <span className="text-[#888]">VERSION:</span> 1.1.0
             </motion.div>
             <motion.div
               whileHover={{ color: '#00e6ff' }}
