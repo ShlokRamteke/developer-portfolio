@@ -11,7 +11,7 @@ export function SystemHeader() {
   const [displayedText, setDisplayedText] = useState("");
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
   const fullText =
-    "Software Engineer in India building fast, reliable web apps with React, Next.js, Node.js, and TypeScript — often with AI in the mix (RAG, LLMs, and data-heavy products).";
+    "Agentic AI Engineer in India building autonomous multi-agent systems, advanced RAG architectures, LLM reasoning loops, and production AI platforms.";
 
   useEffect(() => {
     const timer = setTimeout(() => setStatus("running"), 1000);
@@ -204,7 +204,7 @@ export function SystemHeader() {
                 animate={{ x: 0, opacity: 1 }}
                 transition={{ delay: 0.4 }}
               >
-                ROLE: Software Engineer II
+                ROLE: Agentic AI Engineer
               </motion.div>
               <motion.div
                 initial={{ x: -20, opacity: 0 }}
@@ -246,7 +246,7 @@ export function SystemHeader() {
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.9 }}
             >
-              <SystemButton href="#services">View Projects</SystemButton>
+              <SystemButton href="#services">Explore AI Systems</SystemButton>
               <SystemButton
                 href={ENV.GITHUB_PROFILE_URL || "https://github.com/shlok-ramteke"}
                 variant="secondary"
