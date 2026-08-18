@@ -2,36 +2,42 @@ import { useEffect } from 'react';
 import { ENV } from '../utils/env';
 
 const metadata = {
-  title: "Shlok Ramteke | Software Engineer  | React & Next.js Developer",
+  title: "Shlok Ramteke | Agentic AI Engineer | Multi-Agent Systems & RAG",
   description:
-    "Software Engineer  in India building fast, reliable web apps with React, Next.js, Node.js and TypeScript. I work on AI-powered products, RAG systems, and full‑stack platforms that ship to production.",
-  applicationName: "Shlok Ramteke Portfolio",
+    "Agentic AI Engineer in India building autonomous multi-agent systems, advanced RAG architectures, LLM reasoning loops, and production AI platforms.",
+  applicationName: "Shlok Ramteke - Agentic AI Engineer",
   keywords: [
     // Branded
     "Shlok Ramteke",
     "Shlok Ramteke portfolio",
     "shlok-ramteke",
-    // Role / seniority
-    "Software Engineer II",
-    "senior frontend engineer",
-    "full stack engineer",
-    // Location + role
-    "software engineer Bengaluru",
-    "React developer Bengaluru",
-    "Next.js developer Bengaluru",
-    // Tech stack
+    // Core Role
+    "Agentic AI Engineer",
+    "AI Agent Developer",
+    "Multi-Agent Systems Engineer",
+    "Autonomous Agents Developer",
+    "AI Engineer",
+    "AI Engineer Bengaluru",
+    "Full Stack AI Engineer",
+    // AI / LLM Tech Stack
+    "LangGraph",
+    "LangChain",
+    "RAG systems developer",
+    "Advanced RAG",
+    "LLM applications developer",
+    "GenAI engineer",
+    "Vector Databases",
+    "Pinecone",
+    "ChromaDB",
+    "pgvector",
+    "AI Agents orchestration",
+    // Full Stack & Systems
     "React developer",
     "Next.js developer",
     "Node.js developer",
     "TypeScript developer",
-    "MERN stack developer",
-    "full stack JavaScript developer",
-    // Domain / work type
-    "AI powered applications",
-    "RAG systems developer",
-    "LLM applications developer",
-    "SaaS product engineer",
-    "web application developer",
+    "Python AI developer",
+    "WebAssembly AI",
   ],
   author: "Shlok Ramteke",
   creator: "Shlok Ramteke",
@@ -184,7 +190,7 @@ export function MetaTags() {
       setMetaTag('og:description', metadata.description, 'property');
       setMetaTag('og:site_name', metadata.applicationName, 'property');
       setMetaTag('og:locale', 'en_US', 'property');
-      setMetaTag('og:image', `${websiteUrl}/photo.jpeg`, 'property');
+      setMetaTag('og:image', `${websiteUrl}/og-image.png`, 'property');
       setMetaTag('og:image:width', '1200', 'property');
       setMetaTag('og:image:height', '630', 'property');
       setMetaTag('og:image:alt', metadata.title, 'property');
@@ -196,7 +202,7 @@ export function MetaTags() {
     setMetaTag('twitter:description', metadata.description, 'name');
     if (websiteUrl) {
       setMetaTag('twitter:url', websiteUrl, 'name');
-      setMetaTag('twitter:image', `${websiteUrl}/photo.png`, 'name');
+      setMetaTag('twitter:image', `${websiteUrl}/og-image.png`, 'name');
     }
 
     // Icons

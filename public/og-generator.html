@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OG Image Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #111;
+      color: #eee;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+    h1 {
+      margin-bottom: 20px;
+      font-size: 24px;
+      font-weight: 600;
+    }
+    .preview-container {
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+    /* 1200 x 630 exact OG dimensions */
+    #og-card {
+      width: 1200px;
+      height: 630px;
+      position: relative;
+      background: radial-gradient(circle at 20% 30%, #ffffff 0%, #f0f3f8 45%, #e6ecf4 100%);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* Ambient soft background lighting */
+    .bg-glow {
+      position: absolute;
+      top: -100px;
+      left: -100px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(240, 244, 250, 0) 70%);
+      pointer-events: none;
+    }
+    .bg-glow-2 {
+      position: absolute;
+      bottom: -150px;
+      right: -100px;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(225, 232, 245, 0.6) 0%, rgba(240, 244, 250, 0) 70%);
+      pointer-events: none;
+    }
+
+    /* Left photo container */
+    .photo-wrapper {
+      position: absolute;
+      left: 75px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-6deg);
+      width: 380px;
+      height: 420px;
+      background: #ffffff;
+      padding: 6px;
+      border-radius: 34px;
+      box-shadow: 
+        0 24px 48px -10px rgba(15, 23, 42, 0.16),
+        0 12px 24px -8px rgba(15, 23, 42, 0.1),
+        0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+      z-index: 2;
+    }
+    .photo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      background: #e2e8f0;
+    }
+    .photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+    }
+
+    /* Right content area */
+    .content-area {
+      position: absolute;
+      left: 515px;
+      top: 50%;
+      transform: translateY(-50%);
+      max-width: 630px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      z-index: 2;
+    }
+
+    /* Domain pill badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: #e4e7ed;
+      color: #334155;
+      font-size: 21px;
+      font-weight: 500;
+      padding: 8px 24px;
+      border-radius: 9999px;
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Main Title */
+    .title {
+      color: #090a0f;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      margin-bottom: 30px;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* CTA Button */
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #000000;
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 500;
+      padding: 13px 36px;
+      border-radius: 9999px;
+      box-shadow: 0 10px 22px -4px rgba(0, 0, 0, 0.4);
+      letter-spacing: -0.01em;
+    }
+
+    /* Canvas hidden for export */
+    #export-canvas {
+      display: none;
+    }
+
+    .controls {
+      display: flex;
+      gap: 16px;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    #status {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #10b981;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>OpenGraph Social Card (1200 x 630)</h1>
+
+  <div class="preview-container">
+    <div id="og-card">
+      <div class="bg-glow"></div>
+      <div class="bg-glow-2"></div>
+      
+      <div class="photo-wrapper">
+        <div class="photo-inner">
+          <img id="profile-img" src="/photo.jpeg" alt="Shlok Ramteke">
+        </div>
+      </div>
+
+      <div class="content-area">
+        <div class="badge" id="card-badge">theshlok.tech</div>
+        <h2 class="title" id="card-title">Shlok Ramteke | AI Engineer | React & Next.js Developer</h2>
+        <div class="cta-btn" id="card-cta">View Portfolio</div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="export-canvas" width="1200" height="630"></canvas>
+
+  <div class="controls">
+    <button id="btn-save">Generate & Save Image to Project</button>
+    <button id="btn-download">Download PNG</button>
+  </div>
+  <div id="status"></div>
+
+  <script>
+    async function renderToCanvas() {
+      const canvas = document.getElementById('export-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, 1200, 630);
+
+      // 1. Background gradient
+      const bgGrad = ctx.createRadialGradient(240, 190, 20, 600, 315, 750);
+      bgGrad.addColorStop(0, '#ffffff');
+      bgGrad.addColorStop(0.45, '#eff3f8');
+      bgGrad.addColorStop(1, '#e5ecf5');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 1200, 630);
+
+      // Ambient glows
+      const glow1 = ctx.createRadialGradient(0, 0, 0, 0, 0, 450);
+      glow1.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
+      glow1.addColorStop(1, 'rgba(240, 244, 250, 0)');
+      ctx.fillStyle = glow1;
+      ctx.fillRect(0, 0, 600, 600);
+
+      // 2. Profile Photo with shadow, border, and tilt
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = reject;
+        img.src = '/photo.jpeg';
+      });
+
+      const cardW = 380;
+      const cardH = 420;
+      const cardRadius = 34;
+      const innerRadius = 28;
+      const padding = 6;
+      const centerX = 265;
+      const centerY = 315;
+      const angle = -6 * (Math.PI / 180);
+
+      ctx.save();
+      ctx.translate(centerX, centerY);
+      ctx.rotate(angle);
+
+      // Card drop shadow
+      ctx.save();
+      ctx.shadowColor = 'rgba(15, 23, 42, 0.16)';
+      ctx.shadowBlur = 40;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 20;
+
+      // Draw outer white card
+      ctx.fillStyle = '#ffffff';
+      roundRect(ctx, -cardW / 2, -cardH / 2, cardW, cardH, cardRadius);
+      ctx.fill();
+      ctx.restore();
+
+      // Draw crisp white base
+      ctx.fillStyle = '#ffffff';
+      roundRect(ctx, -cardW / 2, -cardH / 2, cardW, cardH, cardRadius);
+      ctx.fill();
+
+      // Clip for inner photo
+      ctx.save();
+      const innerW = cardW - padding * 2;
+      const innerH = cardH - padding * 2;
+      roundRect(ctx, -innerW / 2, -innerH / 2, innerW, innerH, innerRadius);
+      ctx.clip();
+
+      // Draw photo inside clip (centered on upper-middle area)
+      const aspect = img.width / img.height;
+      let drawW = innerW;
+      let drawH = innerW / aspect;
+      if (drawH < innerH) {
+        drawH = innerH;
+        drawW = innerH * aspect;
+      }
+      const drawX = -drawW / 2;
+      const drawY = -innerH / 2 - (drawH - innerH) * 0.28;
+      ctx.drawImage(img, drawX, drawY, drawW, drawH);
+      ctx.restore();
+
+      ctx.restore(); // restore from tilt & translation
+
+      // 3. Right Content
+      const textLeft = 515;
+
+      // Pill badge: theshlok.tech
+      const badgeY = 160;
+      const badgeText = document.getElementById('card-badge').innerText;
+      ctx.font = '500 21px Inter, sans-serif';
+      const badgeMetrics = ctx.measureText(badgeText);
+      const badgeW = badgeMetrics.width + 48;
+      const badgeH = 40;
+
+      ctx.fillStyle = '#e4e7ed';
+      roundRect(ctx, textLeft, badgeY, badgeW, badgeH, 20);
+      ctx.fill();
+
+      ctx.fillStyle = '#334155';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(badgeText, textLeft + 24, badgeY + badgeH / 2 + 1);
+
+      // Title: Shlok Ramteke | AI Engineer \n React & Next.js Developer
+      ctx.fillStyle = '#090a0f';
+      ctx.font = '800 46px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.textBaseline = 'top';
+      const titleLines = [
+        'Shlok Ramteke | AI Engineer',
+        'React & Next.js Developer'
+      ];
+      let titleY = badgeY + badgeH + 28;
+      const lineHeight = 58;
+      for (const line of titleLines) {
+        ctx.fillText(line, textLeft, titleY);
+        titleY += lineHeight;
+      }
+
+      // CTA Button: View Portfolio
+      const ctaY = titleY + 24;
+      const ctaText = document.getElementById('card-cta').innerText;
+      ctx.font = '500 22px Inter, sans-serif';
+      const ctaMetrics = ctx.measureText(ctaText);
+      const ctaW = ctaMetrics.width + 72;
+      const ctaH = 54;
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.38)';
+      ctx.shadowBlur = 22;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 10;
+      ctx.fillStyle = '#000000';
+      roundRect(ctx, textLeft, ctaY, ctaW, ctaH, 27);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(ctaText, textLeft + 36, ctaY + ctaH / 2);
+
+      return canvas;
+    }
+
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    document.getElementById('btn-download').addEventListener('click', async () => {
+      const canvas = await renderToCanvas();
+      const a = document.createElement('a');
+      a.download = 'og-image.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    });
+
+    document.getElementById('btn-save').addEventListener('click', async () => {
+      const statusEl = document.getElementById('status');
+      statusEl.textContent = 'Rendering and saving...';
+      const canvas = await renderToCanvas();
+      const dataUrl = canvas.toDataURL('image/png');
+      try {
+        const res = await fetch('/api/save-og', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image: dataUrl })
+        });
+        if (res.ok) {
+          statusEl.textContent = 'Successfully saved to public/og-image.png and public/photo.png!';
+        } else {
+          statusEl.textContent = 'Server response error';
+        }
+      } catch (err) {
+        statusEl.textContent = 'Error saving: ' + err.message;
+      }
+    });
+
+    // Auto-render to verify on load
+    window.addEventListener('load', () => {
+      renderToCanvas();
+    });
+  </script>
+</body>
+</html>

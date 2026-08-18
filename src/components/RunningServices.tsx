@@ -17,6 +17,28 @@ interface Service {
 
 const SERVICES: Service[] = [
   {
+    name: 'CipherForm',
+    description: 'Privacy-first form builder and conversational RAG analytics engine. Implements zero-knowledge AES-256-GCM field encryption, real-time Google Gemini vector retrieval with SSE streaming citations, and multi-draft autosave.',
+    stack: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Gemini RAG', 'AES-256-GCM', 'Clerk Auth', 'TailwindCSS'],
+    status: 'live',
+    image: '/cipherform.png',
+    links: {
+      demo: 'https://cipherforms.vercel.app',
+      code: 'https://github.com/ShlokRamteke/cipherForms',
+    },
+  },
+  {
+    name: 'ConvertZone',
+    description: 'A high-performance, client-side media conversion suite powered by WebAssembly and Next.js. Converts, trims, compresses, and extracts audio from 4K videos and images entirely in the browser with zero server uploads.',
+    stack: ['React', 'Next.js 14', 'TypeScript', 'Tailwind CSS', 'FFmpeg WASM', 'WebAssembly', 'Radix UI'],
+    status: 'live',
+    image: '/convertzone.png',
+    links: {
+      demo: 'https://convert-zone.vercel.app',
+      code: 'https://github.com/ShlokRamteke/convert-zone',
+    },
+  },
+  {
     name: 'Budget Beam',
     description: 'Personal finance tracker built with Next.js — engineered a fast expense tracker with 30% faster data retrieval using Drizzle ORM, with Clerk auth, smart budgeting features, and a clean financial dashboard.',
     stack: ['Next.js', 'Drizzle ORM', 'Clerk', 'PostgreSQL', 'Tailwind CSS'],
@@ -25,28 +47,6 @@ const SERVICES: Service[] = [
     links: {
       demo: 'https://budget-beam-buddy.vercel.app/',
       code: 'https://github.com/ShlokRamteke/Budget-Beam',
-    },
-  },
-  {
-    name: 'FormInsight',
-    description: 'AI form analytics tool — an AI-powered RAG system using Google\'s Gemini and embeddings to analyse form responses. Full‑stack React + Node.js app that stores data and lets you run context‑aware searches over it.',
-    stack: ['React', 'Node.js', 'Express.js', 'RAG', 'Gemini', 'LLM'],
-    status: 'live',
-    image: '/formInsight.png',
-    links: {
-      demo: 'https://rag-forms.vercel.app/',
-      code: 'https://github.com/ShlokRamteke/rag_forms',
-    },
-  },
-  {
-    name: 'ConvertZone',
-    description: 'Media conversion app in Next.js — converts 15+ video/image formats directly in the browser with no uploads, keeping things fast, secure, and private.',
-    stack: ['Next.js', 'FFMPEG', 'React'],
-    status: 'live',
-    image: '/convert-zone.png',
-    links: {
-      demo: 'https://convertzone.vercel.app/',
-      code: 'https://github.com/ShlokRamteke/convert-zone',
     },
   },
   {
@@ -84,7 +84,7 @@ export function RunningServices() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            Running Services
+            Running Services & AI Systems
           </motion.h2>
           <motion.div 
             className="h-[1px] bg-[#00e6ff]"

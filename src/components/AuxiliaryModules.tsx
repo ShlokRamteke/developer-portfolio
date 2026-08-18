@@ -36,12 +36,12 @@ const MODULES: Module[] = [
     category: 'Expertise',
     items: [
       {
-        title: 'AI & LLM Systems',
-        description: 'Built AI-driven systems with FAISS, ChromaDB, multi-agent RAG workflows, and LLM-powered chatbots. Experience with transformer architectures, fine-tuning models, vector embeddings, semantic search, and production deployment of AI applications',
+        title: 'Agentic AI & Multi-Agent Systems',
+        description: 'Architecting autonomous multi-agent systems, LangGraph agent workflows, tool-calling pipelines, advanced RAG (hybrid retrieval, re-ranking, self-reflection loops), and production LLM orchestration with evaluation and guardrails.',
       },
       {
-        title: 'Full-Stack Development',
-        description: 'Expert in MERN stack, NestJS, system architecture, and enterprise payment integrations',
+        title: 'Full-Stack AI Engineering',
+        description: 'Building end-to-end intelligent applications with React, Next.js, Node.js, TypeScript, SSE streaming, vector databases, and scalable backend infrastructure.',
       },
     ],
   },
