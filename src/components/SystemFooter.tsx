@@ -91,11 +91,6 @@ export function SystemFooter() {
             <motion.div
               whileHover={{ color: '#00e6ff' }}
             >
-              <span className="text-[#888]">UPDATED:</span> 2026-08-18 13:52 IST
-            </motion.div>
-            <motion.div
-              whileHover={{ color: '#00e6ff' }}
-            >
               <span className="text-[#888]">VERSION:</span> 1.1.0
             </motion.div>
             <motion.div
