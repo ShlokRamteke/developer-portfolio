@@ -11,6 +11,16 @@ interface LogEntry {
 
 const EXECUTION_LOG: LogEntry[] = [
   {
+    timestamp: 'May 2026 — Present',
+    company: 'Autodesk',
+    role: 'Software Engineer',
+    outcomes: [
+      'Worked on AI-powered internal tools using LLMs, AI agents, RAG, React, Django, OpenSearch, and MongoDB, enabling contextual insights from internal documents and multiple data sources.',
+      'Supported QA and engineering workflows through AI-driven automation for test management, integrations, documentation, and workflow orchestration.',
+      'Worked with Playwright, Python, TypeScript, Jenkins, Git, and AWS across automation, CI/CD, and internal engineering platforms.',
+    ],
+  },
+  {
     timestamp: 'Sep 2024 — Jan 2026',
     company: 'Pepper Square',
     role: 'Software Engineer II',
