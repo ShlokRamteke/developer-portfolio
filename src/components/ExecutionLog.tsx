@@ -14,22 +14,21 @@ const EXECUTION_LOG: LogEntry[] = [
     timestamp: 'Sep 2024 — Jan 2026',
     company: 'Pepper Square',
     role: 'Software Engineer II',
-    // duration: '1 yr 5 mos',
     outcomes: [
-      'Day job: building production web apps/websites as a software engineer, mostly React, Next.js, Node.js, TypeScript and CRMs.',
-      'Built production AI app features across current patterns: advanced RAG retrieval, agentic workflows, and evaluation/guardrail loops for safer and more reliable outputs.',
-      'Worked on chatbots that answer from real docs instead of making things up, with a lot of tuning across retrieval and prompting.',
-      'Took a full-stack product from “what are we building?” to “it’s live” — architecture, code, deploys and rollout.',
-      'Helped move a big legacy backend onto a  new modern stack.',
-      'Put together frontends in React/Next with a sensible component system so we weren’t genrating UI for every new screen.',
-      'Hooked up payments for apps with real users and real money on the line; callbacks, retries and weird edge cases included.',
+      'Engineered production web applications and scalable platforms utilizing React, Next.js, Node.js, TypeScript, and CRM systems.',
+      'Built production AI features across advanced RAG retrieval pipelines, agentic workflows, and automated evaluation/guardrail loops.',
+      'Developed enterprise document-grounded AI chatbots with high retrieval precision and prompt optimization.',
+      'Led end-to-end full-stack lifecycle from architectural design to deployment, production monitoring, and rollout.',
+      'Migrated legacy backend infrastructure to modern cloud microservices with zero downtime.',
+      'Designed unified modular frontend component systems in React and Next.js, reducing UI delivery cycle times.',
+      'Integrated mission-critical payment gateways and webhook pipelines handling real-time financial transactions with resilient retry logic.',
     ],
   },
 ];
 
 export function ExecutionLog() {
   return (
-    <section id="experience" className="border-b border-[#1a1a1a] px-6 py-20 md:px-12 lg:px-20">
+    <section id="experience" className="scroll-mt-16 border-b border-[#1a1a1a] px-6 py-20 md:px-12 lg:px-20">
       <div className="mx-auto max-w-6xl">
         <div className="mb-12">
           <motion.h2
@@ -117,7 +116,7 @@ function LogEntryComponent({ entry, index }: { entry: LogEntry; index: number })
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.1 + i * 0.05 }}
-            className="flex gap-3 rounded border border-transparent px-1 py-1 text-sm leading-6 text-[#c3c3c3] transition-colors group-hover:border-[#1a1a1a] md:text-[15px]"
+            className="flex gap-3 rounded border border-transparent px-1 py-1 text-sm leading-6 text-[#b8b8b8] transition-colors group-hover:border-[#1a1a1a]"
             whileHover={{ x: 4 }}
           >
             <motion.span

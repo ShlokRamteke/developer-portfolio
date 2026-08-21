@@ -8,6 +8,7 @@ import { AuxiliaryModules } from './components/AuxiliaryModules';
 import { Contact } from './components/Contact';
 import { SystemFooter } from './components/SystemFooter';
 import { ScrollProgress } from './components/ScrollProgress';
+import { NavigationDock } from './components/NavigationDock';
 import { MetaTags } from './components/MetaTags';
 import { startVisitorTracking } from './utils/visitorTracking';
 
@@ -94,6 +95,7 @@ export default function App() {
     <div className="min-h-screen bg-[#0a0a0a] text-[#e8e8e8]">
       <MetaTags />
       <ScrollProgress />
+      <NavigationDock />
       <SystemHeader />
       {/* <AtAGlance /> */}
       <Capabilities />

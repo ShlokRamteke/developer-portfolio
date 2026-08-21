@@ -116,7 +116,7 @@ const CAPABILITIES: ModuleGroup[] = [
 
 export function Capabilities() {
   return (
-    <section id="capabilities" className="border-b border-[#1a1a1a] px-6 py-20 md:px-12 lg:px-20">
+    <section id="capabilities" className="scroll-mt-16 border-b border-[#1a1a1a] px-6 py-20 md:px-12 lg:px-20">
       <div className="mx-auto max-w-6xl">
         <SectionHeader title="Capabilities" />
 

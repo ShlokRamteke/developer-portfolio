@@ -11,10 +11,10 @@ export function SystemHeader() {
   const [displayedText, setDisplayedText] = useState("");
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
   const fullText =
-    "Agentic AI Engineer in India building autonomous multi-agent systems, advanced RAG architectures, LLM reasoning loops, and production AI platforms.";
+    "Architecting autonomous multi-agent systems, advanced RAG architectures, LLM reasoning loops, and production AI platforms.";
 
   useEffect(() => {
-    const timer = setTimeout(() => setStatus("running"), 1000);
+    const timer = setTimeout(() => setStatus("running"), 800);
     return () => clearTimeout(timer);
   }, []);
 
@@ -27,7 +27,7 @@ export function SystemHeader() {
       } else {
         clearInterval(interval);
       }
-    }, 30);
+    }, 15);
 
     return () => clearInterval(interval);
   }, []);
@@ -87,7 +87,7 @@ export function SystemHeader() {
           className="absolute bottom-0 left-1/2 h-[400px] w-[400px] rounded-full blur-[90px] opacity-20"
           style={{
             background:
-              "radial-gradient(circle, rgba(0, 200, 255, 0.35) 0%, rgba(0, 200, 255, 0) 70%)",
+              "radial-gradient(circle, rgba(0, 230, 255, 0.35) 0%, rgba(0, 230, 255, 0) 70%)",
           }}
           animate={{
             x: [0, 80, -60, 0],
@@ -217,9 +217,20 @@ export function SystemHeader() {
               </motion.div>
             </div>
 
+            {/* Role Badge */}
+            <motion.div
+              initial={{ y: 10, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.55 }}
+              className="mb-4 inline-flex items-center gap-2 border border-[#00e6ff]/30 bg-[#00e6ff]/10 px-3 py-1 font-mono text-xs text-[#00e6ff]"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#00e6ff] animate-pulse" />
+              <span>AGENTIC AI ENGINEER // MULTI-AGENT SYSTEMS & RAG</span>
+            </motion.div>
+
             {/* Name */}
             <motion.h1
-              className="mb-6 font-mono text-4xl text-[#e8e8e8] md:text-6xl"
+              className="mb-4 font-mono text-4xl font-bold tracking-tight text-[#e8e8e8] md:text-6xl"
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.6 }}
@@ -228,11 +239,11 @@ export function SystemHeader() {
             </motion.h1>
 
             {/* Description with typing effect */}
-            <div className="mb-12 max-w-2xl">
-              <p className="text-lg text-[#b8b8b8] md:text-xl">
+            <div className="mb-10 max-w-2xl">
+              <p className="text-base leading-relaxed text-[#b8b8b8] md:text-lg">
                 {displayedText}
                 <motion.span
-                  className="ml-1 inline-block h-5 w-[2px] bg-[#00e6ff]"
+                  className="ml-1 inline-block h-4 w-[2px] bg-[#00e6ff]"
                   animate={{ opacity: [1, 0, 1] }}
                   transition={{ duration: 0.8, repeat: Infinity }}
                 />
@@ -244,7 +255,7 @@ export function SystemHeader() {
               className="flex flex-wrap gap-4"
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.9 }}
+              transition={{ delay: 0.8 }}
             >
               <SystemButton href="#services">Explore AI Systems</SystemButton>
               <SystemButton
@@ -259,25 +270,26 @@ export function SystemHeader() {
             </motion.div>
           </div>
 
-          {/* Right side - Image */}
+          {/* Right side - Image with HUD frame */}
           <motion.div
             className="relative flex-shrink-0"
-            initial={{ scale: 0, opacity: 0 }}
+            initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.7, type: "spring", stiffness: 200 }}
+            transition={{ delay: 0.7, duration: 0.4 }}
           >
-            <div className="relative h-16 w-16 overflow-hidden rounded-full border border-[#1a1a1a] md:h-20 md:w-20">
-              <ImageWithFallback
-                src="/photo.jpeg"
-                alt="Shlok Ramteke"
-                className="h-full w-full object-cover"
-              />
-              <motion.div
-                className="absolute inset-0 border border-[#00e6ff] rounded-full pointer-events-none"
-                initial={{ opacity: 0 }}
-                whileHover={{ opacity: 0.4 }}
-                transition={{ duration: 0.3 }}
-              />
+            <div className="flex flex-col items-center gap-2 border border-[#1f1f1f] bg-[#0d0d0d] p-3 transition-colors hover:border-[#00e6ff]/50">
+              <div className="relative h-20 w-20 overflow-hidden border border-[#1a1a1a] md:h-24 md:w-24">
+                <ImageWithFallback
+                  src="/photo.jpeg"
+                  alt="Shlok Ramteke"
+                  className="h-full w-full object-cover"
+                />
+                <div className="pointer-events-none absolute inset-0 border border-[#00e6ff]/30" />
+              </div>
+              <div className="flex items-center gap-1.5 font-mono text-xs text-[#8f8f8f]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#00e6ff]" />
+                <span>OPERATOR</span>
+              </div>
             </div>
           </motion.div>
         </motion.div>

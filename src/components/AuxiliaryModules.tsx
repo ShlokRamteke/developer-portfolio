@@ -24,7 +24,7 @@ const MODULES: Module[] = [
     ],
   },
   {
-    category: 'Leadership',
+    category: 'Academic Leadership',
     items: [
       {
         title: 'Departmental Postgraduate Representative',
@@ -32,24 +32,11 @@ const MODULES: Module[] = [
       },
     ],
   },
-  {
-    category: 'Expertise',
-    items: [
-      {
-        title: 'Agentic AI & Multi-Agent Systems',
-        description: 'Architecting autonomous multi-agent systems, LangGraph agent workflows, tool-calling pipelines, advanced RAG (hybrid retrieval, re-ranking, self-reflection loops), and production LLM orchestration with evaluation and guardrails.',
-      },
-      {
-        title: 'Full-Stack AI Engineering',
-        description: 'Building end-to-end intelligent applications with React, Next.js, Node.js, TypeScript, SSE streaming, vector databases, and scalable backend infrastructure.',
-      },
-    ],
-  },
 ];
 
 export function AuxiliaryModules() {
   return (
-    <section id="auxiliary-modules" className="border-b border-[#1a1a1a] px-6 py-20 md:px-12 lg:px-20">
+    <section id="auxiliary-modules" className="scroll-mt-16 border-b border-[#1a1a1a] px-6 py-20 md:px-12 lg:px-20">
       <div className="mx-auto max-w-6xl">
         <div className="mb-12">
           <motion.h2
@@ -58,7 +45,7 @@ export function AuxiliaryModules() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            Auxiliary Modules
+            Academic Background & Leadership
           </motion.h2>
           <motion.div
             className="h-[1px] bg-[#00e6ff]"
@@ -69,7 +56,7 @@ export function AuxiliaryModules() {
           />
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {MODULES.map((module, index) => (
             <motion.div
               key={module.category}

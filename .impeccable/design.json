@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-20T14:15:30.000Z",
+  "title": "Design System: Shlok Ramteke Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Laser Cyan",
+        "canonical": "oklch(85% 0.18 205)",
+        "tonalRamp": ["#002428", "#00474f", "#006c78", "#0094a3", "#00bdcf", "#00e6ff", "#5cf0ff", "#b3f8ff"]
+      },
+      "primary-glow": {
+        "role": "primary",
+        "displayName": "Laser Cyan Glow",
+        "canonical": "rgba(0, 230, 255, 0.4)",
+        "tonalRamp": ["rgba(0,230,255,0.05)", "rgba(0,230,255,0.1)", "rgba(0,230,255,0.2)", "rgba(0,230,255,0.3)", "rgba(0,230,255,0.4)", "rgba(0,230,255,0.6)", "rgba(0,230,255,0.8)", "rgba(0,230,255,1)"]
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Cyber Cobalt",
+        "canonical": "oklch(65% 0.20 250)",
+        "tonalRamp": ["#001833", "#003266", "#004f9e", "#0070d6", "#0096ff", "#38adff", "#80c9ff", "#cce8ff"]
+      },
+      "neutral-bg": {
+        "role": "neutral",
+        "displayName": "Void Obsidian",
+        "canonical": "#0a0a0a",
+        "tonalRamp": ["#050505", "#0a0a0a", "#141414", "#1f1f1f", "#2b2b2b", "#3d3d3d", "#545454", "#737373"]
+      },
+      "neutral-surface": {
+        "role": "neutral",
+        "displayName": "Substrate Carbon",
+        "canonical": "#0d0d0d",
+        "tonalRamp": ["#080808", "#0d0d0d", "#171717", "#242424", "#333333", "#454545", "#5c5c5c", "#7a7a7a"]
+      },
+      "neutral-surface-alt": {
+        "role": "neutral",
+        "displayName": "Terminal Slate",
+        "canonical": "#0f0f0f",
+        "tonalRamp": ["#0a0a0a", "#0f0f0f", "#1a1a1a", "#262626", "#363636", "#4a4a4a", "#616161", "#808080"]
+      },
+      "neutral-border": {
+        "role": "neutral",
+        "displayName": "Wireframe Zinc",
+        "canonical": "#1a1a1a",
+        "tonalRamp": ["#0f0f0f", "#141414", "#1a1a1a", "#262626", "#363636", "#4d4d4d", "#666666", "#858585"]
+      },
+      "neutral-border-subtle": {
+        "role": "neutral",
+        "displayName": "Subtle Grid Border",
+        "canonical": "#1f1f1f",
+        "tonalRamp": ["#121212", "#191919", "#1f1f1f", "#2e2e2e", "#3f3f3f", "#545454", "#6e6e6e", "#8c8c8c"]
+      },
+      "neutral-border-active": {
+        "role": "neutral",
+        "displayName": "Active Grid Border",
+        "canonical": "#2b2b2b",
+        "tonalRamp": ["#171717", "#212121", "#2b2b2b", "#3b3b3b", "#4f4f4f", "#666666", "#828282", "#a3a3a3"]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Terminal White",
+        "canonical": "#e8e8e8",
+        "tonalRamp": ["#666666", "#808080", "#9c9c9c", "#b8b8b8", "#d1d1d1", "#e8e8e8", "#f5f5f5", "#ffffff"]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Steel Gray",
+        "canonical": "#b8b8b8",
+        "tonalRamp": ["#4a4a4a", "#616161", "#787878", "#949494", "#b8b8b8", "#cfcfcf", "#e6e6e6", "#fafafa"]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Dim Carbon",
+        "canonical": "#8f8f8f",
+        "tonalRamp": ["#333333", "#474747", "#5e5e5e", "#757575", "#8f8f8f", "#ababab", "#c7c7c7", "#e6e6e6"]
+      },
+      "text-dim": {
+        "role": "neutral",
+        "displayName": "Muted Steel",
+        "canonical": "#666666",
+        "tonalRamp": ["#1f1f1f", "#2e2e2e", "#404040", "#525252", "#666666", "#7d7d7d", "#969696", "#b3b3b3"]
+      },
+      "status-success": {
+        "role": "status",
+        "displayName": "Operational Green",
+        "canonical": "#22c55e",
+        "tonalRamp": ["#052e16", "#0f5128", "#166534", "#15803d", "#16a34a", "#22c55e", "#4ade80", "#86efac"]
+      },
+      "status-warning": {
+        "role": "status",
+        "displayName": "Warning Amber",
+        "canonical": "#eab308",
+        "tonalRamp": ["#422006", "#713f12", "#854d0e", "#a16207", "#ca8a04", "#eab308", "#facc15", "#fde047"]
+      },
+      "status-error": {
+        "role": "status",
+        "displayName": "Alert Crimson",
+        "canonical": "#ef4444",
+        "tonalRamp": ["#450a0a", "#7f1d1d", "#991b1b", "#b91c1c", "#dc2626", "#ef4444", "#f87171", "#fca5a5"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero identity headline and primary impact statements."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles with monospace styling and animated indicator lines."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project and service card headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Standard descriptive copy, architecture notes, and experience outcomes."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Badges, stack pills, timestamps, and terminal telemetry."
+      }
+    },
+    "shadows": [
+      {
+        "name": "cyan-glow",
+        "value": "0 10px 30px rgba(0, 230, 255, 0.1)",
+        "purpose": "Hover glow on interactive project cards and contact links."
+      },
+      {
+        "name": "cyan-glow-subtle",
+        "value": "0 0 15px rgba(0, 230, 255, 0.2)",
+        "purpose": "Focus glow on input fields and action buttons."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Default easing for hover transitions and micro-interactions."
+      },
+      {
+        "name": "duration-fast",
+        "value": "200ms",
+        "purpose": "Fast border highlight and background color transitions."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Link",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Interactive action button with cyan hover border and upward lift.",
+      "html": "<a href=\"#\" class=\"ds-btn-primary\"><span class=\"ds-btn-text\">VIEW ARCHITECTURE</span><svg class=\"ds-btn-icon\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"></path><polyline points=\"15 3 21 3 21 9\"></polyline><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"></line></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; background: #0d0d0d; color: #00e6ff; border: 1px solid #1f1f1f; padding: 10px 18px; font-family: 'Courier New', Courier, monospace; font-size: 12px; font-weight: 500; text-decoration: none; text-transform: uppercase; letter-spacing: 0.05em; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; } .ds-btn-primary:hover { border-color: rgba(0, 230, 255, 0.6); transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0, 230, 255, 0.15); } .ds-btn-icon { transition: transform 0.2s; } .ds-btn-primary:hover .ds-btn-icon { transform: translate(2px, -2px); }"
+    },
+    {
+      "name": "Service Card",
+      "kind": "card",
+      "refersTo": "card-default",
+      "description": "Modular project card with wireframe border, stack chips, and cyan hover response.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-header\"><span class=\"ds-card-title\">CipherForm</span><span class=\"ds-card-badge\">LIVE</span></div><p class=\"ds-card-desc\">Privacy-first form builder with zero-knowledge AES-256-GCM encryption and Gemini vector RAG engine.</p><div class=\"ds-card-stack\"><span class=\"ds-chip\">React</span><span class=\"ds-chip\">Gemini RAG</span><span class=\"ds-chip\">AES-256</span></div></div>",
+      "css": ".ds-card { background: #0d0d0d; border: 1px solid #1f1f1f; padding: 24px; display: flex; flex-direction: column; gap: 16px; transition: border-color 0.3s, transform 0.2s; } .ds-card:hover { border-color: rgba(0, 230, 255, 0.5); transform: translateY(-2px); } .ds-card-header { display: flex; justify-content: space-between; align-items: center; } .ds-card-title { font-size: 18px; font-weight: 600; color: #e8e8e8; font-family: -apple-system, BlinkMacSystemFont, sans-serif; } .ds-card-badge { font-family: 'Courier New', monospace; font-size: 11px; color: #00e6ff; background: rgba(0, 230, 255, 0.1); border: 1px solid rgba(0, 230, 255, 0.3); padding: 2px 8px; border-radius: 2px; } .ds-card-desc { font-size: 14px; line-height: 1.5; color: #b8b8b8; margin: 0; } .ds-card-stack { display: flex; flex-wrap: wrap; gap: 6px; } .ds-chip { font-family: 'Courier New', monospace; font-size: 11px; color: #8f8f8f; background: #111111; border: 1px solid #2b2b2b; padding: 2px 8px; border-radius: 2px; }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "badge-status",
+      "description": "Monospace system status indicator with glowing live dot.",
+      "html": "<div class=\"ds-badge\"><span class=\"ds-badge-dot\"></span><span class=\"ds-badge-label\">SYSTEM OPERATIONAL</span></div>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; gap: 6px; background: #111111; border: 1px solid #2b2b2b; padding: 4px 10px; border-radius: 2px; font-family: 'Courier New', monospace; font-size: 11px; color: #8f8f8f; } .ds-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #00e6ff; box-shadow: 0 0 8px #00e6ff; }"
+    },
+    {
+      "name": "Section Header",
+      "kind": "custom",
+      "refersTo": "section-header",
+      "description": "Monospace section title with glowing 1px cyan indicator.",
+      "html": "<div class=\"ds-section-header\"><h2 class=\"ds-section-title\">Capabilities & Modules</h2><div class=\"ds-section-line\"></div></div>",
+      "css": ".ds-section-header { margin-bottom: 32px; } .ds-section-title { font-family: 'Courier New', Courier, monospace; font-size: 24px; font-weight: 500; color: #e8e8e8; margin: 0 0 8px 0; } .ds-section-line { height: 1px; width: 80px; background: #00e6ff; }"
+    },
+    {
+      "name": "Terminal Console",
+      "kind": "custom",
+      "refersTo": "terminal-console",
+      "description": "Deep-tech terminal feed container with window controls and typewriter prompt.",
+      "html": "<div class=\"ds-terminal\"><div class=\"ds-terminal-bar\"><span class=\"ds-dot ds-dot-red\"></span><span class=\"ds-dot ds-dot-yellow\"></span><span class=\"ds-dot ds-dot-green\"></span></div><div class=\"ds-terminal-body\"><span class=\"ds-terminal-prompt\">&gt; System ready. Open to opportunities and collaborations.</span><span class=\"ds-terminal-cursor\"></span></div></div>",
+      "css": ".ds-terminal { background: #0f0f0f; border: 1px solid #1a1a1a; padding: 16px 20px; font-family: 'Courier New', monospace; } .ds-terminal-bar { display: flex; gap: 6px; margin-bottom: 12px; } .ds-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; } .ds-dot-red { background: #ef4444; } .ds-dot-yellow { background: #eab308; } .ds-dot-green { background: #22c55e; } .ds-terminal-body { font-size: 13px; color: #00e6ff; display: flex; align-items: center; } .ds-terminal-cursor { display: inline-block; width: 2px; height: 14px; background: #00e6ff; margin-left: 4px; animation: ds-blink 1s infinite; } @keyframes ds-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Deep Tech Lab",
+    "overview": "The visual language is an ultra-clean, minimalist engineering environment engineered for extreme signal density and architectural clarity. It replaces generic marketing tropes with a disciplined, low-noise dark canvas where every pixel communicates system health, precision, and verified technical execution.\n\nSurfaces sit on a void obsidian plane (#0a0a0a), layered with subtle matte slabs (#0d0d0d) and defined by crisp 1px hairline wireframes (#1a1a1a). Electric laser cyan (#00e6ff) acts as the singular high-energy luminescence vector—reserved strictly for telemetry, live system status, interactive focus, and progress indicators.",
+    "keyCharacteristics": [
+      "Sleek & Restrained: Matte dark surfaces with surgical luminescence rather than uncontrolled neon flood.",
+      "Wireframe Precision: 1px hairline borders define modular boundaries and spatial structure.",
+      "Monospace Telemetry: Technical metadata, headers, and badges use structured code-like typography.",
+      "Interactive Statefulness: Hover and focus states trigger instant border luminescence and subtle upward lift."
+    ],
+    "rules": [
+      {
+        "name": "The Luminescence Rarity Rule",
+        "body": "Laser cyan (#00e6ff) must cover ≤8% of any viewport. Its power comes from high contrast against the void obsidian plane; flooding backgrounds in cyan destroys its signal value.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hairline Boundary Rule",
+        "body": "All surface separation occurs through 1px wireframe borders (#1a1a1a or #1f1f1f) and subtle background shifts (#0a0a0a vs #0d0d0d), never through heavy drop shadows.",
+        "section": "colors"
+      },
+      {
+        "name": "The Monospace Anchor Rule",
+        "body": "Every major section title and structural metadata label must render in monospace font (font-mono) to preserve the engineering console feel.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Surfaces remain flat and flush at rest. Elevation and luminescence activate exclusively as a response to user interaction or active system state.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use 1px wireframe borders (#1a1a1a, #1f1f1f) to structure content and define component boundaries.",
+      "Do reserve Laser Cyan (#00e6ff) for high-signal elements: active states, live indicators, key badges, and interactive hovers.",
+      "Do use monospace typography for technical metadata, timestamps, tech stack tags, and section headers.",
+      "Do ensure all interactive elements have responsive hover states (border shift, subtle lift, or indicator expansion)."
+    ],
+    "donts": [
+      "Don't use generic SaaS purple or blue gradients, bubbly pill cards, or decorative stock illustrations.",
+      "Don't apply heavy blurred drop shadows on resting surfaces—rely on tonal contrast and wireframe borders.",
+      "Don't use gimmicky retro terminal clutter (green-on-black CRT scanlines or unreadable wall-of-text layouts).",
+      "Don't use bright background colors or light mode surfaces that break the dark deep-tech atmosphere."
+    ]
+  }
+}

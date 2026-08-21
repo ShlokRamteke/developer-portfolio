@@ -193,3 +193,35 @@ html {
     font-family: 'Courier New', Courier, monospace;
   }
 }
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f1f1f;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 230, 255, 0.5);
+}
+
+/* Custom text selection */
+::selection {
+  background: rgba(0, 230, 255, 0.25);
+  color: #00e6ff;
+}
+
+/* Focus visible styling */
+:focus-visible {
+  outline: 1px solid #00e6ff;
+  outline-offset: 2px;
+}
+

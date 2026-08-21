@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
+import { Loader2, CheckCircle2, AlertTriangle, Send } from 'lucide-react';
 import { ENV } from '../utils/env';
 
 export function Contact() {
@@ -20,7 +21,7 @@ export function Contact() {
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setIsSubmitting(true);
-    setResult("Sending....");
+    setResult("TRANSMITTING...");
     
     const formData = new FormData(event.currentTarget);
     const name = formData.get("name");
@@ -67,7 +68,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="border-b border-[#1a1a1a] px-6 py-20 md:px-12 lg:px-20"
+      className="scroll-mt-16 border-b border-[#1a1a1a] px-6 py-20 md:px-12 lg:px-20"
     >
       <div className="mx-auto max-w-6xl">
         <div className="mb-12">
@@ -93,7 +94,7 @@ export function Contact() {
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
           >
-            Have a project in mind or want to discuss potential opportunities? Feel free to reach out!
+            Have an autonomous agent architecture, RAG system, or engineering role to discuss? Reach out below.
           </motion.p>
         </div>
 
@@ -120,7 +121,7 @@ export function Contact() {
                 htmlFor="name"
                 className="block text-sm font-mono text-[#888] mb-1"
               >
-                Name
+                NAME
               </label>
               <input
                 id="name"
@@ -130,7 +131,7 @@ export function Contact() {
                 value={formData.name}
                 onChange={handleChange}
                 className="w-full border border-[#1a1a1a] bg-[#0a0a0a] px-4 py-3 font-mono text-sm text-[#e8e8e8] transition-colors placeholder:text-[#666] focus:border-[#00e6ff] focus:outline-none focus:ring-1 focus:ring-[#00e6ff]"
-                placeholder="  Enter your name"
+                placeholder="Enter your name"
               />
             </motion.div>
 
@@ -146,7 +147,7 @@ export function Contact() {
                 htmlFor="email"
                 className="block text-sm font-mono text-[#888] mb-1"
               >
-                Email
+                EMAIL
               </label>
               <input
                 id="email"
@@ -155,8 +156,8 @@ export function Contact() {
                 required
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full border border-[#1a1a1a] bg-[#0a0a0a] px-4 py-3 font-mono text-sm text-[#e8e8e8] transition-colors placeholder:text-[#666] focus:border-[#00e6ff] focus:outline-none focus:ring-1 focus:ring-[#00e6ff] placeholder:ml-2"
-                placeholder="  Enter your email"
+                className="w-full border border-[#1a1a1a] bg-[#0a0a0a] px-4 py-3 font-mono text-sm text-[#e8e8e8] transition-colors placeholder:text-[#666] focus:border-[#00e6ff] focus:outline-none focus:ring-1 focus:ring-[#00e6ff]"
+                placeholder="Enter your email"
               />
             </motion.div>
 
@@ -172,17 +173,17 @@ export function Contact() {
                 htmlFor="message"
                 className="block text-sm font-mono text-[#888] mb-1"
               >
-                Message
+                MESSAGE
               </label>
               <textarea
                 id="message"
                 name="message"
                 required
-                rows={6}
+                rows={5}
                 value={formData.message}
                 onChange={handleChange}
                 className="w-full resize-none border border-[#1a1a1a] bg-[#0a0a0a] px-4 py-3 font-mono text-sm text-[#e8e8e8] transition-colors placeholder:text-[#666] focus:border-[#00e6ff] focus:outline-none focus:ring-1 focus:ring-[#00e6ff]"
-                placeholder="  Enter your message"
+                placeholder="Describe project requirements or opportunity..."
               />
             </motion.div>
 
@@ -191,15 +192,22 @@ export function Contact() {
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className={`rounded border p-3 font-mono text-sm ${
+                className={`flex items-center gap-2 border p-3 font-mono text-xs ${
                   result.includes('success') || result.includes('sent successfully')
-                    ? 'border-green-500/30 bg-green-500/10 text-green-500'
-                    : result.includes('Sending')
+                    ? 'border-green-500/30 bg-green-500/10 text-green-400'
+                    : result.includes('TRANSMITTING')
                     ? 'border-[#00e6ff]/30 bg-[#00e6ff]/10 text-[#00e6ff]'
-                    : 'border-red-500/30 bg-red-500/10 text-red-500'
+                    : 'border-red-500/30 bg-red-500/10 text-red-400'
                 }`}
               >
-                {result}
+                {result.includes('success') ? (
+                  <CheckCircle2 className="h-4 w-4 text-green-400 flex-shrink-0" />
+                ) : result.includes('TRANSMITTING') ? (
+                  <Loader2 className="h-4 w-4 text-[#00e6ff] animate-spin flex-shrink-0" />
+                ) : (
+                  <AlertTriangle className="h-4 w-4 text-red-400 flex-shrink-0" />
+                )}
+                <span>{result}</span>
               </motion.div>
             )}
 
@@ -213,11 +221,21 @@ export function Contact() {
               <motion.button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full border border-[#00e6ff] bg-[#00e6ff]/10 px-6 py-3 font-mono text-sm text-[#00e6ff] transition-colors hover:bg-[#00e6ff]/20 disabled:opacity-50 disabled:cursor-not-allowed"
-                whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
-                whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
+                className="flex w-full items-center justify-center gap-2 border border-[#00e6ff] bg-[#00e6ff]/10 px-6 py-3 font-mono text-xs font-medium uppercase tracking-wider text-[#00e6ff] transition-all hover:bg-[#00e6ff]/20 hover:shadow-[0_0_20px_rgba(0,230,255,0.25)] disabled:opacity-50 disabled:cursor-not-allowed"
+                whileHover={{ scale: isSubmitting ? 1 : 1.01 }}
+                whileTap={{ scale: isSubmitting ? 1 : 0.99 }}
               >
-                {isSubmitting ? 'Sending...' : 'Send Message'}
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <span>TRANSMITTING...</span>
+                  </>
+                ) : (
+                  <>
+                    <Send className="h-3.5 w-3.5" />
+                    <span>SEND MESSAGE</span>
+                  </>
+                )}
               </motion.button>
             </motion.div>
           </form>
