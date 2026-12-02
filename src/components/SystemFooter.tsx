@@ -1,159 +1,94 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
-import { Github, Linkedin, Mail } from 'lucide-react';
+import React from 'react';
+import { Github, Linkedin, Mail, ArrowUpRight } from 'lucide-react';
 import { ENV } from '../utils/env';
 
 export function SystemFooter() {
-  const [terminalText, setTerminalText] = useState('');
-  const fullText = '> System ready. Open to opportunities and collaborations.';
-
-  useEffect(() => {
-    let currentIndex = 0;
-    const interval = setInterval(() => {
-      if (currentIndex <= fullText.length) {
-        setTerminalText(fullText.slice(0, currentIndex));
-        currentIndex++;
-      } else {
-        clearInterval(interval);
-      }
-    }, 50);
-
-    return () => clearInterval(interval);
-  }, []);
+  const email = ENV.EMAIL_ID || 'your.email@example.com';
+  const githubUrl = ENV.GITHUB_PROFILE_URL || 'https://github.com/ShlokRamteke';
+  const linkedinUrl = ENV.LINKEDIN_PROFILE_URL || 'https://linkedin.com';
 
   return (
-    <footer className="px-6 py-20 md:px-12 lg:px-20">
+    <footer className="relative z-10 px-6 py-20 md:px-12 lg:px-16">
       <div className="mx-auto max-w-6xl">
-        {/* Terminal output */}
-        <motion.div
-          className="mb-12 border border-[#1a1a1a] bg-[#0f0f0f] p-6"
-          whileHover={{ borderColor: '#00e6ff30' }}
-        >
-          <div className="mb-2 flex items-center gap-2">
-            <motion.div
-              className="h-3 w-3 rounded-full bg-red-500"
-              whileHover={{ scale: 1.2 }}
-            />
-            <motion.div
-              className="h-3 w-3 rounded-full bg-yellow-500"
-              whileHover={{ scale: 1.2 }}
-            />
-            <motion.div
-              className="h-3 w-3 rounded-full bg-green-500"
-              whileHover={{ scale: 1.2 }}
-            />
+        {/* Readiness Status Bar */}
+        <div className="spatial-plate mb-10 flex flex-wrap items-center justify-between gap-4 rounded-lg px-5 py-4">
+          <div className="flex items-center gap-3 font-mono-tech text-xs text-[#62b6ff]">
+            <span className="h-2 w-2 rounded-full bg-[#34d399]" />
+            <span>&gt; Systems green. Always down to talk agents, RAG, and hard engineering problems.</span>
           </div>
-          <div className="font-mono text-sm text-[#00e6ff]">
-            {terminalText}
-            <motion.span
-              className="ml-1 inline-block h-4 w-[2px] bg-[#00e6ff]"
-              animate={{ opacity: [1, 0, 1] }}
-              transition={{ duration: 0.8, repeat: Infinity }}
-            />
-          </div>
-        </motion.div>
+          <span className="font-mono-tech text-xs text-[#7f8ca6]">
+            Three.js GLSL Field · Production
+          </span>
+        </div>
 
-        {/* Contact grid */}
-        <div className="grid gap-6 md:grid-cols-3">
-          {/* Email */}
-          <ContactLink
-            icon={<Mail size={20} />}
+        {/* Direct Links Grid */}
+        <div className="grid gap-5 md:grid-cols-3">
+          <FooterLinkCard
+            icon={<Mail className="h-4 w-4 text-[#ff7e36]" />}
             label="Email"
-            value={ENV.EMAIL_ID || "your.email@example.com"}
-            href={`mailto:${ENV.EMAIL_ID || "your.email@example.com"}`}
+            value={email}
+            href={`mailto:${email}`}
           />
-
-          {/* GitHub */}
-          <ContactLink
-            icon={<Github size={20} />}
+          <FooterLinkCard
+            icon={<Github className="h-4 w-4 text-[#62b6ff]" />}
             label="GitHub"
-            value={ENV.GITHUB_PROFILE_URL?.replace("https://", "") || "github.com/username"}
-            href={ENV.GITHUB_PROFILE_URL || "https://github.com/username"}
+            value={githubUrl.replace('https://', '')}
+            href={githubUrl}
+            external
           />
-
-          {/* LinkedIn */}
-          <ContactLink
-            icon={<Linkedin size={20} />}
+          <FooterLinkCard
+            icon={<Linkedin className="h-4 w-4 text-[#62b6ff]" />}
             label="LinkedIn"
-            value={ENV.LINKEDIN_PROFILE_URL?.replace("https://", "") || "linkedin.com/in/username"}
-            href={ENV.LINKEDIN_PROFILE_URL || "https://linkedin.com/in/username"}
+            value={linkedinUrl.replace('https://', '')}
+            href={linkedinUrl}
+            external
           />
         </div>
 
-        {/* System info */}
-        <div className="mt-12 border-t border-[#1a1a1a] pt-8">
-          <div className="flex flex-wrap gap-x-8 gap-y-4 font-mono text-xs text-[#666]">
-            <motion.div
-              whileHover={{ color: '#00e6ff' }}
-            >
-              <span className="text-[#888]">BUILD:</span> 2026.08.18
-            </motion.div>
-            <motion.div
-              whileHover={{ color: '#00e6ff' }}
-            >
-              <span className="text-[#888]">VERSION:</span> 1.1.0
-            </motion.div>
-            <motion.div
-              whileHover={{ color: '#00e6ff' }}
-            >
-              <span className="text-[#888]">RUNTIME:</span> Production
-            </motion.div>
-            {/* <motion.div
-              whileHover={{ color: '#00e6ff' }}
-            >
-              <span className="text-[#888]">LICENSE:</span> MIT
-            </motion.div> */}
+        {/* Metadata Strip */}
+        <div
+          className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t pt-6 font-mono-tech text-xs text-[#7f8ca6]"
+          style={{ borderColor: 'rgba(232, 238, 250, 0.08)' }}
+        >
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <span>BUILD: 2026.12.02</span>
+            <span>RUNTIME: Production</span>
           </div>
+          <span>Shlok Ramteke — Bengaluru, India</span>
         </div>
       </div>
     </footer>
   );
 }
 
-function ContactLink({
+function FooterLinkCard({
   icon,
   label,
   value,
   href,
+  external = false,
 }: {
   icon: React.ReactNode;
   label: string;
   value: string;
   href: string;
+  external?: boolean;
 }) {
-  const [isHovered, setIsHovered] = useState(false);
-
   return (
-    <motion.a
+    <a
       href={href}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className="group block border border-[#1a1a1a] bg-[#0f0f0f] p-6 transition-colors hover:border-[#00e6ff]/30"
-      whileHover={{
-        y: -2,
-        boxShadow: '0 10px 30px rgba(0, 230, 255, 0.1)'
-      }}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+      className="spatial-plate group flex flex-col justify-between rounded-lg p-5"
     >
-      <div className="mb-4 flex items-center gap-3">
-        <motion.div
-          className="text-[#666] transition-colors group-hover:text-[#00e6ff]"
-          whileHover={{ scale: 1.2, rotate: 360 }}
-          transition={{ duration: 0.5 }}
-        >
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2.5 font-mono-tech text-xs text-[#9aa4b8]">
           {icon}
-        </motion.div>
-        <div className="font-mono text-sm text-[#888]">{label}</div>
+          <span>{label}</span>
+        </div>
+        <ArrowUpRight className="h-3.5 w-3.5 text-[#7f8ca6] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#ff7e36]" />
       </div>
-      <div className="text-sm text-[#e8e8e8]">{value}</div>
-
-      {isHovered && (
-        <motion.div
-          className="mt-4 h-[1px] bg-[#00e6ff]"
-          initial={{ width: 0 }}
-          animate={{ width: '100%' }}
-          transition={{ duration: 0.3 }}
-        />
-      )}
-    </motion.a>
+      <div className="mt-3 truncate text-sm font-medium text-[#f2f5fa]">{value}</div>
+    </a>
   );
 }

@@ -1,107 +1,130 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowUp, Menu, X, Terminal, Sparkles } from 'lucide-react';
-import { ENV } from '../utils/env';
+import { ArrowUp, Menu, X, Pause, Play, Compass, ArrowUpRight } from 'lucide-react';
 
 interface NavItem {
   label: string;
-  shortLabel: string;
   href: string;
   id: string;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: 'Capabilities', shortLabel: 'Skills', href: '#capabilities', id: 'capabilities' },
-  { label: 'Experience', shortLabel: 'Log', href: '#experience', id: 'experience' },
-  { label: 'Modules', shortLabel: 'Modules', href: '#auxiliary-modules', id: 'auxiliary-modules' },
-  { label: 'AI Systems', shortLabel: 'Systems', href: '#services', id: 'services' },
-  { label: 'Contact', shortLabel: 'Contact', href: '#contact', id: 'contact' },
+  { label: 'Capabilities', href: '#capabilities', id: 'capabilities' },
+  { label: 'Experience', href: '#experience', id: 'experience' },
+  { label: 'Academic', href: '#auxiliary-modules', id: 'auxiliary-modules' },
+  { label: 'AI Systems', href: '#services', id: 'services' },
+  { label: 'Contact', href: '#contact', id: 'contact' },
 ];
 
-export function NavigationDock() {
-  const [activeSection, setActiveSection] = useState<string>('');
-  const [isScrolled, setIsScrolled] = useState<boolean>(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+interface NavigationDockProps {
+  activeSection: string;
+  motionEnabled: boolean;
+  onToggleMotion: () => void;
+  onNavigateSection?: (sectionId: string) => void;
+}
+
+export function NavigationDock({
+  activeSection,
+  motionEnabled,
+  onToggleMotion,
+  onNavigateSection,
+}: NavigationDockProps) {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 150);
+      setIsScrolled(window.scrollY > 110);
     };
-
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-      Boolean
-    ) as HTMLElement[];
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      {
-        rootMargin: '-20% 0px -60% 0px',
-        threshold: 0,
-      }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-
-    return () => observer.disconnect();
-  }, []);
+  const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+    if (onNavigateSection) {
+      e.preventDefault();
+      onNavigateSection(sectionId);
+      setMobileMenuOpen(false);
+    } else {
+      setMobileMenuOpen(false);
+    }
+  };
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (onNavigateSection) {
+      onNavigateSection('hero');
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: motionEnabled ? 'smooth' : 'auto' });
   };
 
   return (
     <header
-      className={`fixed left-0 right-0 top-0 z-40 transition-all duration-300 ${
-        isScrolled
-          ? 'border-b border-[#1a1a1a] bg-[#0a0a0a]/90 backdrop-blur-md py-3 shadow-lg shadow-black/40'
-          : 'border-b border-transparent bg-transparent py-4'
-      }`}
+      className="fixed left-0 right-0 top-0 z-40 transition-all duration-300"
+      style={{
+        backgroundColor: isScrolled ? 'rgba(6, 7, 11, 0.84)' : 'transparent',
+        backdropFilter: isScrolled ? 'blur(16px)' : 'none',
+        borderBottom: isScrolled
+          ? '1px solid rgba(232, 238, 250, 0.09)'
+          : '1px solid transparent',
+        paddingTop: isScrolled ? '0.75rem' : '1.15rem',
+        paddingBottom: isScrolled ? '0.75rem' : '1.15rem',
+      }}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 md:px-12 lg:px-20">
-        {/* Left: Identity / Logo */}
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 md:px-12 lg:px-16">
+        {/* Identity Mark */}
         <a
           href="#hero"
-          className="group flex items-center gap-2 font-mono text-sm tracking-wide text-[#e8e8e8] transition-colors hover:text-[#00e6ff]"
-          aria-label="Scroll to top"
+          onClick={(e) => handleAnchorClick(e, 'hero')}
+          className="group flex items-center gap-3 text-[#f2f5fa] transition-colors hover:text-[#ff7e36]"
+          aria-label="Shlok Ramteke — Back to top"
         >
-          <div className="flex h-7 w-7 items-center justify-center border border-[#1f1f1f] bg-[#0d0d0d] transition-colors group-hover:border-[#00e6ff]/60">
-            <Terminal className="h-3.5 w-3.5 text-[#00e6ff]" />
-          </div>
-          <span className="font-medium">
-            SR <span className="text-[#666]">//</span> <span className="text-[#b8b8b8] group-hover:text-[#00e6ff]">AI_SYS</span>
+          <span
+            className="flex h-8 w-8 items-center justify-center rounded-md border transition-colors"
+            style={{
+              borderColor: 'rgba(232, 238, 250, 0.14)',
+              backgroundColor: 'rgba(12, 16, 25, 0.85)',
+            }}
+          >
+            <Compass className="h-4 w-4 text-[#ff7e36] transition-transform duration-500 group-hover:rotate-45" />
+          </span>
+          <span className="font-mono-tech text-xs font-medium tracking-wider text-[#f2f5fa]">
+            SHLOK.RAMTEKE
           </span>
         </a>
 
-        {/* Center: Desktop Navigation Pills */}
-        <nav className="hidden md:flex items-center gap-1 border border-[#1a1a1a] bg-[#0d0d0d]/80 px-2 py-1 backdrop-blur-sm" aria-label="Main Navigation">
+        {/* Desktop Spatial Navigation */}
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden md:flex items-center gap-1 rounded-md border px-1.5 py-1"
+          style={{
+            borderColor: 'rgba(232, 238, 250, 0.1)',
+            backgroundColor: 'rgba(12, 16, 25, 0.72)',
+            backdropFilter: 'blur(12px)',
+          }}
+        >
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <a
                 key={item.id}
                 href={item.href}
-                className={`relative px-3 py-1.5 font-mono text-xs transition-all duration-200 ${
-                  isActive
-                    ? 'text-[#00e6ff]'
-                    : 'text-[#8f8f8f] hover:text-[#e8e8e8]'
-                }`}
+                onClick={(e) => handleAnchorClick(e, item.id)}
+                className="relative rounded px-3 py-1.5 font-mono-tech text-xs transition-colors"
+                style={{
+                  color: isActive ? '#fff4ec' : '#9aa4b8',
+                }}
               >
                 {isActive && (
-                  <motion.div
-                    layoutId="activeNavIndicator"
-                    className="absolute inset-0 border border-[#00e6ff]/40 bg-[#00e6ff]/10"
-                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                  <motion.span
+                    layoutId="activeSpatialNav"
+                    className="absolute inset-0 rounded border"
+                    style={{
+                      borderColor: 'rgba(255, 126, 54, 0.55)',
+                      backgroundColor: 'rgba(255, 126, 54, 0.14)',
+                    }}
+                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
                   />
                 )}
                 <span className="relative z-10">{item.label}</span>
@@ -110,36 +133,68 @@ export function NavigationDock() {
           })}
         </nav>
 
-        {/* Right: Quick CTA & Back to Top */}
-        <div className="flex items-center gap-3">
+        {/* Right Controls: Motion Toggle + Top + Connect */}
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={onToggleMotion}
+            className="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 font-mono-tech text-xs transition-colors hover:border-[#62b6ff]/60 hover:text-[#62b6ff]"
+            style={{
+              borderColor: motionEnabled
+                ? 'rgba(98, 182, 255, 0.35)'
+                : 'rgba(232, 238, 250, 0.14)',
+              backgroundColor: 'rgba(12, 16, 25, 0.78)',
+              color: motionEnabled ? '#62b6ff' : '#9aa4b8',
+            }}
+            aria-label={motionEnabled ? 'Pause 3D field animation' : 'Play 3D field animation'}
+          >
+            {motionEnabled ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+            <span className="hidden sm:inline">{motionEnabled ? 'Pause 3D' : 'Play 3D'}</span>
+          </button>
+
           <AnimatePresence>
             {isScrolled && (
               <motion.button
-                initial={{ opacity: 0, scale: 0.8 }}
+                type="button"
+                initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.8 }}
+                exit={{ opacity: 0, scale: 0.9 }}
                 onClick={scrollToTop}
-                className="hidden sm:flex items-center gap-1 border border-[#1f1f1f] bg-[#0d0d0d] px-2.5 py-1.5 font-mono text-xs text-[#8f8f8f] transition-all hover:border-[#00e6ff]/60 hover:text-[#00e6ff]"
+                className="hidden sm:inline-flex items-center gap-1 rounded-md border px-2.5 py-1.5 font-mono-tech text-xs text-[#9aa4b8] transition-colors hover:border-[#ff7e36]/55 hover:text-[#f2f5fa]"
+                style={{
+                  borderColor: 'rgba(232, 238, 250, 0.12)',
+                  backgroundColor: 'rgba(12, 16, 25, 0.78)',
+                }}
                 aria-label="Scroll back to top"
               >
-                <ArrowUp className="h-3 w-3 text-[#00e6ff]" />
-                <span>TOP</span>
+                <ArrowUp className="h-3 w-3 text-[#ff7e36]" />
+                <span>Top</span>
               </motion.button>
             )}
           </AnimatePresence>
 
           <a
             href="#contact"
-            className="hidden sm:inline-flex items-center gap-1.5 border border-[#00e6ff]/60 bg-[#00e6ff]/10 px-3 py-1.5 font-mono text-xs font-medium text-[#00e6ff] transition-all hover:bg-[#00e6ff]/20 hover:shadow-[0_0_15px_rgba(0,230,255,0.2)]"
+            onClick={(e) => handleAnchorClick(e, 'contact')}
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-mono-tech text-xs font-medium transition-colors"
+            style={{
+              borderColor: 'rgba(255, 126, 54, 0.58)',
+              backgroundColor: 'rgba(255, 126, 54, 0.14)',
+              color: '#fff4ec',
+            }}
           >
-            <Sparkles className="h-3 w-3" />
-            <span>CONNECT</span>
+            <span>Connect</span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#ff7e36]" />
           </a>
 
-          {/* Mobile Menu Toggle */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="flex h-8 w-8 items-center justify-center border border-[#1f1f1f] bg-[#0d0d0d] text-[#8f8f8f] hover:text-[#00e6ff] md:hidden"
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="flex h-8 w-8 items-center justify-center rounded-md border text-[#b4bfd4] hover:text-[#f2f5fa] md:hidden"
+            style={{
+              borderColor: 'rgba(232, 238, 250, 0.14)',
+              backgroundColor: 'rgba(12, 16, 25, 0.85)',
+            }}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -155,37 +210,45 @@ export function NavigationDock() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="border-b border-[#1a1a1a] bg-[#0d0d0d] px-6 py-4 md:hidden"
+            className="border-b px-6 py-4 md:hidden"
+            style={{
+              borderColor: 'rgba(232, 238, 250, 0.1)',
+              backgroundColor: 'rgba(6, 7, 11, 0.96)',
+              backdropFilter: 'blur(18px)',
+            }}
           >
-            <nav className="flex flex-col space-y-2">
+            <nav className="flex flex-col gap-2" aria-label="Mobile Navigation">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
                   <a
                     key={item.id}
                     href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center justify-between border px-3 py-2 font-mono text-xs transition-colors ${
-                      isActive
-                        ? 'border-[#00e6ff]/40 bg-[#00e6ff]/10 text-[#00e6ff]'
-                        : 'border-[#1a1a1a] text-[#8f8f8f] hover:border-[#2b2b2b] hover:text-[#e8e8e8]'
-                    }`}
+                    onClick={(e) => handleAnchorClick(e, item.id)}
+                    className="flex items-center justify-between rounded-md border px-3.5 py-2.5 font-mono-tech text-xs transition-colors"
+                    style={{
+                      borderColor: isActive
+                        ? 'rgba(255, 126, 54, 0.55)'
+                        : 'rgba(232, 238, 250, 0.09)',
+                      backgroundColor: isActive
+                        ? 'rgba(255, 126, 54, 0.12)'
+                        : 'rgba(12, 16, 25, 0.7)',
+                      color: isActive ? '#fff4ec' : '#b4bfd4',
+                    }}
                   >
                     <span>{item.label}</span>
-                    <span className="text-xs text-[#666]">/{item.id}</span>
+                    <span className="text-[#7f8ca6]">#{item.id}</span>
                   </a>
                 );
               })}
-              <div className="pt-2">
-                <a
-                  href="#contact"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 border border-[#00e6ff] bg-[#00e6ff]/10 py-2.5 font-mono text-xs text-[#00e6ff]"
-                >
-                  <Sparkles className="h-3.5 w-3.5" />
-                  <span>INITIATE CONTACT</span>
-                </a>
-              </div>
+              <a
+                href="#contact"
+                onClick={(e) => handleAnchorClick(e, 'contact')}
+                className="btn-spatial-primary mt-2 w-full"
+              >
+                <span>Initiate Contact</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
             </nav>
           </motion.div>
         )}

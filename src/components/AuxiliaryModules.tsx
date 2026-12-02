@@ -1,17 +1,21 @@
-import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import React from 'react';
+import { GraduationCap, Award } from 'lucide-react';
 
-interface Module {
-  category: string;
-  items: {
-    title: string;
-    description: string;
-  }[];
+interface CredentialItem {
+  title: string;
+  description: string;
 }
 
-const MODULES: Module[] = [
+interface CredentialGroup {
+  category: string;
+  icon: React.ReactNode;
+  items: CredentialItem[];
+}
+
+const MODULES: CredentialGroup[] = [
   {
     category: 'Education',
+    icon: <GraduationCap className="h-4 w-4 text-[#62b6ff]" />,
     items: [
       {
         title: 'Master of Technology',
@@ -25,6 +29,7 @@ const MODULES: Module[] = [
   },
   {
     category: 'Academic Leadership',
+    icon: <Award className="h-4 w-4 text-[#ff7e36]" />,
     items: [
       {
         title: 'Departmental Postgraduate Representative',
@@ -34,81 +39,55 @@ const MODULES: Module[] = [
   },
 ];
 
-export function AuxiliaryModules() {
+export function AuxiliaryModules({ inFlight = false }: { inFlight?: boolean }) {
   return (
-    <section id="auxiliary-modules" className="scroll-mt-16 border-b border-[#1a1a1a] px-6 py-20 md:px-12 lg:px-20">
-      <div className="mx-auto max-w-6xl">
+    <section
+      id={inFlight ? undefined : 'auxiliary-modules'}
+      data-section="auxiliary-modules"
+      className="section-band scroll-mt-20 px-6 py-24 md:px-12 lg:px-16"
+    >
+      <div className="relative z-10 mx-auto max-w-6xl">
         <div className="mb-12">
-          <motion.h2
-            className="mb-2 font-mono text-2xl text-[#e8e8e8]"
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            Academic Background & Leadership
-          </motion.h2>
-          <motion.div
-            className="h-[1px] bg-[#00e6ff]"
-            initial={{ width: 0 }}
-            whileInView={{ width: 80 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          />
+          <h2 className="font-display-3d text-3xl font-bold text-[#f2f5fa] md:text-4xl">
+            Academic Background &amp; Leadership
+          </h2>
+          <div className="section-heading-rule mt-3" />
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">
-          {MODULES.map((module, index) => (
-            <motion.div
+          {MODULES.map((module) => (
+            <div
               key={module.category}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
+              className="spatial-plate scroll-elevation-reveal flex h-full flex-col rounded-lg p-6 md:p-7"
             >
-              <ModuleCard module={module} />
-            </motion.div>
+              <div className="flex items-center gap-2.5 border-b pb-4" style={{ borderColor: 'rgba(232, 238, 250, 0.08)' }}>
+                {module.icon}
+                <h3 className="font-display-3d text-xl font-bold text-[#f2f5fa]">
+                  {module.category}
+                </h3>
+              </div>
+
+              <div className="mt-5 space-y-4">
+                {module.items.map((item, i) => (
+                  <div
+                    key={i}
+                    className="rounded-md border p-4 transition-colors hover:border-[#62b6ff]/45"
+                    style={{
+                      borderColor: 'rgba(232, 238, 250, 0.08)',
+                      backgroundColor: 'rgba(6, 7, 11, 0.55)',
+                    }}
+                  >
+                    <div className="text-base font-semibold text-[#f2f5fa]">{item.title}</div>
+                    <div className="mt-1 font-mono-tech text-xs text-[#b4bfd4]">
+                      {item.description}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </div>
     </section>
-  );
-}
-
-function ModuleCard({ module }: { module: Module }) {
-  const [isHovered, setIsHovered] = useState(false);
-
-  return (
-    <motion.div
-      className="h-full border border-[#1a1a1a] bg-[#0f0f0f] p-6"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      whileHover={{
-        borderColor: '#00e6ff',
-        boxShadow: '0 0 20px rgba(0, 230, 255, 0.1)',
-      }}
-    >
-      <motion.div
-        className="mb-4 font-mono text-sm text-[#00e6ff]"
-        animate={{ x: isHovered ? 4 : 0 }}
-      >
-        /{module.category.toLowerCase().replace(' ', '_')}
-      </motion.div>
-      <div className="space-y-4">
-        {module.items.map((item, i) => (
-          <motion.div
-            key={i}
-            className="border-l-2 border-[#1a1a1a] pl-3 hover:border-[#00e6ff]"
-            initial={{ opacity: 0, x: -10 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1 }}
-            whileHover={{ x: 4 }}
-          >
-            <div className="mb-1 text-sm text-[#e8e8e8]">{item.title}</div>
-            <div className="text-xs text-[#888]">{item.description}</div>
-          </motion.div>
-        ))}
-      </div>
-    </motion.div>
   );
 }

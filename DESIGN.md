@@ -1,216 +1,199 @@
 ---
-name: Shlok Ramteke Portfolio
-description: Minimalist deep-tech engineering workspace with precision dark mode, muted obsidian surfaces, and sharp cyan luminescence.
+name: Shlok Ramteke Portfolio — Latent Vector Cartography
+description: Spatial deep-tech engineering portfolio anchored by a live Three.js GLSL shader terrain, volcanic obsidian surfaces, solar amber kinetic peaks, and ice cobalt vector contours.
 colors:
-  primary: "#00e6ff"
-  primary-glow: "rgba(0, 230, 255, 0.4)"
-  secondary: "#0096ff"
-  neutral-bg: "#0a0a0a"
-  neutral-surface: "#0d0d0d"
-  neutral-surface-alt: "#0f0f0f"
-  neutral-border: "#1a1a1a"
-  neutral-border-subtle: "#1f1f1f"
-  neutral-border-active: "#2b2b2b"
-  text-primary: "#e8e8e8"
-  text-secondary: "#b8b8b8"
-  text-muted: "#8f8f8f"
-  text-dim: "#666666"
-  status-success: "#22c55e"
-  status-warning: "#eab308"
-  status-error: "#ef4444"
+  primary: "#ff7e36"
+  primary-bright: "#ff975c"
+  primary-deep: "#ff631a"
+  primary-soft: "rgba(255, 126, 54, 0.14)"
+  secondary: "#62b6ff"
+  secondary-soft: "rgba(98, 182, 255, 0.12)"
+  status-live: "#34d399"
+  void-bg: "#06070b"
+  obsidian-surface: "#0c1019"
+  panel-translucent: "rgba(12, 16, 25, 0.78)"
+  border-ghost: "rgba(232, 238, 250, 0.09)"
+  border-subtle: "rgba(232, 238, 250, 0.14)"
+  text-primary: "#f2f5fa"
+  text-prose: "#c4cde0"
+  text-secondary: "#b4bfd4"
+  text-slate: "#9aa4b8"
+  text-muted: "#7f8ca6"
+  text-dim: "#5d6880"
 typography:
   display:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif"
-    fontSize: "clamp(2.5rem, 5vw, 3.75rem)"
-    fontWeight: 700
-    lineHeight: 1.1
-    letterSpacing: "-0.02em"
+    fontFamily: "'Bricolage Grotesque', system-ui, -apple-system, sans-serif"
+    fontSize: "clamp(2.85rem, 7vw, 5.6rem)"
+    fontWeight: 800
+    lineHeight: 0.94
+    letterSpacing: "-0.03em"
   headline:
-    fontFamily: "'Courier New', Courier, monospace"
-    fontSize: "1.5rem"
-    fontWeight: 500
-    lineHeight: 1.3
-    letterSpacing: "normal"
+    fontFamily: "'Bricolage Grotesque', system-ui, -apple-system, sans-serif"
+    fontSize: "clamp(1.875rem, 3.2vw, 2.25rem)"
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: "-0.03em"
   title:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif"
-    fontSize: "1.125rem"
+    fontFamily: "'Bricolage Grotesque', system-ui, -apple-system, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 700
+    lineHeight: 1.3
+    letterSpacing: "-0.02em"
+  body:
+    fontFamily: "'Manrope', system-ui, -apple-system, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.65
+    letterSpacing: "normal"
+  button:
+    fontFamily: "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace"
+    fontSize: "0.8125rem"
     fontWeight: 500
     lineHeight: 1.4
-    letterSpacing: "normal"
-  body:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 400
-    lineHeight: 1.6
-    letterSpacing: "normal"
+    letterSpacing: "0.03em"
   label:
-    fontFamily: "'Courier New', Courier, monospace"
+    fontFamily: "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace"
     fontSize: "0.75rem"
     fontWeight: 500
-    lineHeight: 1.2
-    letterSpacing: "0.05em"
+    lineHeight: 1.4
+    letterSpacing: "0.03em"
 rounded:
-  none: "0px"
-  sm: "2px"
-  md: "4px"
-  lg: "8px"
+  sm: "0.375rem"
+  md: "0.5rem"
   full: "9999px"
 spacing:
-  xs: "4px"
-  sm: "8px"
-  md: "16px"
-  lg: "24px"
-  xl: "32px"
-  xxl: "48px"
-  section: "80px"
+  sm: "0.75rem"
+  md: "1.5rem"
+  lg: "3rem"
+  section-y: "6rem"
 components:
   button-primary:
-    backgroundColor: "{colors.neutral-surface}"
-    textColor: "{colors.primary}"
-    typography: "{typography.label}"
-    rounded: "{rounded.none}"
-    padding: "12px 24px"
-  button-primary-hover:
-    backgroundColor: "{colors.neutral-surface-alt}"
-    textColor: "{colors.primary}"
-  card-default:
-    backgroundColor: "{colors.neutral-surface}"
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.void-bg}"
+    typography: "{typography.button}"
+    rounded: "{rounded.sm}"
+    padding: "0.82rem 1.5rem"
+  button-secondary:
+    backgroundColor: "rgba(12, 16, 25, 0.72)"
     textColor: "{colors.text-primary}"
-    rounded: "{rounded.none}"
-    padding: "24px"
-  badge-status:
-    backgroundColor: "{colors.neutral-bg}"
-    textColor: "{colors.text-muted}"
     typography: "{typography.label}"
     rounded: "{rounded.sm}"
-    padding: "4px 8px"
+    padding: "0.8rem 1.35rem"
+  spatial-plate:
+    backgroundColor: "{colors.panel-translucent}"
+    textColor: "{colors.text-primary}"
+    rounded: "{rounded.md}"
+    padding: "1.5rem"
 ---
 
-# Design System: Shlok Ramteke Portfolio
+# Design System: Shlok Ramteke Portfolio — Latent Vector Cartography
 
 ## Overview
 
-**Creative North Star: "The Deep Tech Lab"**
+**Creative North Star: "Latent Vector Cartography"**
 
-The visual language is an ultra-clean, minimalist engineering environment engineered for extreme signal density and architectural clarity. It replaces generic marketing tropes with a disciplined, low-noise dark canvas where every pixel communicates system health, precision, and verified technical execution.
+This portfolio treats the browser viewport as an active Three.js GLSL topographic observatory. Beneath smoked, translucent slate plates, a continuous FBM shader terrain, 2,200 depth-reactive particles, and a geodesic orbital core respond in real time to pointer forces, scroll velocity, and active section focus.
 
-Surfaces sit on a void obsidian plane (`#0a0a0a`), layered with subtle matte slabs (`#0d0d0d`) and defined by crisp 1px hairline wireframes (`#1a1a1a`). Electric laser cyan (`#00e6ff`) acts as the singular high-energy luminescence vector—reserved strictly for telemetry, live system status, interactive focus, and progress indicators. Monospace typography punctuates technical metadata, timestamps, and section headers, anchoring the aesthetic in serious systems engineering.
+The aesthetic rejects generic neon-cyan terminal clichés and identical icon-card grids. Hierarchy is driven by bold sculptural display typography, asymmetric spatial splits, calibrated ghost borders, and warm Solar Amber accents paired with cool Ice Cobalt vector isolines.
 
 **Key Characteristics:**
-- **Sleek & Restrained:** Matte dark surfaces with surgical luminescence rather than uncontrolled neon flood.
-- **Wireframe Precision:** 1px hairline borders define modular boundaries and spatial structure.
-- **Monospace Telemetry:** Technical metadata, headers, and badges use structured code-like typography.
-- **Interactive Statefulness:** Hover and focus states trigger instant border luminescence and subtle upward lift.
+- Continuous full-bleed Three.js WebGL shader terrain with anti-aliased vector contour lines and pointer wake physics.
+- Smoked translucent obsidian plates (`rgba(12, 16, 25, 0.78)`) framed by 1px ghost borders.
+- Warm Solar Amber primary kinetic focus balanced against Ice Cobalt telemetry and Signal Mint live status.
+- Strict WCAG 2.2.2 motion pause/play control and automatic `prefers-reduced-motion` static framing.
 
 ## Colors
 
-The palette balances a deep obsidian canvas with sharp laser cyan luminescence and neutral slate typography.
+Dark volcanic obsidian establishes high-contrast depth so luminous WebGL contours and bone-white typography stay crisp without glare.
 
 ### Primary
-- **Laser Cyan** (`#00e6ff`): The core accent and luminescent vector. Used for active system indicators, section highlight underlines, primary action borders, progress meters, and key telemetry.
-- **Laser Cyan Glow** (`rgba(0, 230, 255, 0.4)`): Ambient glow and radial backdrop mesh beneath primary hero headers.
+- **Solar Amber** (`#ff7e36`): Kinetic peaks, cursor ripple energy, primary action borders, active section highlights, and deployment CTA links.
 
 ### Secondary
-- **Cyber Cobalt** (`#0096ff`): Secondary depth gradient and subtle multi-agent network node highlight.
+- **Ice Cobalt** (`#62b6ff`): Topographic survey grid lines, vector coordinate readouts, domain icons, and repository links.
+
+### Tertiary
+- **Signal Mint** (`#34d399`): Live deployment status pills and production availability indicators.
 
 ### Neutral
-- **Void Obsidian** (`#0a0a0a`): The root background canvas plane.
-- **Substrate Carbon** (`#0d0d0d`): Primary container and card surface background.
-- **Terminal Slate** (`#0f0f0f`): Secondary card background and terminal console backdrop.
-- **Wireframe Zinc** (`#1a1a1a`): Default 1px dividing lines and quiet card borders.
-- **Subtle Grid Border** (`#1f1f1f`): Active card border at rest.
-- **Active Grid Border** (`#2b2b2b`): Metadata badge borders and elevated container outlines.
-- **Terminal White** (`#e8e8e8`): Primary text foreground for high legibility.
-- **Steel Gray** (`#b8b8b8`): Secondary descriptive text and body copy.
-- **Dim Carbon** (`#8f8f8f`): Monospace metadata, labels, and timestamps.
-- **Muted Steel** (`#666666`): Footer build labels and quiet system stamps.
-
-### Status
-- **Operational Green** (`#22c55e`): Live running service status and healthy process indicators.
-- **Warning Amber** (`#eab308`): Initializing service state and warm telemetry.
-- **Alert Crimson** (`#ef4444`): Terminal error indicators and critical stop indicators.
+- **Volcanic Void** (`#06070b`): Root canvas background and WebGL horizon fog.
+- **Smoked Observatory Slate** (`#0c1019` / `rgba(12, 16, 25, 0.78)`): Translucent spatial plates and navigation containers.
+- **Ghost Grid Hairline** (`rgba(232, 238, 250, 0.09)`): Resting architectural 1px plate borders and section dividers.
+- **Bone White** (`#f2f5fa`): Primary display headings and high-contrast titles.
+- **Mist Slate** (`#b4bfd4`): Primary body copy and descriptions.
+- **Horizon Muted** (`#7f8ca6`): Telemetry labels, stack version tags, and secondary captions.
 
 ### Named Rules
-**The Luminescence Rarity Rule.** Laser cyan (`#00e6ff`) must cover ≤8% of any viewport. Its power comes from high contrast against the void obsidian plane; flooding backgrounds in cyan destroys its signal value.
-**The Hairline Boundary Rule.** All surface separation occurs through 1px wireframe borders (`#1a1a1a` or `#1f1f1f`) and subtle background shifts (`#0a0a0a` vs `#0d0d0d`), never through heavy drop shadows.
+**The Ghost Calibration Rule.** Resting UI plates stay anchored with subtle 1px ghost borders (`rgba(232, 238, 250, 0.09)`); Solar Amber (`#ff7e36`) and Ice Cobalt (`#62b6ff`) illuminate only active states, telemetry peaks, and interactive focus.
 
 ## Typography
 
-**Display Font:** System Sans (`-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif`)
-**Body Font:** System Sans (`-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif`)
-**Label / Mono Font:** System Monospace (`'Courier New', Courier, ui-monospace, Menlo, Monaco, monospace`)
+**Display Font:** Bricolage Grotesque (with `system-ui, -apple-system, sans-serif` fallback)
+**Body Font:** Manrope (with `system-ui, -apple-system, sans-serif` fallback)
+**Label/Mono Font:** JetBrains Mono (with `ui-monospace, SFMono-Regular, monospace` fallback)
 
-**Character:** Technical, utilitarian, and scannable. Clean sans-serif handles fast human reading for long descriptions, while monospace delivers crisp telemetry and machine-like precision for headers and metadata.
+**Character:** Sculptural grotesque display proportions with tight negative tracking create unmistakable architectural authority above clean humanist body prose and tabular-numeral telemetry.
 
 ### Hierarchy
-- **Display** (Bold 700, `clamp(2.5rem, 5vw, 3.75rem)`, line-height 1.1): Hero headline introducing identity and engineering focus.
-- **Headline** (Medium 500, `1.5rem` / `24px`, line-height 1.3, monospace): Section headers accompanied by an animated 1px cyan indicator line.
-- **Title** (Medium 500, `1.125rem` / `18px`, line-height 1.4): Card titles, project names, and module headers.
-- **Body** (Regular 400, `0.875rem` / `14px` or `1rem` / `16px`, line-height 1.6, text `#b8b8b8`): Descriptive project details, experience outcomes, and overview copy.
-- **Label / Code** (Medium 500, `0.75rem` / `12px`, letter-spacing `0.05em`, monospace, text `#8f8f8f` or `#00e6ff`): Badges, stack pills, timestamps, and terminal telemetry.
+- **Display** (`800`, `clamp(2.75rem, 6.8vw, 5.4rem)`, `0.96`): Hero identity (`SHLOK RAMTEKE`) anchored directly above the 3D terrain.
+- **Headline** (`700`, `clamp(1.875rem, 3.2vw, 2.25rem)`, `1.15`): Section headings (`h2`) paired with a 72px amber-to-cobalt hairline rule, never preceded by eyebrow kickers.
+- **Title** (`700`, `1.25rem`, `1.3`): Card, project, and domain headings.
+- **Body** (`400`, `1rem`, `1.65`): Descriptions, engineering outcomes, and project narratives.
+- **Label** (`500`, `0.75rem`, `1.4`, `0.03em` tracking): Telemetry readouts, timestamps, tech stack tags, and action controls using `tabular-nums`.
 
 ### Named Rules
-**The Monospace Anchor Rule.** Every major section title and structural metadata label must render in monospace font (`font-mono`) to preserve the engineering console feel.
+**The Zero-Eyebrow Rule.** Section and hero headings carry their own authority through scale and weight—never place small uppercase kicker labels above `h1` or `h2` headings.
 
 ## Layout
 
-The spatial model relies on a centered 72rem (`1152px` / `max-w-6xl`) structural grid with generous vertical rhythm (`py-20` / `80px`) and distinct section divider borders (`border-b border-[#1a1a1a]`).
+Content sits inside a centered `max-w-6xl` (`72rem`) container floating above the fixed Three.js WebGL stage (`z-0`), with generous vertical rhythm (`py-24` / `96px`) and horizontal breathing room (`px-6 md:px-12 lg:px-16`).
 
-- **Grid Architecture:** Multi-column layouts use standard 2-column or 3-column CSS grids (`grid md:grid-cols-2 lg:grid-cols-3 gap-6`).
-- **Section Padding:** Consistent horizontal breathing room (`px-6 md:px-12 lg:px-20`) across all standard viewports.
-- **Density:** High-density scannability inside cards (`p-6` to `p-8`) paired with spacious separation between thematic sections.
+- **Asymmetric Composition:** Hero splits 8/4 columns (editorial stack + shader preset deck on the left, spatial operator plate on the right); flagship project `CipherForm` spans a 12-column split (7/5) above a 2-column grid for remaining deployments.
+- **Interactive Filtering:** Capabilities provide an instant domain tab switcher (`All Domains`, `Agentic AI`, `RAG`, `Full-Stack`, `Cloud`) above a 2-column matrix.
 
 ## Elevation & Depth
 
-Depth is established strictly through **tonal layering and border luminescence**, rather than floating drop shadows.
+Depth combines real-time 3D WebGL perspective behind the DOM with translucent backdrop-blurred plates (`backdrop-filter: blur(14px)`) and pointer-tracked CSS 3D tilt (`perspective: 1100px`).
 
-- **At Rest:** Flat surfaces (`#0d0d0d`) sit directly above the base canvas (`#0a0a0a`) with 1px dark borders (`#1f1f1f`).
-- **On Hover:** Interactive cards shift their border color toward cyan (`hover:border-[#00e6ff]/60`), elevate subtly (`translateY(-2px)`), and emit a soft ambient cyan glow (`box-shadow: 0 10px 30px rgba(0, 230, 255, 0.1)`).
-- **Background Depth:** Subtle, slow-moving blurred radial gradients (`blur(120px)`) create deep ambient atmospheric luminescence behind the hero section.
+### Shadow Vocabulary
+- **Spatial Plate Rest** (`0 22px 55px -20px rgba(0, 0, 0, 0.72), 0 4px 16px -4px rgba(0, 0, 0, 0.5)`): Separates translucent plates from the moving terrain below.
+- **Spatial Plate Hover** (`0 28px 68px -18px rgba(0, 0, 0, 0.85), 0 8px 28px -8px rgba(255, 126, 54, 0.18)`): Reinforces forward Z-axis lift during pointer tilt.
 
 ### Named Rules
-**The Flat-By-Default Rule.** Surfaces remain flat and flush at rest. Elevation and luminescence activate exclusively as a response to user interaction or active system state.
+**The Depth-Legibility Rule.** Text-bearing plates always apply translucent slate backing (`rgba(12, 16, 25, 0.78)`) and `blur(14px)` so moving Three.js particles never compromise body contrast.
 
 ## Shapes
 
-- **Form Language:** Sharp geometric architecture with subtle edge softening.
-- **Corner Radii:** Rectangular / zero-radius (`0px`) on main section blocks, cards, and primary action buttons; micro-radii (`2px` to `4px`) on badges and input fields; full circular (`9999px`) exclusively for status indicator dots.
-- **Borders:** Consistent 1px solid stroke across all containers and dividers.
+- **Corner Radii:** Crisp 6px (`0.375rem`) on buttons, inputs, and inner tiles; 8px (`0.5rem`) on primary spatial plates; full pills (`9999px`) strictly for live status indicators.
+- **Borders:** Uniform 1px solid strokes everywhere; never use multi-pixel colored left/right accent bars.
 
 ## Components
 
-### Section Header
-- **Structure:** Monospace title in `#e8e8e8` (`text-2xl font-mono`) with a responsive animated underline indicator (`h-[1px] bg-[#00e6ff]`).
-- **Motion:** Fade-in from left (`x: -20` to `0`) with underline expanding to `80px`.
+### Buttons
+- **Shape:** Subtle architectural rounding (`0.375rem`).
+- **Primary:** Solid Solar Amber gradient (`#ff7e36` to `#ff631a`), `1px` `#ff975c` border, `#06070b` bold JetBrains Mono label, `-2px` vertical lift and warm shadow glow on hover.
+- **Secondary:** Smoked slate fill (`rgba(12, 16, 25, 0.72)`), `1px` subtle border, transitions to `#62b6ff` border and text on hover.
 
-### Project & Service Cards
-- **Background:** `#0d0d0d` / `#0f0f0f` with 1px border (`#1f1f1f`).
-- **Padding:** `24px` (`p-6`) on mobile, `32px` (`p-8`) on desktop.
-- **Hover State:** Border shifts to `rgba(0, 230, 255, 0.6)`, surface elevates `-2px`, and an animated cyan hairline accent traces the interaction.
-- **Tags & Stack:** Monospace pill chips with `#111` background and `#2b2b2b` border.
+### Spatial Plates & 3D Tilt Cards
+- **Corner Style:** `0.5rem` radius.
+- **Background:** `rgba(12, 16, 25, 0.78)` with `blur(14px)`.
+- **Behavior:** Tracks cursor position (`--pointer-x`, `--pointer-y`) for subtle `rotateX`/`rotateY` perspective tilt and radial amber specular sheen; disabled automatically when 3D motion is paused or reduced-motion is preferred.
 
-### Timeline Experience Log
-- **Structure:** Vertical left hairline indicator (`w-[2px] bg-[#00e6ff]/70`) with interactive timeline node dot (`h-3 w-3`).
-- **Content:** Monospace timestamp chip, company name, role, and bulleted engineering impact outcomes.
+### Navigation Dock
+- **Structure:** Fixed top bar transitioning from transparent at `y=0` to frosted obsidian (`rgba(6, 7, 11, 0.84)`) on scroll, featuring active spring indicator, `Pause 3D` / `Play 3D` motion control, `Top` shortcut, and `Connect` action.
 
-### Interactive Buttons & Action Links
-- **Primary:** Dark substrate fill (`#0d0d0d`), 1px cyan-tinted border, monospace uppercase text, hover lift with cyan glow.
-- **Secondary / External Link:** Ghost container with icon rotation (`rotate-45` on hover) and text color shift to `#00e6ff`.
-
-### Terminal Console
-- **Structure:** Top window controls (red, yellow, green status dots) over `#0f0f0f` container.
-- **Text:** Typewriter output in `#00e6ff` with blinking cursor block (`animate-pulse`).
+### Inputs & Transmission Console
+- **Style:** `rgba(6, 7, 11, 0.72)` fill, `1px` subtle border, `0.375rem` radius, `caret-color: #ff7e36`.
+- **Focus:** Border shifts to `#ff7e36` with `2px solid #ff7e36` focus-visible ring (`3px` offset).
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use 1px wireframe borders (`#1a1a1a`, `#1f1f1f`) to structure content and define component boundaries.
-- **Do** reserve Laser Cyan (`#00e6ff`) for high-signal elements: active states, live indicators, key badges, and interactive hovers.
-- **Do** use monospace typography for technical metadata, timestamps, tech stack tags, and section headers.
-- **Do** ensure all interactive elements have responsive hover states (border shift, subtle lift, or indicator expansion).
+- **Do** keep continuous Three.js motion paired with the visible `Pause 3D` / `Play 3D` toggle and `prefers-reduced-motion` support.
+- **Do** preserve `1px` hairline ghost borders (`rgba(232, 238, 250, 0.09)`) and translucent plate backing above the WebGL stage.
+- **Do** reserve `JetBrains Mono` (`tabular-nums`) for telemetry, coordinates, timestamps, stack tags, and code-level controls.
 
 ### Don't:
-- **Don't** use generic SaaS purple or blue gradients, bubbly pill cards, or decorative stock illustrations.
-- **Don't** apply heavy blurred drop shadows on resting surfaces—rely on tonal contrast and wireframe borders.
-- **Don't** use gimmicky retro terminal clutter (green-on-black CRT scanlines or unreadable wall-of-text layouts).
-- **Don't** use bright background colors or light mode surfaces that break the dark deep-tech atmosphere.
+- **Don't** add gradient text fills, eyebrow kickers above headings, or multi-pixel left/right card borders.
+- **Don't** revert to flat `#00e6ff` cyan-on-black terminal tropes or identical uniform card grids.
+- **Don't** render full-page motion without an accessible static state or reduced-motion override.

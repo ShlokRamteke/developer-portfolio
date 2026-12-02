@@ -1,9 +1,17 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
-import { Loader2, CheckCircle2, AlertTriangle, Send } from 'lucide-react';
+import {
+  Loader2,
+  CheckCircle2,
+  AlertTriangle,
+  Send,
+  ArrowUpRight,
+  Github,
+  Linkedin,
+  Mail,
+} from 'lucide-react';
 import { ENV } from '../utils/env';
 
-export function Contact() {
+export function Contact({ inFlight = false }: { inFlight?: boolean }) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -12,39 +20,43 @@ export function Contact() {
   const [result, setResult] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const email = ENV.EMAIL_ID || 'your.email@example.com';
+  const githubUrl = ENV.GITHUB_PROFILE_URL || 'https://github.com/ShlokRamteke';
+  const linkedinUrl = ENV.LINKEDIN_PROFILE_URL || 'https://linkedin.com';
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
     setResult(null);
   };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setIsSubmitting(true);
-    setResult("TRANSMITTING...");
-    
-    const formData = new FormData(event.currentTarget);
-    const name = formData.get("name");
-    const email = formData.get("email");
-    const message = formData.get("message");
+    setResult('TRANSMITTING...');
+
+    const payload = new FormData(event.currentTarget);
+    const name = payload.get('name');
+    const userEmail = payload.get('email');
+    const message = payload.get('message');
 
     const accessKey = ENV.ACCESS_KEY_FORM;
     if (!accessKey) {
-      console.error("Access key is not defined");
-      setResult("Error: Form configuration is missing");
+      console.error('Access key is not defined');
+      setResult('Error: Form configuration is missing');
       setIsSubmitting(false);
       return;
     }
 
-    formData.append("access_key", accessKey);
-    formData.append("from_name", name as string);
-    formData.append("reply_to", email as string);
-    formData.append("message", message as string);
+    payload.append('access_key', accessKey);
+    payload.append('from_name', name as string);
+    payload.append('reply_to', userEmail as string);
+    payload.append('message', message as string);
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData,
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: payload,
       });
 
       const data = await response.json();
@@ -54,12 +66,12 @@ export function Contact() {
         setFormData({ name: '', email: '', message: '' });
         (event.target as HTMLFormElement).reset();
       } else {
-        console.error("Error", data);
-        setResult(data.message || "Something went wrong. Please try again.");
+        console.error('Error', data);
+        setResult(data.message || 'Something went wrong. Please try again.');
       }
     } catch (error) {
-      console.error("Error submitting form:", error);
-      setResult("Failed to send message. Please try again later.");
+      console.error('Error submitting form:', error);
+      setResult('Failed to send message. Please try again later.');
     } finally {
       setIsSubmitting(false);
     }
@@ -67,179 +79,236 @@ export function Contact() {
 
   return (
     <section
-      id="contact"
-      className="scroll-mt-16 border-b border-[#1a1a1a] px-6 py-20 md:px-12 lg:px-20"
+      id={inFlight ? undefined : 'contact'}
+      data-section="contact"
+      className="section-band scroll-mt-20 px-6 py-24 md:px-12 lg:px-16"
     >
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-12">
-          <motion.h2
-            className="mb-2 font-mono text-2xl text-[#e8e8e8]"
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            Contact Me
-          </motion.h2>
-          <motion.div
-            className="h-[1px] bg-[#00e6ff]"
-            initial={{ width: 0 }}
-            whileInView={{ width: 80 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          />
-          <motion.p
-            className="mt-4 text-sm text-[#b8b8b8] md:text-base"
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
-          >
-            Have an autonomous agent architecture, RAG system, or engineering role to discuss? Reach out below.
-          </motion.p>
-        </div>
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+          {/* Left Brief + Direct Channels */}
+          <div className="lg:col-span-5">
+            <h2 className="font-display-3d text-3xl font-bold text-[#f2f5fa] md:text-4xl">
+              Initiate Contact
+            </h2>
+            <div className="section-heading-rule mt-3" />
 
-        <motion.div
-          className="mx-auto max-w-lg"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-        >
-          <form
-            onSubmit={handleSubmit}
-            className="space-y-4 border border-[#1a1a1a] bg-[#0f0f0f] p-6 md:p-8"
-          >
-            {/* Name Field */}
-            <motion.div
-              className="space-y-2 pt-1"
-              initial={{ opacity: 0, x: -10 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.5 }}
-            >
-              <label
-                htmlFor="name"
-                className="block text-sm font-mono text-[#888] mb-1"
-              >
-                NAME
-              </label>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                required
-                value={formData.name}
-                onChange={handleChange}
-                className="w-full border border-[#1a1a1a] bg-[#0a0a0a] px-4 py-3 font-mono text-sm text-[#e8e8e8] transition-colors placeholder:text-[#666] focus:border-[#00e6ff] focus:outline-none focus:ring-1 focus:ring-[#00e6ff]"
-                placeholder="Enter your name"
-              />
-            </motion.div>
+            <p className="mt-4 max-w-md text-base leading-relaxed text-[#b4bfd4]">
+              Building an autonomous agent pipeline, RAG engine, or looking for an AI-focused
+              engineer? Drop a signal below.
+            </p>
 
-            {/* Email Field */}
-            <motion.div
-              className="space-y-2"
-              initial={{ opacity: 0, x: -10 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.6 }}
-            >
-              <label
-                htmlFor="email"
-                className="block text-sm font-mono text-[#888] mb-1"
-              >
-                EMAIL
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                required
-                value={formData.email}
-                onChange={handleChange}
-                className="w-full border border-[#1a1a1a] bg-[#0a0a0a] px-4 py-3 font-mono text-sm text-[#e8e8e8] transition-colors placeholder:text-[#666] focus:border-[#00e6ff] focus:outline-none focus:ring-1 focus:ring-[#00e6ff]"
-                placeholder="Enter your email"
-              />
-            </motion.div>
+            <div className="spatial-plate mt-6 rounded-lg p-4 font-mono-tech text-xs">
+              <div className="flex items-center justify-between text-[#9aa4b8]">
+                <span className="inline-flex items-center gap-2 text-[#62b6ff]">
+                  <span className="h-2 w-2 rounded-full bg-[#34d399]" />
+                  <span>Systems green · Open to collaborate</span>
+                </span>
+              </div>
 
-            {/* Message Field */}
-            <motion.div
-              className="space-y-2"
-              initial={{ opacity: 0, x: -10 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.7 }}
-            >
-              <label
-                htmlFor="message"
-                className="block text-sm font-mono text-[#888] mb-1"
-              >
-                MESSAGE
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                required
-                rows={5}
-                value={formData.message}
-                onChange={handleChange}
-                className="w-full resize-none border border-[#1a1a1a] bg-[#0a0a0a] px-4 py-3 font-mono text-sm text-[#e8e8e8] transition-colors placeholder:text-[#666] focus:border-[#00e6ff] focus:outline-none focus:ring-1 focus:ring-[#00e6ff]"
-                placeholder="Describe project requirements or opportunity..."
-              />
-            </motion.div>
-
-            {/* Result Message */}
-            {result && (
-              <motion.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className={`flex items-center gap-2 border p-3 font-mono text-xs ${
-                  result.includes('success') || result.includes('sent successfully')
-                    ? 'border-green-500/30 bg-green-500/10 text-green-400'
-                    : result.includes('TRANSMITTING')
-                    ? 'border-[#00e6ff]/30 bg-[#00e6ff]/10 text-[#00e6ff]'
-                    : 'border-red-500/30 bg-red-500/10 text-red-400'
-                }`}
-              >
-                {result.includes('success') ? (
-                  <CheckCircle2 className="h-4 w-4 text-green-400 flex-shrink-0" />
-                ) : result.includes('TRANSMITTING') ? (
-                  <Loader2 className="h-4 w-4 text-[#00e6ff] animate-spin flex-shrink-0" />
-                ) : (
-                  <AlertTriangle className="h-4 w-4 text-red-400 flex-shrink-0" />
+              <div className="mt-3 space-y-2">
+                {ENV.EMAIL_ID && (
+                  <a
+                    href={`mailto:${email}`}
+                    className="flex items-center justify-between rounded-md border px-3 py-2 text-[#f2f5fa] transition-colors hover:border-[#ff7e36]/55 hover:text-[#ff7e36]"
+                    style={{
+                      borderColor: 'rgba(232, 238, 250, 0.09)',
+                      backgroundColor: 'rgba(6, 7, 11, 0.55)',
+                    }}
+                  >
+                    <span className="inline-flex items-center gap-2 truncate">
+                      <Mail className="h-3.5 w-3.5 text-[#ff7e36]" />
+                      <span className="truncate">{email}</span>
+                    </span>
+                    <ArrowUpRight className="h-3.5 w-3.5 flex-shrink-0" />
+                  </a>
                 )}
-                <span>{result}</span>
-              </motion.div>
-            )}
 
-            {/* Submit Button */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.8 }}
+                {inFlight && (
+                  <div className="grid grid-cols-2 gap-2">
+                    <a
+                      href={githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between rounded-md border px-3 py-2 text-[#f2f5fa] transition-colors hover:border-[#62b6ff]/60 hover:text-[#62b6ff]"
+                      style={{
+                        borderColor: 'rgba(232, 238, 250, 0.09)',
+                        backgroundColor: 'rgba(6, 7, 11, 0.55)',
+                      }}
+                    >
+                      <span className="inline-flex items-center gap-1.5">
+                        <Github className="h-3.5 w-3.5 text-[#62b6ff]" />
+                        <span>GitHub</span>
+                      </span>
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                    <a
+                      href={linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between rounded-md border px-3 py-2 text-[#f2f5fa] transition-colors hover:border-[#62b6ff]/60 hover:text-[#62b6ff]"
+                      style={{
+                        borderColor: 'rgba(232, 238, 250, 0.09)',
+                        backgroundColor: 'rgba(6, 7, 11, 0.55)',
+                      }}
+                    >
+                      <span className="inline-flex items-center gap-1.5">
+                        <Linkedin className="h-3.5 w-3.5 text-[#62b6ff]" />
+                        <span>LinkedIn</span>
+                      </span>
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Form Console */}
+          <div className="scroll-elevation-reveal lg:col-span-7">
+            <form
+              onSubmit={handleSubmit}
+              className={`spatial-plate rounded-lg ${inFlight ? 'space-y-3.5 p-5 md:p-6' : 'space-y-5 p-6 md:p-8'}`}
             >
-              <motion.button
+              <div className={inFlight ? 'grid gap-3.5 sm:grid-cols-2' : 'space-y-5'}>
+                <div>
+                  <label
+                    htmlFor="name"
+                    className="mb-1.5 block font-mono-tech text-xs text-[#9aa4b8]"
+                  >
+                    NAME
+                  </label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={handleChange}
+                    className={`w-full rounded-md border px-3.5 font-mono-tech text-sm text-[#f2f5fa] placeholder:text-[#5d6880] transition-colors focus:border-[#ff7e36] focus:outline-none ${inFlight ? 'py-2.5' : 'py-3'}`}
+                    style={{
+                      borderColor: 'rgba(232, 238, 250, 0.12)',
+                      backgroundColor: 'rgba(6, 7, 11, 0.72)',
+                    }}
+                    placeholder="Enter your name"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="mb-1.5 block font-mono-tech text-xs text-[#9aa4b8]"
+                  >
+                    EMAIL
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
+                    className={`w-full rounded-md border px-3.5 font-mono-tech text-sm text-[#f2f5fa] placeholder:text-[#5d6880] transition-colors focus:border-[#ff7e36] focus:outline-none ${inFlight ? 'py-2.5' : 'py-3'}`}
+                    style={{
+                      borderColor: 'rgba(232, 238, 250, 0.12)',
+                      backgroundColor: 'rgba(6, 7, 11, 0.72)',
+                    }}
+                    placeholder="Enter your email"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="message"
+                  className="mb-1.5 block font-mono-tech text-xs text-[#9aa4b8]"
+                >
+                  MESSAGE
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows={inFlight ? 3 : 5}
+                  value={formData.message}
+                  onChange={handleChange}
+                  className={`w-full resize-none rounded-md border px-3.5 font-mono-tech text-sm text-[#f2f5fa] placeholder:text-[#5d6880] transition-colors focus:border-[#ff7e36] focus:outline-none ${inFlight ? 'py-2.5' : 'py-3'}`}
+                  style={{
+                    borderColor: 'rgba(232, 238, 250, 0.12)',
+                    backgroundColor: 'rgba(6, 7, 11, 0.72)',
+                  }}
+                  placeholder="Describe project requirements or opportunity..."
+                />
+              </div>
+
+              {result && (
+                <div
+                  role="status"
+                  className="flex items-center gap-2.5 rounded-md border p-3 font-mono-tech text-xs"
+                  style={{
+                    borderColor:
+                      result.includes('success') || result.includes('sent successfully')
+                        ? 'rgba(52, 211, 153, 0.4)'
+                        : result.includes('TRANSMITTING')
+                        ? 'rgba(98, 182, 255, 0.4)'
+                        : 'rgba(239, 68, 68, 0.45)',
+                    backgroundColor:
+                      result.includes('success') || result.includes('sent successfully')
+                        ? 'rgba(52, 211, 153, 0.1)'
+                        : result.includes('TRANSMITTING')
+                        ? 'rgba(98, 182, 255, 0.1)'
+                        : 'rgba(239, 68, 68, 0.1)',
+                    color:
+                      result.includes('success') || result.includes('sent successfully')
+                        ? '#34d399'
+                        : result.includes('TRANSMITTING')
+                        ? '#62b6ff'
+                        : '#fca5a5',
+                  }}
+                >
+                  {result.includes('success') ? (
+                    <CheckCircle2 className="h-4 w-4 flex-shrink-0" />
+                  ) : result.includes('TRANSMITTING') ? (
+                    <Loader2 className="h-4 w-4 animate-spin flex-shrink-0" />
+                  ) : (
+                    <AlertTriangle className="h-4 w-4 flex-shrink-0" />
+                  )}
+                  <span>{result}</span>
+                </div>
+              )}
+
+              <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex w-full items-center justify-center gap-2 border border-[#00e6ff] bg-[#00e6ff]/10 px-6 py-3 font-mono text-xs font-medium uppercase tracking-wider text-[#00e6ff] transition-all hover:bg-[#00e6ff]/20 hover:shadow-[0_0_20px_rgba(0,230,255,0.25)] disabled:opacity-50 disabled:cursor-not-allowed"
-                whileHover={{ scale: isSubmitting ? 1 : 1.01 }}
-                whileTap={{ scale: isSubmitting ? 1 : 0.99 }}
+                className="btn-spatial-primary w-full disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <Loader2 className="h-4 w-4 animate-spin" />
                     <span>TRANSMITTING...</span>
                   </>
                 ) : (
                   <>
-                    <Send className="h-3.5 w-3.5" />
+                    <Send className="h-4 w-4" />
                     <span>SEND MESSAGE</span>
                   </>
                 )}
-              </motion.button>
-            </motion.div>
-          </form>
-        </motion.div>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        {inFlight && (
+          <div
+            className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t pt-4 font-mono-tech text-xs text-[#7f8ca6]"
+            style={{ borderColor: 'rgba(232, 238, 250, 0.08)' }}
+          >
+            <div className="flex flex-wrap gap-x-6 gap-y-1">
+              <span>BUILD: 2026.12.02</span>
+              <span>RUNTIME: Production</span>
+            </div>
+            <span>Shlok Ramteke — Bengaluru, India</span>
+          </div>
+        )}
       </div>
     </section>
   );

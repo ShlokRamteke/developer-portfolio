@@ -1,0 +1,335 @@
+/* ==========================================================================
+   Latent Vector Cartography — Design System & Spatial Stylesheet
+   ========================================================================== */
+
+:root {
+  --bg-void: #06070b;
+  --bg-obsidian: #090b11;
+  --bg-panel: rgba(12, 16, 25, 0.78);
+  --bg-panel-solid: #0c1019;
+  --bg-panel-hover: rgba(17, 23, 36, 0.9);
+  --bg-chip: rgba(19, 25, 39, 0.85);
+
+  --border-ghost: rgba(232, 238, 250, 0.09);
+  --border-subtle: rgba(232, 238, 250, 0.14);
+  --border-cobalt: rgba(98, 182, 255, 0.42);
+  --border-amber: rgba(255, 126, 54, 0.58);
+
+  --text-primary: #f2f5fa;
+  --text-secondary: #c4cde0;
+  --text-muted: #9aa4b8;
+  --text-dim: #7f8ca6;
+
+  --accent-amber: #ff7e36;
+  --accent-amber-soft: rgba(255, 126, 54, 0.14);
+  --accent-cobalt: #62b6ff;
+  --accent-cobalt-soft: rgba(98, 182, 255, 0.12);
+  --accent-mint: #34d399;
+  --accent-mint-soft: rgba(52, 211, 153, 0.14);
+
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-mono-tech: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-plate: 0 22px 55px -20px rgba(0, 0, 0, 0.72), 0 4px 16px -4px rgba(0, 0, 0, 0.5);
+  --shadow-plate-hover: 0 28px 68px -18px rgba(0, 0, 0, 0.85), 0 8px 28px -8px rgba(255, 126, 54, 0.18);
+}
+
+/* Browser Surface Styling */
+html {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  scrollbar-color: rgba(255, 126, 54, 0.45) var(--bg-void);
+  scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--accent-amber);
+  color: #06070b;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(98, 182, 255, 0.25);
+  border-radius: 999px;
+  border: 2px solid var(--bg-void);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 126, 54, 0.65);
+}
+
+input,
+textarea {
+  caret-color: var(--accent-amber);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 3px;
+}
+
+a {
+  text-underline-offset: 4px;
+}
+
+/* Typography Utilities */
+.font-display-3d {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.font-body-3d {
+  font-family: var(--font-body);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono-tech);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fallback Background when WebGL is disabled or loading */
+.terrain-fallback-bg {
+  background:
+    radial-gradient(ellipse 80% 55% at 72% 22%, rgba(98, 182, 255, 0.12), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 22% 75%, rgba(255, 126, 54, 0.1), transparent 65%),
+    linear-gradient(180deg, #06070b 0%, #090c14 55%, #06070b 100%);
+}
+
+/* Architectural 3D Spatial Plate */
+@layer components {
+  .spatial-plate {
+    position: relative;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-ghost);
+    box-shadow: var(--shadow-plate);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition:
+      transform 0.42s var(--ease-expo-out),
+      border-color 0.28s ease,
+      background-color 0.28s ease,
+      box-shadow 0.42s var(--ease-expo-out);
+  }
+
+  .spatial-plate:hover {
+    border-color: var(--border-cobalt);
+    background: var(--bg-panel-hover);
+    box-shadow: var(--shadow-plate-hover);
+  }
+}
+
+/* 3D Perspective Tilt Wrapper */
+.tilt-stage {
+  perspective: 1100px;
+}
+
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.35s var(--ease-expo-out),
+    border-color 0.28s ease,
+    box-shadow 0.42s var(--ease-expo-out);
+  will-change: transform;
+}
+
+.tilt-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+    rgba(255, 126, 54, 0.13),
+    rgba(98, 182, 255, 0.06) 42%,
+    transparent 70%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.tilt-card:hover::after {
+  opacity: 1;
+}
+
+/* Ghost-Grid Section Divider */
+.section-band {
+  position: relative;
+  border-bottom: 1px solid var(--border-ghost);
+}
+
+.section-heading-rule {
+  height: 1px;
+  width: 72px;
+  background: linear-gradient(90deg, var(--accent-amber), var(--accent-cobalt) 70%, transparent);
+}
+
+/* Buttons */
+.btn-spatial-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border: 1px solid #ff975c;
+  background: linear-gradient(135deg, #ff7e36 0%, #ff631a 100%);
+  color: #06070b;
+  font-family: var(--font-mono-tech);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 0.78rem 1.25rem;
+  border-radius: 0.375rem;
+  box-shadow: 0 10px 26px -10px rgba(255, 126, 54, 0.55);
+  transition:
+    transform 0.25s var(--ease-expo-out),
+    filter 0.25s ease,
+    box-shadow 0.3s ease;
+}
+
+.btn-spatial-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 16px 34px -8px rgba(255, 126, 54, 0.7);
+}
+
+.btn-spatial-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border-subtle);
+  background: rgba(12, 16, 25, 0.72);
+  color: var(--text-primary);
+  font-family: var(--font-mono-tech);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 0.78rem 1.15rem;
+  border-radius: 0.375rem;
+  transition:
+    transform 0.25s var(--ease-expo-out),
+    border-color 0.25s ease,
+    color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.btn-spatial-secondary:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-cobalt);
+  color: var(--accent-cobalt);
+  background: rgba(98, 182, 255, 0.09);
+}
+
+/* Scroll-Driven CSS Animation Enhancement (Modern Web Guidance) */
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-elevation-reveal {
+      animation: spatial-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 4% cover 26%;
+    }
+  }
+}
+
+@keyframes spatial-rise {
+  from {
+    transform: translateY(14px) scale(0.99);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card,
+  .spatial-plate,
+  .btn-spatial-primary,
+  .btn-spatial-secondary {
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .tilt-card:hover {
+    transform: none !important;
+  }
+
+  .scroll-elevation-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* 3D Camera Flight Station Stage */
+.flight-station-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 4.5rem;
+  padding-bottom: 4.25rem;
+  will-change: transform, opacity;
+}
+
+.flight-station-inner {
+  width: 100%;
+  max-height: calc(100vh - 8.75rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.flight-station-panel section {
+  min-height: auto !important;
+  padding-top: 1.25rem !important;
+  padding-bottom: 1.25rem !important;
+  border-bottom: 0 !important;
+}
+
+.flight-station-panel footer {
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .constellation-thread-active {
+    stroke-dasharray: 6 6;
+    animation: constellation-flow 1.4s linear infinite;
+  }
+}
+
+@keyframes constellation-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
