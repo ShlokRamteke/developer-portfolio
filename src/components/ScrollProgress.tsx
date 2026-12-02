@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
+import React, { useEffect, useState } from 'react';
 
 export function ScrollProgress() {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -7,31 +6,28 @@ export function ScrollProgress() {
   useEffect(() => {
     const handleScroll = () => {
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = (window.scrollY / totalHeight) * 100;
-      setScrollProgress(progress);
+      const progress = totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
+      setScrollProgress(Math.min(100, Math.max(0, progress)));
     };
 
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <motion.div
-      className="fixed left-0 top-0 z-50 h-1 bg-[#00e6ff]"
-      style={{ width: `${scrollProgress}%` }}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
+    <div
+      aria-hidden="true"
+      className="fixed left-0 right-0 top-0 z-50 h-[2px] bg-transparent pointer-events-none"
     >
-      <motion.div
-        className="absolute right-0 top-0 h-full w-20 bg-gradient-to-l from-[#00e6ff] to-transparent"
-        animate={{
-          opacity: [0.5, 1, 0.5],
-        }}
-        transition={{
-          duration: 2,
-          repeat: Infinity,
+      <div
+        className="h-full transition-[width] duration-75 ease-out"
+        style={{
+          width: `${scrollProgress}%`,
+          background: 'linear-gradient(90deg, #62b6ff 0%, #ff7e36 100%)',
+          boxShadow: '0 0 12px rgba(255, 126, 54, 0.55)',
         }}
       />
-    </motion.div>
+    </div>
   );
 }

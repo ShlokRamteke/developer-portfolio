@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T11:32:00.000Z",
+  "title": "Design System: Shlok Ramteke Portfolio — Latent Vector Cartography",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Solar Amber",
+        "canonical": "#ff7e36",
+        "tonalRamp": ["#2d1204", "#592408", "#8c3b10", "#c2561c", "#ff7e36", "#ff9d66", "#ffc099", "#fff4ec"]
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Ice Cobalt",
+        "canonical": "#62b6ff",
+        "tonalRamp": ["#06192c", "#0c3257", "#154f88", "#2b78c2", "#62b6ff", "#8ac9ff", "#b8dfff", "#ebf5ff"]
+      },
+      "status-live": {
+        "role": "tertiary",
+        "displayName": "Signal Mint",
+        "canonical": "#34d399",
+        "tonalRamp": ["#052319", "#0b422f", "#12684b", "#1d9b70", "#34d399", "#64e1b3", "#9cefd0", "#e6fbf3"]
+      },
+      "void-bg": {
+        "role": "neutral",
+        "displayName": "Volcanic Void",
+        "canonical": "#06070b",
+        "tonalRamp": ["#06070b", "#0c1019", "#151c2b", "#242e42", "#404d68", "#7f8ca6", "#b4bfd4", "#f2f5fa"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Bricolage Grotesque Display", "purpose": "Hero name and major architectural titles." },
+      "body": { "displayName": "Manrope Body", "purpose": "Readable project narratives, engineering outcomes, and UI prose." },
+      "label": { "displayName": "JetBrains Mono Telemetry", "purpose": "WebGL field coordinates, timestamps, stack pills, and buttons." }
+    },
+    "shadows": [
+      {
+        "name": "spatial-plate-rest",
+        "value": "0 22px 55px -20px rgba(0, 0, 0, 0.72), 0 4px 16px -4px rgba(0, 0, 0, 0.5)",
+        "purpose": "Separates translucent smoked-slate plates from the live WebGL terrain."
+      },
+      {
+        "name": "spatial-plate-hover",
+        "value": "0 28px 68px -18px rgba(0, 0, 0, 0.85), 0 8px 28px -8px rgba(255, 126, 54, 0.18)",
+        "purpose": "Elevates hovered spatial plates with warm amber depth."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-expo-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Primary deceleration curve for 3D card tilt, entrance motion, and button lift."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Spatial Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Kinetic Solar Amber action button for primary exploration and message transmission.",
+      "html": "<button class=\"ds-btn-primary\">Explore AI Systems</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #ff975c; background: linear-gradient(135deg, #ff7e36 0%, #ff631a 100%); color: #06070b; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; padding: 13px 24px; border-radius: 6px; cursor: pointer; box-shadow: 0 10px 26px -10px rgba(255, 126, 54, 0.55); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease, box-shadow 0.3s ease; } .ds-btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 16px 34px -8px rgba(255, 126, 54, 0.7); }"
+    },
+    {
+      "name": "Secondary Spatial Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Smoked slate secondary action button with Ice Cobalt hover border.",
+      "html": "<button class=\"ds-btn-secondary\">GitHub</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(232, 238, 250, 0.14); background: rgba(12, 16, 25, 0.72); color: #f2f5fa; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; padding: 12px 20px; border-radius: 6px; cursor: pointer; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, color 0.25s ease; } .ds-btn-secondary:hover { transform: translateY(-2px); border-color: #62b6ff; color: #62b6ff; }"
+    },
+    {
+      "name": "Spatial Plate Card",
+      "kind": "card",
+      "refersTo": "spatial-plate",
+      "description": "Smoked obsidian translucent container with 1px ghost border floating above the WebGL terrain.",
+      "html": "<div class=\"ds-spatial-plate\"><div class=\"ds-plate-title\">CipherForm</div><p class=\"ds-plate-body\">Zero-knowledge encrypted form builder with Gemini RAG streaming citations.</p></div>",
+      "css": ".ds-spatial-plate { background: rgba(12, 16, 25, 0.78); border: 1px solid rgba(232, 238, 250, 0.09); border-radius: 8px; padding: 20px; color: #f2f5fa; backdrop-filter: blur(14px); transition: border-color 0.28s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-spatial-plate:hover { border-color: rgba(98, 182, 255, 0.42); transform: translateY(-3px); } .ds-plate-title { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 6px; } .ds-plate-body { font-family: 'Manrope', sans-serif; font-size: 13px; color: #b4bfd4; line-height: 1.55; margin: 0; }"
+    },
+    {
+      "name": "Transmission Input",
+      "kind": "input",
+      "description": "Dark coordinate-styled input field with amber caret and focus border.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Enter your name\" />",
+      "css": ".ds-input { width: 100%; border: 1px solid rgba(232, 238, 250, 0.12); background: rgba(6, 7, 11, 0.72); color: #f2f5fa; caret-color: #ff7e36; font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 11px 14px; border-radius: 6px; outline: none; transition: border-color 0.2s ease; } .ds-input::placeholder { color: #5d6880; } .ds-input:focus { border-color: #ff7e36; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Latent Vector Cartography",
+    "overview": "This portfolio treats the browser viewport as an active Three.js GLSL topographic observatory. Beneath smoked, translucent slate plates, a continuous FBM shader terrain, 2,200 depth-reactive particles, and a geodesic orbital core respond in real time to pointer forces, scroll velocity, and active section focus.",
+    "keyCharacteristics": [
+      "Continuous full-bleed Three.js WebGL shader terrain with anti-aliased vector contour lines and pointer wake physics.",
+      "Smoked translucent obsidian plates framed by 1px ghost borders.",
+      "Warm Solar Amber primary kinetic focus balanced against Ice Cobalt telemetry and Signal Mint live status.",
+      "Strict WCAG 2.2.2 motion pause/play control and automatic prefers-reduced-motion static framing."
+    ],
+    "rules": [
+      {
+        "name": "The Ghost Calibration Rule",
+        "body": "Resting UI plates stay anchored with subtle 1px ghost borders; Solar Amber and Ice Cobalt illuminate only active states, telemetry peaks, and interactive focus.",
+        "section": "colors"
+      },
+      {
+        "name": "The Zero-Eyebrow Rule",
+        "body": "Section and hero headings carry their own authority through scale and weight—never place small uppercase kicker labels above h1 or h2 headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The Depth-Legibility Rule",
+        "body": "Text-bearing plates always apply translucent slate backing and blur(14px) so moving Three.js particles never compromise body contrast.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep continuous Three.js motion paired with the visible Pause 3D / Play 3D toggle and prefers-reduced-motion support.",
+      "Do preserve 1px hairline ghost borders and translucent plate backing above the WebGL stage.",
+      "Do reserve JetBrains Mono (tabular-nums) for telemetry, coordinates, timestamps, stack tags, and code-level controls."
+    ],
+    "donts": [
+      "Don't add gradient text fills, eyebrow kickers above headings, or multi-pixel left/right card borders.",
+      "Don't revert to flat #00e6ff cyan-on-black terminal tropes or identical uniform card grids.",
+      "Don't render full-page motion without an accessible static state or reduced-motion override."
+    ]
+  }
+}

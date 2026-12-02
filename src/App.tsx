@@ -1,6 +1,5 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { SystemHeader } from './components/SystemHeader';
-import { AtAGlance } from './components/AtAGlance';
 import { Capabilities } from './components/Capabilities';
 import { ExecutionLog } from './components/ExecutionLog';
 import { RunningServices } from './components/RunningServices';
@@ -8,60 +7,282 @@ import { AuxiliaryModules } from './components/AuxiliaryModules';
 import { Contact } from './components/Contact';
 import { SystemFooter } from './components/SystemFooter';
 import { ScrollProgress } from './components/ScrollProgress';
+import { NavigationDock } from './components/NavigationDock';
+import { FlightMinimap } from './components/FlightMinimap';
 import { MetaTags } from './components/MetaTags';
+import {
+  TerrainCanvas,
+  type TerrainPreset,
+  type TerrainTelemetry,
+} from './components/TerrainCanvas';
+import { FLIGHT_STATIONS } from './data/flightStations';
 import { startVisitorTracking } from './utils/visitorTracking';
 
+const TOTAL_RUNWAY_UNITS = 8; // 0..4 (100vh each), 4..7 (Services 5-project dwell), 7..8 (to Contact)
+const PROJECT_COUNT = 5;
+
+function getInitialStationIndex(): number {
+  if (typeof window === 'undefined') return 0;
+  const param = new URLSearchParams(window.location.search).get('station');
+  const hash = window.location.hash.replace('#', '');
+  const target = param || hash;
+  if (!target) return 0;
+  const idx = FLIGHT_STATIONS.findIndex((s) => s.id === target);
+  return idx >= 0 ? idx : 0;
+}
+
+function stationIndexToRunwayUnit(idx: number): number {
+  if (idx <= 4) return idx;
+  return TOTAL_RUNWAY_UNITS;
+}
+
+function mapRunwayUnitToFlight(u: number): {
+  flightProgress: number;
+  projectIndex: number;
+  serviceSubProgress: number;
+} {
+  if (u <= 4) {
+    return { flightProgress: u, projectIndex: 0, serviceSubProgress: 0 };
+  }
+  if (u < 7) {
+    const sub = (u - 4) / 3; // 0..1 across the 5 projects
+    const projectIndex = Math.min(PROJECT_COUNT - 1, Math.floor(sub * PROJECT_COUNT));
+    return { flightProgress: 4, projectIndex, serviceSubProgress: sub };
+  }
+  return {
+    flightProgress: 4 + (u - 7),
+    projectIndex: PROJECT_COUNT - 1,
+    serviceSubProgress: 1,
+  };
+}
+
 export default function App() {
+  const initialIdx = getInitialStationIndex();
+  const [activeSection, setActiveSection] = useState<string>(FLIGHT_STATIONS[initialIdx].id);
+  const [flightProgress, setFlightProgress] = useState<number>(initialIdx);
+  const [activeProjectIndex, setActiveProjectIndex] = useState<number>(0);
+  const [serviceSubProgress, setServiceSubProgress] = useState<number>(0);
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
+  const [preset, setPreset] = useState<TerrainPreset>('manifold');
+  const [motionEnabled, setMotionEnabled] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+  const [autoFly, setAutoFly] = useState<boolean>(false);
+  const [hoverPulse, setHoverPulse] = useState<number>(0);
+  const [shockTrigger, setShockTrigger] = useState<number>(0);
+  const [telemetry, setTelemetry] = useState<TerrainTelemetry>({
+    elevation: '1.65m',
+    velocity: '0.00v',
+    fieldX: '0.0',
+    fieldZ: '16.0',
+    altitude: '4.8m',
+    webglActive: true,
+  });
+
+  const isFlightMode = isDesktop && motionEnabled;
+  const maxStationIdx = FLIGHT_STATIONS.length - 1;
+  const viewedSectionsRef = useRef<Set<string>>(new Set());
+  const prevProjectRef = useRef<number>(0);
+
   useEffect(() => startVisitorTracking(), []);
 
   useEffect(() => {
-    const w = window as Window & {
-      gtag?: (...args: unknown[]) => void;
+    const onResize = () => setIsDesktop(window.innerWidth >= 1024);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  // Flight Mode: sync window scrollY -> flightProgress (0..5) + 5-project scroll cycle
+  useEffect(() => {
+    if (!isFlightMode) return;
+
+    const updateFlight = () => {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const u = Math.min(
+        TOTAL_RUNWAY_UNITS,
+        Math.max(0, (window.scrollY / maxScroll) * TOTAL_RUNWAY_UNITS)
+      );
+      const mapped = mapRunwayUnitToFlight(u);
+      setFlightProgress(mapped.flightProgress);
+      setActiveProjectIndex(mapped.projectIndex);
+      setServiceSubProgress(mapped.serviceSubProgress);
+      if (mapped.projectIndex !== prevProjectRef.current) {
+        prevProjectRef.current = mapped.projectIndex;
+        setHoverPulse((n) => n + 1);
+      }
+      const nearest = FLIGHT_STATIONS[Math.round(mapped.flightProgress)] || FLIGHT_STATIONS[0];
+      setActiveSection(nearest.id);
     };
 
-    const trackSectionEvent = (
-      eventName: 'section_view' | 'section_click' | 'button_click',
-      sectionId: string,
-      extras?: Record<string, string>
-    ) => {
-      if (!w.gtag) return;
-      w.gtag('event', eventName, {
-        section_id: sectionId,
-        section_name: sectionId.replace(/-/g, ' '),
-        ...extras,
+    if (initialIdx > 0) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const targetU = stationIndexToRunwayUnit(initialIdx);
+      window.scrollTo({
+        top: (targetU / TOTAL_RUNWAY_UNITS) * maxScroll,
+        behavior: 'instant',
       });
+    } else {
+      updateFlight();
+    }
+
+    window.addEventListener('scroll', updateFlight, { passive: true });
+    return () => window.removeEventListener('scroll', updateFlight);
+  }, [isFlightMode, initialIdx]);
+
+  // Auto-Fly Tour: smoothly glides down the virtual runway, cancels on manual wheel/touch
+  useEffect(() => {
+    if (!autoFly || !isFlightMode) return;
+
+    const stopAuto = () => setAutoFly(false);
+    window.addEventListener('wheel', stopAuto, { passive: true });
+    window.addEventListener('touchstart', stopAuto, { passive: true });
+
+    let rafId = 0;
+    let lastTime = performance.now();
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+    if (window.scrollY >= maxScroll - 4) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    const step = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      const nextY = window.scrollY + dt * (maxScroll / 28);
+      if (nextY >= maxScroll) {
+        window.scrollTo({ top: maxScroll, behavior: 'instant' });
+        setAutoFly(false);
+        return;
+      }
+      window.scrollTo({ top: nextY, behavior: 'instant' });
+      rafId = requestAnimationFrame(step);
     };
+
+    rafId = requestAnimationFrame(step);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('wheel', stopAuto);
+      window.removeEventListener('touchstart', stopAuto);
+    };
+  }, [autoFly, isFlightMode]);
+
+  // Vertical Mode fallback: IntersectionObserver tracks active section
+  useEffect(() => {
+    if (isFlightMode) return;
 
     const sections = Array.from(document.querySelectorAll<HTMLElement>('section[id]'));
-    const viewedSections = new Set<string>();
+    if (!sections.length) return;
 
-    const sectionObserver = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const sectionId = entry.target.id;
-          if (!sectionId || viewedSections.has(sectionId)) return;
-
-          viewedSections.add(sectionId);
-          trackSectionEvent('section_view', sectionId);
+          if (entry.isIntersecting && entry.target.id) {
+            setActiveSection(entry.target.id);
+            const idx = FLIGHT_STATIONS.findIndex((s) => s.id === entry.target.id);
+            if (idx !== -1) setFlightProgress(idx);
+          }
         });
       },
-      {
-        threshold: 0.45,
-      }
+      { rootMargin: '-25% 0px -55% 0px', threshold: 0 }
     );
 
-    sections.forEach((section) => sectionObserver.observe(section));
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [isFlightMode]);
 
+  const warpToStation = useCallback(
+    (stationIndex: number, instant = false) => {
+      setAutoFly(false);
+      const clamped = Math.max(0, Math.min(maxStationIdx, stationIndex));
+      setShockTrigger((n) => n + 1);
+      if (!isFlightMode) {
+        const target = document.getElementById(FLIGHT_STATIONS[clamped].id);
+        target?.scrollIntoView({ behavior: !instant && motionEnabled ? 'smooth' : 'auto' });
+        return;
+      }
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const targetU = stationIndexToRunwayUnit(clamped);
+      const targetY = (targetU / TOTAL_RUNWAY_UNITS) * maxScroll;
+      window.scrollTo({ top: targetY, behavior: instant ? 'instant' : 'smooth' });
+      if (instant) {
+        setFlightProgress(clamped);
+        setActiveSection(FLIGHT_STATIONS[clamped].id);
+      }
+    },
+    [isFlightMode, maxStationIdx, motionEnabled]
+  );
+
+  const handleSelectProjectIndex = useCallback(
+    (projectIdx: number) => {
+      setAutoFly(false);
+      setActiveProjectIndex(projectIdx);
+      if (!isFlightMode) return;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const u = 4 + ((projectIdx + 0.15) / PROJECT_COUNT) * 3;
+      window.scrollTo({ top: (u / TOTAL_RUNWAY_UNITS) * maxScroll, behavior: 'smooth' });
+    },
+    [isFlightMode]
+  );
+
+  const handleNavigateSection = useCallback(
+    (sectionId: string) => {
+      const idx = FLIGHT_STATIONS.findIndex((s) => s.id === sectionId);
+      if (idx !== -1) {
+        warpToStation(idx);
+      }
+    },
+    [warpToStation]
+  );
+
+  useEffect(() => {
+    if (!isFlightMode) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      const curIdx = Math.round(flightProgress);
+      if (e.key === 'PageDown' || (e.key === 'ArrowDown' && e.shiftKey)) {
+        e.preventDefault();
+        warpToStation(curIdx + 1);
+      } else if (e.key === 'PageUp' || (e.key === 'ArrowUp' && e.shiftKey)) {
+        e.preventDefault();
+        warpToStation(curIdx - 1);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isFlightMode, flightProgress, warpToStation]);
+
+  useEffect(() => {
+    const w = window as Window & { gtag?: (...args: unknown[]) => void };
+    if (w.gtag && activeSection && !viewedSectionsRef.current.has(activeSection)) {
+      viewedSectionsRef.current.add(activeSection);
+      w.gtag('event', 'section_view', {
+        section_id: activeSection,
+        section_name: activeSection.replace(/-/g, ' '),
+      });
+    }
+  }, [activeSection]);
+
+  useEffect(() => {
+    const w = window as Window & { gtag?: (...args: unknown[]) => void };
     const handleSectionClick = (event: MouseEvent) => {
+      if (!w.gtag) return;
       const target = event.target as HTMLElement | null;
       if (!target) return;
 
       const interactiveElement = target.closest('a,button,input,textarea,select,[role="button"]');
       if (!interactiveElement) return;
 
-      const parentSection = interactiveElement.closest('section[id]');
-      if (!parentSection?.id) return;
+      const parentSection = interactiveElement.closest<HTMLElement>('section[id], section[data-section]');
+      const sectionId = parentSection?.id || parentSection?.dataset.section;
+      if (!sectionId) return;
 
       const elementTag = interactiveElement.tagName.toLowerCase();
       const elementLabel =
@@ -69,13 +290,17 @@ export default function App() {
         interactiveElement.textContent?.trim().slice(0, 80) ||
         'unlabeled';
 
-      trackSectionEvent('section_click', parentSection.id, {
+      w.gtag('event', 'section_click', {
+        section_id: sectionId,
+        section_name: sectionId.replace(/-/g, ' '),
         element_tag: elementTag,
         element_label: elementLabel,
       });
 
       if (elementTag === 'button' || interactiveElement.getAttribute('role') === 'button') {
-        trackSectionEvent('button_click', parentSection.id, {
+        w.gtag('event', 'button_click', {
+          section_id: sectionId,
+          section_name: sectionId.replace(/-/g, ' '),
           element_tag: elementTag,
           element_label: elementLabel,
         });
@@ -83,26 +308,163 @@ export default function App() {
     };
 
     document.addEventListener('click', handleSectionClick);
-
-    return () => {
-      sectionObserver.disconnect();
-      document.removeEventListener('click', handleSectionClick);
-    };
+    return () => document.removeEventListener('click', handleSectionClick);
   }, []);
 
+  const handleCardPulse = useCallback(() => {
+    setHoverPulse((n) => n + 1);
+  }, []);
+
+  const handleTriggerShockwave = useCallback(() => {
+    setShockTrigger((n) => n + 1);
+  }, []);
+
+  const activeStationIndex = Math.round(flightProgress);
+
+  const stationContents = [
+    <SystemHeader
+      key="hero"
+      preset={preset}
+      onPresetChange={(p) => {
+        setPreset(p);
+        handleTriggerShockwave();
+      }}
+      telemetry={telemetry}
+      motionEnabled={motionEnabled}
+      inFlight={isFlightMode}
+      autoFly={autoFly}
+      onToggleAutoFly={() => setAutoFly((prev) => !prev)}
+      onTriggerShockwave={handleTriggerShockwave}
+      onNavigateSection={handleNavigateSection}
+    />,
+    <Capabilities
+      key="capabilities"
+      inFlight={isFlightMode}
+      onNodePulse={handleCardPulse}
+      onNavigateSection={handleNavigateSection}
+    />,
+    <ExecutionLog key="experience" motionEnabled={motionEnabled} inFlight={isFlightMode} />,
+    <AuxiliaryModules key="auxiliary-modules" inFlight={isFlightMode} />,
+    <RunningServices
+      key="services"
+      motionEnabled={motionEnabled}
+      flightDeckMode={isFlightMode}
+      activeProjectIndex={activeProjectIndex}
+      onSelectProjectIndex={handleSelectProjectIndex}
+      onCardPulse={handleCardPulse}
+    />,
+    <Contact key="contact" inFlight={isFlightMode} />,
+  ];
+
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#e8e8e8]">
+    <div className="terrain-fallback-bg relative min-h-screen text-[#f2f5fa]">
       <MetaTags />
+      <TerrainCanvas
+        activeSection={activeSection}
+        flightProgress={flightProgress}
+        serviceSubProgress={serviceSubProgress}
+        isFlightMode={isFlightMode}
+        preset={preset}
+        motionEnabled={motionEnabled}
+        hoverPulse={hoverPulse}
+        shockTrigger={shockTrigger}
+        onTelemetry={setTelemetry}
+      />
+
       <ScrollProgress />
-      <SystemHeader />
-      {/* <AtAGlance /> */}
-      <Capabilities />
-      <ExecutionLog />
-      <AuxiliaryModules />
-      <RunningServices />
-      
-      <Contact />
-      <SystemFooter />
+      <NavigationDock
+        activeSection={activeSection}
+        motionEnabled={motionEnabled}
+        onToggleMotion={() => {
+          setAutoFly(false);
+          setMotionEnabled((prev) => !prev);
+        }}
+        onNavigateSection={handleNavigateSection}
+      />
+
+      {isFlightMode ? (
+        <>
+          {/* Virtual scroll runway: 400vh for stations 0..3, 400vh for 5-project scroll dwell, 100vh for Contact */}
+          <div aria-hidden="true">
+            <div id="hero" className="h-screen w-full" />
+            <div id="capabilities" className="h-screen w-full" />
+            <div id="experience" className="h-screen w-full" />
+            <div id="auxiliary-modules" className="h-screen w-full" />
+            <div id="services" style={{ height: '400vh' }} className="w-full" />
+            <div id="contact" className="h-screen w-full" />
+          </div>
+
+          <main
+            className="fixed inset-0 z-10 overflow-hidden"
+            style={{ perspective: '1400px' }}
+          >
+            {stationContents.map((content, idx) => {
+              const delta = idx - flightProgress;
+              const absDelta = Math.abs(delta);
+              const isVisible = absDelta < 0.72;
+              const isInteractive = absDelta < 0.42;
+              const opacity = Math.max(0, 1 - absDelta * 1.48);
+              const scale = delta >= 0 ? 1 - delta * 0.22 : 1 - delta * 0.18;
+              const translateY = delta * 34;
+
+              return (
+                <div
+                  key={FLIGHT_STATIONS[idx].id}
+                  inert={!isInteractive ? true : undefined}
+                  aria-hidden={!isInteractive}
+                  className="flight-station-panel"
+                  style={{
+                    opacity,
+                    visibility: isVisible ? 'visible' : 'hidden',
+                    pointerEvents: isInteractive ? 'auto' : 'none',
+                    transform: `translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`,
+                  }}
+                >
+                  <div className="flight-station-inner">{content}</div>
+                </div>
+              );
+            })}
+          </main>
+
+          <FlightMinimap
+            flightProgress={flightProgress}
+            activeIndex={activeStationIndex}
+            telemetry={telemetry}
+            autoFly={autoFly}
+            onToggleAutoFly={() => setAutoFly((prev) => !prev)}
+            onWarpTo={warpToStation}
+          />
+        </>
+      ) : (
+        <>
+          <main className="relative z-10">
+            <SystemHeader
+              preset={preset}
+              onPresetChange={(p) => {
+                setPreset(p);
+                handleTriggerShockwave();
+              }}
+              telemetry={telemetry}
+              motionEnabled={motionEnabled}
+              onTriggerShockwave={handleTriggerShockwave}
+              onNavigateSection={handleNavigateSection}
+            />
+            <Capabilities
+              onNodePulse={handleCardPulse}
+              onNavigateSection={handleNavigateSection}
+            />
+            <ExecutionLog motionEnabled={motionEnabled} />
+            <AuxiliaryModules />
+            <RunningServices
+              motionEnabled={motionEnabled}
+              flightDeckMode={false}
+              onCardPulse={handleCardPulse}
+            />
+            <Contact />
+          </main>
+          <SystemFooter />
+        </>
+      )}
     </div>
   );
 }
