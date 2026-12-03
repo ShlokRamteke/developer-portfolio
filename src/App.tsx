@@ -10,11 +10,7 @@ import { ScrollProgress } from './components/ScrollProgress';
 import { NavigationDock } from './components/NavigationDock';
 import { FlightMinimap } from './components/FlightMinimap';
 import { MetaTags } from './components/MetaTags';
-import {
-  TerrainCanvas,
-  type TerrainPreset,
-  type TerrainTelemetry,
-} from './components/TerrainCanvas';
+import { TerrainCanvas } from './components/TerrainCanvas';
 import { FLIGHT_STATIONS } from './data/flightStations';
 import { startVisitorTracking } from './utils/visitorTracking';
 
@@ -65,7 +61,6 @@ export default function App() {
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
   );
-  const [preset, setPreset] = useState<TerrainPreset>('manifold');
   const [motionEnabled, setMotionEnabled] = useState<boolean>(() => {
     if (typeof window === 'undefined') return true;
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -73,19 +68,12 @@ export default function App() {
   const [autoFly, setAutoFly] = useState<boolean>(false);
   const [hoverPulse, setHoverPulse] = useState<number>(0);
   const [shockTrigger, setShockTrigger] = useState<number>(0);
-  const [telemetry, setTelemetry] = useState<TerrainTelemetry>({
-    elevation: '1.65m',
-    velocity: '0.00v',
-    fieldX: '0.0',
-    fieldZ: '16.0',
-    altitude: '4.8m',
-    webglActive: true,
-  });
 
   const isFlightMode = isDesktop && motionEnabled;
   const maxStationIdx = FLIGHT_STATIONS.length - 1;
   const viewedSectionsRef = useRef<Set<string>>(new Set());
   const prevProjectRef = useRef<number>(0);
+  const pendingFocusStationRef = useRef<string | null>(null);
 
   useEffect(() => startVisitorTracking(), []);
 
@@ -197,23 +185,39 @@ export default function App() {
     (stationIndex: number, instant = false) => {
       setAutoFly(false);
       const clamped = Math.max(0, Math.min(maxStationIdx, stationIndex));
+      const targetId = FLIGHT_STATIONS[clamped].id;
       setShockTrigger((n) => n + 1);
       if (!isFlightMode) {
-        const target = document.getElementById(FLIGHT_STATIONS[clamped].id);
+        const target = document.getElementById(targetId);
         target?.scrollIntoView({ behavior: !instant && motionEnabled ? 'smooth' : 'auto' });
+        requestAnimationFrame(() => target?.focus({ preventScroll: true }));
         return;
       }
+      pendingFocusStationRef.current = targetId;
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const targetU = stationIndexToRunwayUnit(clamped);
       const targetY = (targetU / TOTAL_RUNWAY_UNITS) * maxScroll;
       window.scrollTo({ top: targetY, behavior: instant ? 'instant' : 'smooth' });
       if (instant) {
         setFlightProgress(clamped);
-        setActiveSection(FLIGHT_STATIONS[clamped].id);
+        setActiveSection(targetId);
       }
     },
     [isFlightMode, maxStationIdx, motionEnabled]
   );
+
+  // Move focus cleanly once the target flight panel leaves inert state
+  useEffect(() => {
+    if (!isFlightMode || !pendingFocusStationRef.current) return;
+    const targetId = pendingFocusStationRef.current;
+    const idx = FLIGHT_STATIONS.findIndex((s) => s.id === targetId);
+    if (idx !== -1 && Math.abs(idx - flightProgress) < 0.42) {
+      pendingFocusStationRef.current = null;
+      requestAnimationFrame(() => {
+        document.getElementById(targetId)?.focus({ preventScroll: true });
+      });
+    }
+  }, [isFlightMode, flightProgress]);
 
   const handleSelectProjectIndex = useCallback(
     (projectIdx: number) => {
@@ -315,26 +319,15 @@ export default function App() {
     setHoverPulse((n) => n + 1);
   }, []);
 
-  const handleTriggerShockwave = useCallback(() => {
-    setShockTrigger((n) => n + 1);
-  }, []);
-
   const activeStationIndex = Math.round(flightProgress);
 
   const stationContents = [
     <SystemHeader
       key="hero"
-      preset={preset}
-      onPresetChange={(p) => {
-        setPreset(p);
-        handleTriggerShockwave();
-      }}
-      telemetry={telemetry}
       motionEnabled={motionEnabled}
       inFlight={isFlightMode}
       autoFly={autoFly}
       onToggleAutoFly={() => setAutoFly((prev) => !prev)}
-      onTriggerShockwave={handleTriggerShockwave}
       onNavigateSection={handleNavigateSection}
     />,
     <Capabilities
@@ -364,17 +357,18 @@ export default function App() {
         flightProgress={flightProgress}
         serviceSubProgress={serviceSubProgress}
         isFlightMode={isFlightMode}
-        preset={preset}
+        preset="manifold"
         motionEnabled={motionEnabled}
         hoverPulse={hoverPulse}
         shockTrigger={shockTrigger}
-        onTelemetry={setTelemetry}
       />
 
       <ScrollProgress />
       <NavigationDock
         activeSection={activeSection}
         motionEnabled={motionEnabled}
+        inFlight={isFlightMode}
+        flightProgress={flightProgress}
         onToggleMotion={() => {
           setAutoFly(false);
           setMotionEnabled((prev) => !prev);
@@ -386,12 +380,12 @@ export default function App() {
         <>
           {/* Virtual scroll runway: 400vh for stations 0..3, 400vh for 5-project scroll dwell, 100vh for Contact */}
           <div aria-hidden="true">
-            <div id="hero" className="h-screen w-full" />
-            <div id="capabilities" className="h-screen w-full" />
-            <div id="experience" className="h-screen w-full" />
-            <div id="auxiliary-modules" className="h-screen w-full" />
-            <div id="services" style={{ height: '400vh' }} className="w-full" />
-            <div id="contact" className="h-screen w-full" />
+            <div data-runway-id="hero" className="h-screen w-full" />
+            <div data-runway-id="capabilities" className="h-screen w-full" />
+            <div data-runway-id="experience" className="h-screen w-full" />
+            <div data-runway-id="auxiliary-modules" className="h-screen w-full" />
+            <div data-runway-id="services" style={{ height: '400vh' }} className="w-full" />
+            <div data-runway-id="contact" className="h-screen w-full" />
           </div>
 
           <main
@@ -417,6 +411,7 @@ export default function App() {
                     opacity,
                     visibility: isVisible ? 'visible' : 'hidden',
                     pointerEvents: isInteractive ? 'auto' : 'none',
+                    willChange: absDelta > 0.01 && isVisible ? 'transform, opacity' : 'auto',
                     transform: `translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`,
                   }}
                 >
@@ -429,7 +424,6 @@ export default function App() {
           <FlightMinimap
             flightProgress={flightProgress}
             activeIndex={activeStationIndex}
-            telemetry={telemetry}
             autoFly={autoFly}
             onToggleAutoFly={() => setAutoFly((prev) => !prev)}
             onWarpTo={warpToStation}
@@ -439,14 +433,7 @@ export default function App() {
         <>
           <main className="relative z-10">
             <SystemHeader
-              preset={preset}
-              onPresetChange={(p) => {
-                setPreset(p);
-                handleTriggerShockwave();
-              }}
-              telemetry={telemetry}
               motionEnabled={motionEnabled}
-              onTriggerShockwave={handleTriggerShockwave}
               onNavigateSection={handleNavigateSection}
             />
             <Capabilities

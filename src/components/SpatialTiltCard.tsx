@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 interface SpatialTiltCardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
@@ -8,8 +8,8 @@ interface SpatialTiltCardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Interactive 3D perspective card that tracks pointer position for subtle tilt
- * and specular sheen without causing layout shift.
+ * Interactive 3D perspective card that batches pointer tracking via requestAnimationFrame
+ * for subtle tilt and specular sheen without causing layout thrash.
  */
 export function SpatialTiltCard({
   children,
@@ -23,23 +23,48 @@ export function SpatialTiltCard({
   ...rest
 }: SpatialTiltCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number>(0);
+  const pointerPosRef = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    if (disabled && cardRef.current) {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+      cardRef.current.style.transform = '';
+    }
+  }, [disabled]);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     onMouseMove?.(e);
     if (disabled) return;
-    const el = cardRef.current;
-    if (!el) return;
 
-    const rect = el.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
+    pointerPosRef.current = { x: e.clientX, y: e.clientY };
+    if (rafRef.current) return;
 
-    const rotY = (px - 0.5) * maxTiltDeg * 2;
-    const rotX = (0.5 - py) * maxTiltDeg * 2;
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = 0;
+      const el = cardRef.current;
+      const pt = pointerPosRef.current;
+      if (!el || !pt || disabled) return;
 
-    el.style.setProperty('--pointer-x', `${(px * 100).toFixed(1)}%`);
-    el.style.setProperty('--pointer-y', `${(py * 100).toFixed(1)}%`);
-    el.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const px = (pt.x - rect.left) / rect.width;
+      const py = (pt.y - rect.top) / rect.height;
+
+      const rotY = (px - 0.5) * maxTiltDeg * 2;
+      const rotX = (0.5 - py) * maxTiltDeg * 2;
+
+      el.style.setProperty('--pointer-x', `${(px * 100).toFixed(1)}%`);
+      el.style.setProperty('--pointer-y', `${(py * 100).toFixed(1)}%`);
+      el.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
+    });
   };
 
   const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -49,6 +74,10 @@ export function SpatialTiltCard({
 
   const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
     onMouseLeave?.(e);
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+    }
     const el = cardRef.current;
     if (!el) return;
     el.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';

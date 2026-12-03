@@ -21,6 +21,8 @@ interface NavigationDockProps {
   motionEnabled: boolean;
   onToggleMotion: () => void;
   onNavigateSection?: (sectionId: string) => void;
+  inFlight?: boolean;
+  flightProgress?: number;
 }
 
 export function NavigationDock({
@@ -28,18 +30,22 @@ export function NavigationDock({
   motionEnabled,
   onToggleMotion,
   onNavigateSection,
+  inFlight = false,
+  flightProgress = 0,
 }: NavigationDockProps) {
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollScrolled, setScrollScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 110);
+      setScrollScrolled(window.scrollY > 110);
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const isScrolled = inFlight ? flightProgress > 0.35 : scrollScrolled;
 
   const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
     if (onNavigateSection) {
@@ -52,6 +58,7 @@ export function NavigationDock({
   };
 
   const scrollToTop = () => {
+    setMobileMenuOpen(false);
     if (onNavigateSection) {
       onNavigateSection('hero');
       return;
@@ -138,7 +145,7 @@ export function NavigationDock({
           <button
             type="button"
             onClick={onToggleMotion}
-            className="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 font-mono-tech text-xs transition-colors hover:border-[#62b6ff]/60 hover:text-[#62b6ff]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-md border px-3 py-2 font-mono-tech text-xs transition-colors hover:border-[#62b6ff]/60 hover:text-[#62b6ff] sm:min-h-[36px] sm:min-w-0 sm:px-2.5 sm:py-1.5"
             style={{
               borderColor: motionEnabled
                 ? 'rgba(98, 182, 255, 0.35)'
@@ -190,7 +197,7 @@ export function NavigationDock({
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="flex h-8 w-8 items-center justify-center rounded-md border text-[#b4bfd4] hover:text-[#f2f5fa] md:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-md border text-[#b4bfd4] hover:text-[#f2f5fa] md:hidden"
             style={{
               borderColor: 'rgba(232, 238, 250, 0.14)',
               backgroundColor: 'rgba(12, 16, 25, 0.85)',
@@ -225,7 +232,7 @@ export function NavigationDock({
                     key={item.id}
                     href={item.href}
                     onClick={(e) => handleAnchorClick(e, item.id)}
-                    className="flex items-center justify-between rounded-md border px-3.5 py-2.5 font-mono-tech text-xs transition-colors"
+                    className="flex min-h-[44px] items-center justify-between rounded-md border px-3.5 py-2.5 font-mono-tech text-xs transition-colors"
                     style={{
                       borderColor: isActive
                         ? 'rgba(255, 126, 54, 0.55)'
@@ -241,6 +248,20 @@ export function NavigationDock({
                   </a>
                 );
               })}
+              {isScrolled && (
+                <button
+                  type="button"
+                  onClick={scrollToTop}
+                  className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-md border px-3.5 py-2.5 font-mono-tech text-xs text-[#f2f5fa] transition-colors hover:border-[#ff7e36]/55"
+                  style={{
+                    borderColor: 'rgba(232, 238, 250, 0.14)',
+                    backgroundColor: 'rgba(12, 16, 25, 0.78)',
+                  }}
+                >
+                  <ArrowUp className="h-3.5 w-3.5 text-[#ff7e36]" />
+                  <span>Back to Top</span>
+                </button>
+              )}
               <a
                 href="#contact"
                 onClick={(e) => handleAnchorClick(e, 'contact')}

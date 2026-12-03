@@ -79,9 +79,12 @@ export function Contact({ inFlight = false }: { inFlight?: boolean }) {
 
   return (
     <section
-      id={inFlight ? undefined : 'contact'}
+      id="contact"
       data-section="contact"
-      className="section-band scroll-mt-20 px-6 py-24 md:px-12 lg:px-16"
+      tabIndex={-1}
+      className={`section-band scroll-mt-20 px-6 focus:outline-none md:px-12 lg:px-16 ${
+        inFlight ? 'py-5' : 'py-24'
+      }`}
     >
       <div className="relative z-10 mx-auto max-w-6xl">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">

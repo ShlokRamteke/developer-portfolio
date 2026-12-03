@@ -460,9 +460,12 @@ export function Capabilities({
 
   return (
     <section
-      id={inFlight ? undefined : 'capabilities'}
+      id="capabilities"
       data-section="capabilities"
-      className="section-band scroll-mt-20 px-6 py-20 md:px-12 lg:px-16"
+      tabIndex={-1}
+      className={`section-band scroll-mt-20 px-6 focus:outline-none md:px-12 lg:px-16 ${
+        inFlight ? 'py-5' : 'py-20'
+      }`}
     >
       <div className="relative z-10 mx-auto max-w-6xl">
         {/* Header + Hub Filter Controls */}

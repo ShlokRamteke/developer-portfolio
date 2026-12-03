@@ -13,6 +13,32 @@ export interface TerrainTelemetry {
   webglActive: boolean;
 }
 
+const DEFAULT_TELEMETRY: TerrainTelemetry = {
+  elevation: '1.65m',
+  velocity: '0.00v',
+  fieldX: '0.0',
+  fieldZ: '16.0',
+  altitude: '4.8m',
+  webglActive: true,
+};
+
+let latestTelemetry: TerrainTelemetry = DEFAULT_TELEMETRY;
+const telemetryListeners = new Set<(telemetry: TerrainTelemetry) => void>();
+
+/** Subscribe only interested components (e.g. expanded FlightMinimap) without re-rendering App root. */
+export function subscribeTerrainTelemetry(listener: (telemetry: TerrainTelemetry) => void): () => void {
+  telemetryListeners.add(listener);
+  listener(latestTelemetry);
+  return () => {
+    telemetryListeners.delete(listener);
+  };
+}
+
+function publishTerrainTelemetry(next: TerrainTelemetry) {
+  latestTelemetry = next;
+  telemetryListeners.forEach((listener) => listener(next));
+}
+
 interface TerrainCanvasProps {
   activeSection: string;
   flightProgress: number;
@@ -406,14 +432,16 @@ export function TerrainCanvas({
       });
     } catch {
       setWebglReady(false);
-      onTelemetry?.({
+      const fallback: TerrainTelemetry = {
         elevation: '0.00m',
         velocity: '0.00v',
         fieldX: '0.0',
         fieldZ: '0.0',
         altitude: '0.0m',
         webglActive: false,
-      });
+      };
+      publishTerrainTelemetry(fallback);
+      onTelemetry?.(fallback);
       return;
     }
 
@@ -883,16 +911,18 @@ export function TerrainCanvas({
 
       renderer.render(scene, camera);
 
-      if (now - lastTelemetryTime > 120 && stateRef.current.onTelemetry) {
+      if (now - lastTelemetryTime > 120 && (telemetryListeners.size > 0 || stateRef.current.onTelemetry)) {
         lastTelemetryTime = now;
-        stateRef.current.onTelemetry({
+        const snapshot: TerrainTelemetry = {
           elevation: `${terrainUniforms.uAmplitude.value.toFixed(2)}m`,
           velocity: `${Math.abs(flightVelocity).toFixed(2)}v`,
           fieldX: terrainUniforms.uMouseWorld.value.x.toFixed(1),
           fieldZ: terrainUniforms.uMouseWorld.value.y.toFixed(1),
           altitude: `${camera.position.y.toFixed(1)}m`,
           webglActive: true,
-        });
+        };
+        publishTerrainTelemetry(snapshot);
+        stateRef.current.onTelemetry?.(snapshot);
       }
 
       if (liveMotion) {

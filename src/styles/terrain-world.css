@@ -206,7 +206,7 @@ a {
   letter-spacing: 0.03em;
   padding: 0.78rem 1.25rem;
   border-radius: 0.375rem;
-  box-shadow: 0 10px 26px -10px rgba(255, 126, 54, 0.55);
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.72);
   transition:
     transform 0.25s var(--ease-expo-out),
     filter 0.25s ease,
@@ -216,7 +216,7 @@ a {
 .btn-spatial-primary:hover {
   transform: translateY(-2px);
   filter: brightness(1.08);
-  box-shadow: 0 16px 34px -8px rgba(255, 126, 54, 0.7);
+  box-shadow: 0 18px 32px -10px rgba(0, 0, 0, 0.85);
 }
 
 .btn-spatial-secondary {
@@ -295,7 +295,6 @@ a {
   justify-content: center;
   padding-top: 4.5rem;
   padding-bottom: 4.25rem;
-  will-change: transform, opacity;
 }
 
 .flight-station-inner {
@@ -305,11 +304,8 @@ a {
   scrollbar-width: thin;
 }
 
-.flight-station-panel section {
-  min-height: auto !important;
-  padding-top: 1.25rem !important;
-  padding-bottom: 1.25rem !important;
-  border-bottom: 0 !important;
+.flight-station-panel .section-band {
+  border-bottom-width: 0;
 }
 
 .flight-station-panel footer {

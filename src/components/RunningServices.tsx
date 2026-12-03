@@ -119,8 +119,10 @@ export function RunningServices({
   if (flightDeckMode) {
     return (
       <section
+        id="services"
         data-section="services"
-        className="w-full px-6 py-8 md:px-12 lg:px-16"
+        tabIndex={-1}
+        className="w-full px-6 py-5 focus:outline-none md:px-12 lg:px-16"
       >
         <div className="relative z-10 mx-auto max-w-6xl">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
