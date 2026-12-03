@@ -1,12 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ChevronUp, ChevronDown, MapPin, Play, Square } from 'lucide-react';
 import { FLIGHT_STATIONS } from '../data/flightStations';
-import type { TerrainTelemetry } from './TerrainCanvas';
+import { subscribeTerrainTelemetry, type TerrainTelemetry } from './TerrainCanvas';
 
 interface FlightMinimapProps {
   flightProgress: number;
   activeIndex: number;
-  telemetry: TerrainTelemetry;
   autoFly: boolean;
   onToggleAutoFly: () => void;
   onWarpTo: (stationIndex: number) => void;
@@ -35,12 +34,17 @@ const MINI_PATH_D = MINI_PTS.reduce((acc, item, i) => {
 export function FlightMinimap({
   flightProgress,
   activeIndex,
-  telemetry,
   autoFly,
   onToggleAutoFly,
   onWarpTo,
 }: FlightMinimapProps) {
   const [expanded, setExpanded] = useState(false);
+  const [altitude, setAltitude] = useState('4.8m');
+
+  useEffect(() => {
+    if (!expanded) return;
+    return subscribeTerrainTelemetry((t: TerrainTelemetry) => setAltitude(t.altitude));
+  }, [expanded]);
 
   const clamped = Math.max(0, Math.min(FLIGHT_STATIONS.length - 1, flightProgress));
   const i0 = Math.floor(clamped);
@@ -66,7 +70,7 @@ export function FlightMinimap({
             style={{ borderColor: 'rgba(232, 238, 250, 0.08)' }}
           >
             <span>{currentStation.sectorCode}</span>
-            <span className="text-[#62b6ff]">{telemetry.altitude}</span>
+            <span className="text-[#62b6ff]">{altitude}</span>
           </div>
           <div className="flex flex-col gap-1">
             {FLIGHT_STATIONS.map((station) => {
@@ -79,7 +83,7 @@ export function FlightMinimap({
                     onWarpTo(station.index);
                     setExpanded(false);
                   }}
-                  className="flex items-center justify-between rounded px-2.5 py-1.5 text-left font-mono-tech text-xs transition-colors"
+                  className="flex min-h-[40px] items-center justify-between rounded px-2.5 py-2 text-left font-mono-tech text-xs transition-colors"
                   style={{
                     backgroundColor: active ? 'rgba(255, 126, 54, 0.16)' : 'transparent',
                     color: active ? '#fff4ec' : '#b4bfd4',
@@ -100,13 +104,13 @@ export function FlightMinimap({
       )}
 
       {/* Compact Floating Map Pill */}
-      <div className="spatial-plate flex items-center gap-2 rounded-full px-3 py-1.5">
+      <div className="spatial-plate flex items-center gap-1.5 rounded-full px-2.5 py-0.5">
         <button
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
           aria-expanded={expanded}
           aria-label="Toggle 3D flight station list"
-          className="flex items-center gap-2 rounded-full pr-1 text-left transition-colors hover:text-[#ff7e36]"
+          className="flex min-h-[44px] items-center gap-2 rounded-full pl-1 pr-1.5 text-left transition-colors hover:text-[#ff7e36]"
         >
           <svg viewBox="0 0 68 24" className="h-5 w-14 flex-shrink-0" aria-hidden="true">
             <path
@@ -146,7 +150,7 @@ export function FlightMinimap({
         </button>
 
         <div
-          className="flex items-center gap-1 border-l pl-2"
+          className="flex items-center gap-0.5 border-l pl-1"
           style={{ borderColor: 'rgba(232, 238, 250, 0.1)' }}
         >
           <button
@@ -154,28 +158,28 @@ export function FlightMinimap({
             onClick={onToggleAutoFly}
             aria-label={autoFly ? 'Stop automatic 3D flight tour' : 'Start automatic 3D flight tour'}
             title={autoFly ? 'Stop Auto-Fly' : 'Auto-Fly Tour'}
-            className="flex h-6 w-6 items-center justify-center rounded-full transition-colors hover:bg-white/10"
+            className="flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-white/10"
             style={{ color: autoFly ? '#ff7e36' : '#62b6ff' }}
           >
-            {autoFly ? <Square className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+            {autoFly ? <Square className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
           </button>
           <button
             type="button"
             disabled={activeIndex === 0}
             onClick={() => onWarpTo(Math.max(0, activeIndex - 1))}
             aria-label="Previous 3D station"
-            className="flex h-6 w-6 items-center justify-center rounded-full text-[#b4bfd4] transition-colors hover:bg-white/10 hover:text-[#f2f5fa] disabled:opacity-30 disabled:cursor-not-allowed"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-[#b4bfd4] transition-colors hover:bg-white/10 hover:text-[#f2f5fa] disabled:opacity-30 disabled:cursor-not-allowed"
           >
-            <ChevronUp className="h-3.5 w-3.5" />
+            <ChevronUp className="h-4 w-4" />
           </button>
           <button
             type="button"
             disabled={activeIndex === FLIGHT_STATIONS.length - 1}
             onClick={() => onWarpTo(Math.min(FLIGHT_STATIONS.length - 1, activeIndex + 1))}
             aria-label="Next 3D station"
-            className="flex h-6 w-6 items-center justify-center rounded-full text-[#ff7e36] transition-colors hover:bg-[#ff7e36]/15 disabled:opacity-30 disabled:cursor-not-allowed"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-[#ff7e36] transition-colors hover:bg-[#ff7e36]/15 disabled:opacity-30 disabled:cursor-not-allowed"
           >
-            <ChevronDown className="h-3.5 w-3.5" />
+            <ChevronDown className="h-4 w-4" />
           </button>
         </div>
       </div>

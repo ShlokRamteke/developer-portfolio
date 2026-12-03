@@ -60,8 +60,10 @@ export function ExecutionLog({
     const selected = EXECUTION_LOG[selectedIdx] || EXECUTION_LOG[0];
     return (
       <section
+        id="experience"
         data-section="experience"
-        className="section-band scroll-mt-20 px-6 py-24 md:px-12 lg:px-16"
+        tabIndex={-1}
+        className="section-band scroll-mt-20 px-6 py-5 focus:outline-none md:px-12 lg:px-16"
       >
         <div className="relative z-10 mx-auto max-w-6xl">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">

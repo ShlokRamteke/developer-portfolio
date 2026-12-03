@@ -42,9 +42,12 @@ const MODULES: CredentialGroup[] = [
 export function AuxiliaryModules({ inFlight = false }: { inFlight?: boolean }) {
   return (
     <section
-      id={inFlight ? undefined : 'auxiliary-modules'}
+      id="auxiliary-modules"
       data-section="auxiliary-modules"
-      className="section-band scroll-mt-20 px-6 py-24 md:px-12 lg:px-16"
+      tabIndex={-1}
+      className={`section-band scroll-mt-20 px-6 focus:outline-none md:px-12 lg:px-16 ${
+        inFlight ? 'py-5' : 'py-24'
+      }`}
     >
       <div className="relative z-10 mx-auto max-w-6xl">
         <div className="mb-12">
