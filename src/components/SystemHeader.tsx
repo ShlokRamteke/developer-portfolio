@@ -67,19 +67,20 @@ export function SystemHeader({
               }}
             />
 
-            <h1
-              className="font-display-3d font-extrabold text-[#f2f5fa]"
-              style={{
-                fontSize: 'clamp(2.85rem, 7vw, 5.6rem)',
-                lineHeight: 0.94,
-              }}
-            >
-              SHLOK RAMTEKE
+            <h1>
+              <span
+                className="block font-display-3d font-extrabold text-[#f2f5fa]"
+                style={{
+                  fontSize: 'clamp(2.85rem, 7vw, 5.6rem)',
+                  lineHeight: 0.94,
+                }}
+              >
+                SHLOK RAMTEKE
+              </span>
+              <span className="mt-4 block font-mono-tech text-sm font-medium tracking-wide text-[#ff7e36] md:text-base">
+                Agentic AI Engineer — Multi-Agent Systems &amp; RAG
+              </span>
             </h1>
-
-            <p className="mt-4 font-mono-tech text-sm font-medium tracking-wide text-[#ff7e36] md:text-base">
-              Agentic AI Engineer — Multi-Agent Systems &amp; RAG
-            </p>
 
             <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-[#c4cde0] md:text-lg">
               Obsessed with autonomous multi-agent systems, sharp RAG retrieval, LLM reasoning
@@ -121,7 +122,7 @@ export function SystemHeader({
               <a
                 href={ENV.GITHUB_PROFILE_URL || 'https://github.com/ShlokRamteke'}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="btn-spatial-secondary whitespace-nowrap"
               >
                 <span>GitHub</span>
@@ -177,7 +178,10 @@ export function SystemHeader({
               >
                 <ImageWithFallback
                   src="/photo.jpeg"
-                  alt="Shlok Ramteke"
+                  alt="Shlok Ramteke — Agentic AI Engineer"
+                  width={640}
+                  height={640}
+                  fetchPriority="high"
                   className="h-full w-full object-cover object-[50%_34%] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
 

@@ -9,6 +9,8 @@ interface Service {
   stack: string[];
   status: 'live' | 'beta' | 'archived';
   image: string;
+  width: number;
+  height: number;
   links: {
     demo?: string;
     code?: string;
@@ -32,6 +34,8 @@ const SERVICES: Service[] = [
     ],
     status: 'live',
     image: '/cipherform.png',
+    width: 2400,
+    height: 1582,
     links: {
       demo: 'https://cipherforms.vercel.app',
       code: 'https://github.com/ShlokRamteke/cipherForms',
@@ -44,6 +48,8 @@ const SERVICES: Service[] = [
     stack: ['React', 'Next.js 14', 'TypeScript', 'Tailwind CSS', 'FFmpeg WASM', 'WebAssembly', 'Radix UI'],
     status: 'live',
     image: '/convertzone.png',
+    width: 2400,
+    height: 1582,
     links: {
       demo: 'https://convertzone.vercel.app/',
       code: 'https://github.com/ShlokRamteke/convert-zone',
@@ -56,6 +62,8 @@ const SERVICES: Service[] = [
     stack: ['Next.js', 'Drizzle ORM', 'Clerk', 'PostgreSQL', 'Tailwind CSS'],
     status: 'live',
     image: '/budgetBeam.png',
+    width: 1920,
+    height: 916,
     links: {
       demo: 'https://budget-beam-buddy.vercel.app/',
       code: 'https://github.com/ShlokRamteke/Budget-Beam',
@@ -68,6 +76,8 @@ const SERVICES: Service[] = [
     stack: ['Next.js', 'React', 'MongoDB', 'Node.js'],
     status: 'live',
     image: '/inkling.png',
+    width: 1333,
+    height: 636,
     links: {
       demo: 'https://inklings-tech.netlify.app/',
       code: 'https://github.com/ShlokRamteke/the-inkling',
@@ -80,6 +90,8 @@ const SERVICES: Service[] = [
     stack: ['React', 'Node.js', 'Tailwind CSS'],
     status: 'live',
     image: '/game-library.png',
+    width: 1333,
+    height: 636,
     links: {
       demo: 'https://mygamemanager.netlify.app/',
       code: 'https://github.com/ShlokRamteke/game-manger',
@@ -93,6 +105,7 @@ interface RunningServicesProps {
   activeProjectIndex?: number;
   onSelectProjectIndex?: (index: number) => void;
   onCardPulse?: () => void;
+  onNavigateSection?: (sectionId: string) => void;
 }
 
 export function RunningServices({
@@ -101,6 +114,7 @@ export function RunningServices({
   activeProjectIndex,
   onSelectProjectIndex,
   onCardPulse,
+  onNavigateSection,
 }: RunningServicesProps) {
   const [localIndex, setLocalIndex] = useState(0);
   const [hoveredName, setHoveredName] = useState<string | null>(null);
@@ -176,7 +190,10 @@ export function RunningServices({
                   >
                     <ImageWithFallback
                       src={activeService.image}
-                      alt={activeService.name}
+                      alt={`${activeService.name} — live production interface`}
+                      width={activeService.width}
+                      height={activeService.height}
+                      loading="lazy"
                       className="max-h-full max-w-full rounded object-contain transition-transform duration-500"
                       style={{
                         transform: hoveredName === activeService.name ? 'scale(1.02)' : 'scale(1)',
@@ -213,7 +230,7 @@ export function RunningServices({
                       </div>
                     </div>
 
-                    <ServiceLinks links={activeService.links} />
+                    <ServiceLinks links={activeService.links} onNavigateSection={onNavigateSection} />
                   </div>
                 </div>
               </SpatialTiltCard>
@@ -245,6 +262,9 @@ export function RunningServices({
                       <ImageWithFallback
                         src={svc.image}
                         alt={svc.name}
+                        width={svc.width}
+                        height={svc.height}
+                        loading="lazy"
                         className="max-h-full max-w-full object-contain"
                       />
                     </div>
@@ -311,7 +331,10 @@ export function RunningServices({
               >
                 <ImageWithFallback
                   src={featured.image}
-                  alt={featured.name}
+                  alt={`${featured.name} — live production interface`}
+                  width={featured.width}
+                  height={featured.height}
+                  loading="lazy"
                   className="max-h-full max-w-full rounded object-contain transition-transform duration-500"
                   style={{
                     transform: hoveredName === featured.name ? 'scale(1.02)' : 'scale(1)',
@@ -348,7 +371,7 @@ export function RunningServices({
                   </div>
                 </div>
 
-                <ServiceLinks links={featured.links} />
+                <ServiceLinks links={featured.links} onNavigateSection={onNavigateSection} />
               </div>
             </div>
           </SpatialTiltCard>
@@ -374,7 +397,10 @@ export function RunningServices({
                 >
                   <ImageWithFallback
                     src={service.image}
-                    alt={service.name}
+                    alt={`${service.name} — live production interface`}
+                    width={service.width}
+                    height={service.height}
+                    loading="lazy"
                     className="max-h-full max-w-full rounded object-contain transition-transform duration-500"
                     style={{
                       transform: hoveredName === service.name ? 'scale(1.02)' : 'scale(1)',
@@ -411,7 +437,7 @@ export function RunningServices({
                     </div>
                   </div>
 
-                  <ServiceLinks links={service.links} />
+                  <ServiceLinks links={service.links} onNavigateSection={onNavigateSection} />
                 </div>
               </SpatialTiltCard>
             </div>
@@ -437,34 +463,55 @@ function StatusPill({ status }: { status: Service['status'] }) {
   );
 }
 
-function ServiceLinks({ links }: { links: Service['links'] }) {
+function ServiceLinks({
+  links,
+  onNavigateSection,
+}: {
+  links: Service['links'];
+  onNavigateSection?: (sectionId: string) => void;
+}) {
   return (
     <div
-      className="mt-5 flex flex-wrap items-center gap-4 border-t pt-4"
+      className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t pt-4"
       style={{ borderColor: 'rgba(232, 238, 250, 0.08)' }}
     >
-      {links.demo && (
-        <a
-          href={links.demo}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-medium text-[#ff7e36] transition-colors hover:text-[#fff4ec]"
-        >
-          <span>Live Deployment</span>
-          <ExternalLink className="h-3.5 w-3.5" />
-        </a>
-      )}
-      {links.code && (
-        <a
-          href={links.code}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-medium text-[#62b6ff] transition-colors hover:text-[#f2f5fa]"
-        >
-          <Github className="h-3.5 w-3.5" />
-          <span>Source Code</span>
-        </a>
-      )}
+      <div className="flex flex-wrap items-center gap-4">
+        {links.demo && (
+          <a
+            href={links.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-medium text-[#ff7e36] transition-colors hover:text-[#fff4ec]"
+          >
+            <span>Live Deployment</span>
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        )}
+        {links.code && (
+          <a
+            href={links.code}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-medium text-[#62b6ff] transition-colors hover:text-[#f2f5fa]"
+          >
+            <Github className="h-3.5 w-3.5" />
+            <span>Source Code</span>
+          </a>
+        )}
+      </div>
+
+      <a
+        href="#contact"
+        onClick={(e) => {
+          if (onNavigateSection) {
+            e.preventDefault();
+            onNavigateSection('contact');
+          }
+        }}
+        className="font-mono-tech text-xs text-[#9aa4b8] transition-colors hover:text-[#ff7e36]"
+      >
+        Discuss a build →
+      </a>
     </div>
   );
 }

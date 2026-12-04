@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   Loader2,
   CheckCircle2,
@@ -19,6 +19,18 @@ export function Contact({ inFlight = false }: { inFlight?: boolean }) {
   });
   const [result, setResult] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const formStartedRef = useRef(false);
+
+  const trackFormEvent = (eventName: string, params?: Record<string, string>) => {
+    const w = window as Window & { gtag?: (...args: unknown[]) => void };
+    w.gtag?.('event', eventName, { section_id: 'contact', ...params });
+  };
+
+  const handleFormStart = () => {
+    if (formStartedRef.current) return;
+    formStartedRef.current = true;
+    trackFormEvent('form_start', { form_id: 'contact_form' });
+  };
 
   const email = ENV.EMAIL_ID || 'your.email@example.com';
   const githubUrl = ENV.GITHUB_PROFILE_URL || 'https://github.com/ShlokRamteke';
@@ -44,6 +56,7 @@ export function Contact({ inFlight = false }: { inFlight?: boolean }) {
     if (!accessKey) {
       console.error('Access key is not defined');
       setResult('Error: Form configuration is missing');
+      trackFormEvent('form_error', { reason: 'missing_access_key' });
       setIsSubmitting(false);
       return;
     }
@@ -63,15 +76,19 @@ export function Contact({ inFlight = false }: { inFlight?: boolean }) {
 
       if (data.success) {
         setResult("Message sent successfully! I'll get back to you soon.");
+        trackFormEvent('generate_lead', { form_id: 'contact_form' });
+        formStartedRef.current = false;
         setFormData({ name: '', email: '', message: '' });
         (event.target as HTMLFormElement).reset();
       } else {
         console.error('Error', data);
         setResult(data.message || 'Something went wrong. Please try again.');
+        trackFormEvent('form_error', { reason: 'api_rejected' });
       }
     } catch (error) {
       console.error('Error submitting form:', error);
       setResult('Failed to send message. Please try again later.');
+      trackFormEvent('form_error', { reason: 'network_error' });
     } finally {
       setIsSubmitting(false);
     }
@@ -131,7 +148,7 @@ export function Contact({ inFlight = false }: { inFlight?: boolean }) {
                     <a
                       href={githubUrl}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="me noopener noreferrer"
                       className="flex items-center justify-between rounded-md border px-3 py-2 text-[#f2f5fa] transition-colors hover:border-[#62b6ff]/60 hover:text-[#62b6ff]"
                       style={{
                         borderColor: 'rgba(232, 238, 250, 0.09)',
@@ -147,7 +164,7 @@ export function Contact({ inFlight = false }: { inFlight?: boolean }) {
                     <a
                       href={linkedinUrl}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="me noopener noreferrer"
                       className="flex items-center justify-between rounded-md border px-3 py-2 text-[#f2f5fa] transition-colors hover:border-[#62b6ff]/60 hover:text-[#62b6ff]"
                       style={{
                         borderColor: 'rgba(232, 238, 250, 0.09)',
@@ -184,15 +201,17 @@ export function Contact({ inFlight = false }: { inFlight?: boolean }) {
                     id="name"
                     name="name"
                     type="text"
+                    autoComplete="name"
                     required
                     value={formData.name}
+                    onFocus={handleFormStart}
                     onChange={handleChange}
                     className={`w-full rounded-md border px-3.5 font-mono-tech text-sm text-[#f2f5fa] placeholder:text-[#5d6880] transition-colors focus:border-[#ff7e36] focus:outline-none ${inFlight ? 'py-2.5' : 'py-3'}`}
                     style={{
                       borderColor: 'rgba(232, 238, 250, 0.12)',
                       backgroundColor: 'rgba(6, 7, 11, 0.72)',
                     }}
-                    placeholder="Enter your name"
+                    placeholder="Priya Sharma"
                   />
                 </div>
 
@@ -207,15 +226,17 @@ export function Contact({ inFlight = false }: { inFlight?: boolean }) {
                     id="email"
                     name="email"
                     type="email"
+                    autoComplete="email"
                     required
                     value={formData.email}
+                    onFocus={handleFormStart}
                     onChange={handleChange}
                     className={`w-full rounded-md border px-3.5 font-mono-tech text-sm text-[#f2f5fa] placeholder:text-[#5d6880] transition-colors focus:border-[#ff7e36] focus:outline-none ${inFlight ? 'py-2.5' : 'py-3'}`}
                     style={{
                       borderColor: 'rgba(232, 238, 250, 0.12)',
                       backgroundColor: 'rgba(6, 7, 11, 0.72)',
                     }}
-                    placeholder="Enter your email"
+                    placeholder="priya@company.com"
                   />
                 </div>
               </div>
@@ -233,13 +254,14 @@ export function Contact({ inFlight = false }: { inFlight?: boolean }) {
                   required
                   rows={inFlight ? 3 : 5}
                   value={formData.message}
+                  onFocus={handleFormStart}
                   onChange={handleChange}
                   className={`w-full resize-none rounded-md border px-3.5 font-mono-tech text-sm text-[#f2f5fa] placeholder:text-[#5d6880] transition-colors focus:border-[#ff7e36] focus:outline-none ${inFlight ? 'py-2.5' : 'py-3'}`}
                   style={{
                     borderColor: 'rgba(232, 238, 250, 0.12)',
                     backgroundColor: 'rgba(6, 7, 11, 0.72)',
                   }}
-                  placeholder="Describe project requirements or opportunity..."
+                  placeholder="e.g., Hiring for an AI Engineer role, or building an internal RAG / agent workflow..."
                 />
               </div>
 
@@ -296,6 +318,10 @@ export function Contact({ inFlight = false }: { inFlight?: boolean }) {
                   </>
                 )}
               </button>
+
+              <p className="text-center font-mono-tech text-xs text-[#7f8ca6]">
+                Replies within 24h · Delivered straight to Shlok&apos;s inbox
+              </p>
             </form>
           </div>
         </div>

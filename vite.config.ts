@@ -53,6 +53,14 @@
     build: {
       target: 'esnext',
       outDir: 'build',
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            three: ['three'],
+            motion: ['motion'],
+          },
+        },
+      },
     },
     server: {
       open: true,

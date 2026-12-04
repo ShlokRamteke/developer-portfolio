@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback, useRef } from 'react';
+import React, { Suspense, lazy, useEffect, useState, useCallback, useRef } from 'react';
 import { SystemHeader } from './components/SystemHeader';
 import { Capabilities } from './components/Capabilities';
 import { ExecutionLog } from './components/ExecutionLog';
@@ -10,9 +10,12 @@ import { ScrollProgress } from './components/ScrollProgress';
 import { NavigationDock } from './components/NavigationDock';
 import { FlightMinimap } from './components/FlightMinimap';
 import { MetaTags } from './components/MetaTags';
-import { TerrainCanvas } from './components/TerrainCanvas';
 import { FLIGHT_STATIONS } from './data/flightStations';
 import { startVisitorTracking } from './utils/visitorTracking';
+
+const TerrainCanvas = lazy(() =>
+  import('./components/TerrainCanvas').then((m) => ({ default: m.TerrainCanvas }))
+);
 
 const TOTAL_RUNWAY_UNITS = 8; // 0..4 (100vh each), 4..7 (Services 5-project dwell), 7..8 (to Contact)
 const PROJECT_COUNT = 5;
@@ -345,6 +348,7 @@ export default function App() {
       activeProjectIndex={activeProjectIndex}
       onSelectProjectIndex={handleSelectProjectIndex}
       onCardPulse={handleCardPulse}
+      onNavigateSection={handleNavigateSection}
     />,
     <Contact key="contact" inFlight={isFlightMode} />,
   ];
@@ -352,16 +356,18 @@ export default function App() {
   return (
     <div className="terrain-fallback-bg relative min-h-screen text-[#f2f5fa]">
       <MetaTags />
-      <TerrainCanvas
-        activeSection={activeSection}
-        flightProgress={flightProgress}
-        serviceSubProgress={serviceSubProgress}
-        isFlightMode={isFlightMode}
-        preset="manifold"
-        motionEnabled={motionEnabled}
-        hoverPulse={hoverPulse}
-        shockTrigger={shockTrigger}
-      />
+      <Suspense fallback={null}>
+        <TerrainCanvas
+          activeSection={activeSection}
+          flightProgress={flightProgress}
+          serviceSubProgress={serviceSubProgress}
+          isFlightMode={isFlightMode}
+          preset="manifold"
+          motionEnabled={motionEnabled}
+          hoverPulse={hoverPulse}
+          shockTrigger={shockTrigger}
+        />
+      </Suspense>
 
       <ScrollProgress />
       <NavigationDock
@@ -446,6 +452,7 @@ export default function App() {
               motionEnabled={motionEnabled}
               flightDeckMode={false}
               onCardPulse={handleCardPulse}
+              onNavigateSection={handleNavigateSection}
             />
             <Contact />
           </main>
