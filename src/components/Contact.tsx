@@ -12,8 +12,8 @@ import {
 import { ENV } from '../utils/env';
 
 const INQUIRY_TYPES = [
-  'AI / RAG Build',
   'Full-Time Role',
+  'AI / RAG Build',
   'Advisory',
   'Collaboration',
 ] as const;
@@ -410,8 +410,11 @@ export function Contact({ inFlight = false }: { inFlight?: boolean }) {
             style={{ borderColor: 'rgba(232, 238, 250, 0.08)' }}
           >
             <div className="flex flex-wrap gap-x-6 gap-y-1">
-              <span>BUILD: 2026.12.02</span>
+              <span>BUILD: 2026.12.04</span>
               <span>RUNTIME: Production</span>
+              <a href="/llms.txt" className="text-[#9aa4b8] transition-colors hover:text-[#62b6ff]">
+                llms.txt
+              </a>
             </div>
             <span>Shlok Ramteke — Bengaluru, India</span>
           </div>

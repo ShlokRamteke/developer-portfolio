@@ -62,7 +62,7 @@ export default function App() {
   const [activeProjectIndex, setActiveProjectIndex] = useState<number>(0);
   const [serviceSubProgress, setServiceSubProgress] = useState<number>(0);
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : false
   );
   const [motionEnabled, setMotionEnabled] = useState<boolean>(() => {
     if (typeof window === 'undefined') return true;

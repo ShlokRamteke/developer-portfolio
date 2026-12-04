@@ -1,0 +1,97 @@
+# Shlok Ramteke — Complete Technical Profile
+
+URL: https://theshlok.tech/
+Location: Bengaluru, India
+Primary Role Focus: Agentic AI Engineer, Multi-Agent Systems, Advanced RAG, Full-Stack Software Engineering
+Status: Open to full-time AI / Software Engineering roles, builds, and collaborations (replies within 24h via https://theshlok.tech/#contact)
+
+---
+
+## Summary
+Shlok Ramteke designs and ships autonomous multi-agent workflows, low-latency retrieval-augmented generation (RAG) pipelines, and full-stack production platforms. Academic background includes an M.Tech from Indian Institute of Technology (IIT) Kharagpur (2022–2024) and a B.Tech from Indian Institute of Technology (IIT) Gandhinagar (2018–2022), where he also served as Departmental Postgraduate Representative at the Material Science Center, IIT Kharagpur (Aug 2023 – Jul 2024).
+
+---
+
+## Live Production Deployments
+
+### 1. CipherForm
+- Live URL: https://cipherforms.vercel.app
+- Source Code: https://github.com/ShlokRamteke/cipherForms
+- Category: Privacy-First Form Builder & Conversational RAG Analytics
+- Architecture: Implements zero-knowledge AES-256-GCM field encryption, real-time Google Gemini vector retrieval with Server-Sent Events (SSE) streaming citations, and multi-draft autosave.
+- Stack: React, Node.js, Express.js, MongoDB, Gemini RAG, AES-256-GCM, Clerk Auth, TailwindCSS
+
+### 2. ConvertZone
+- Live URL: https://convertzone.vercel.app/
+- Source Code: https://github.com/ShlokRamteke/convert-zone
+- Category: Client-Side Media Processing Suite
+- Architecture: Converts, trims, compresses, and extracts audio from 4K videos and images entirely inside the user's browser using FFmpeg WebAssembly and Next.js 14 with zero server uploads.
+- Stack: React, Next.js 14, TypeScript, Tailwind CSS, FFmpeg WASM, WebAssembly, Radix UI
+
+### 3. Budget Beam
+- Live URL: https://budget-beam-buddy.vercel.app/
+- Source Code: https://github.com/ShlokRamteke/Budget-Beam
+- Category: Full-Stack Personal Finance Application
+- Architecture: Engineered a fast expense tracker achieving 30% faster data retrieval using Drizzle ORM over PostgreSQL, paired with Clerk authentication and budgeting analytics.
+- Stack: Next.js, Drizzle ORM, Clerk, PostgreSQL, Tailwind CSS
+
+### 4. The Inkling
+- Live URL: https://inklings-tech.netlify.app/
+- Source Code: https://github.com/ShlokRamteke/the-inkling
+- Category: Full-Stack Blogging & Content Management Platform
+- Architecture: Modern rich-text editor, commenting system, and authentication built on Next.js and MongoDB.
+- Stack: Next.js, React, MongoDB, Node.js
+
+### 5. Game Manager
+- Live URL: https://mygamemanager.netlify.app/
+- Source Code: https://github.com/ShlokRamteke/game-manger
+- Category: Collection Management Web App
+- Architecture: Organizes and filters personal game collections with responsive state management.
+- Stack: React, Node.js, Tailwind CSS
+
+---
+
+## Technical Capabilities Matrix
+
+### Agentic AI & Orchestration
+- LangGraph: Stateful multi-agent execution graphs with cyclical reasoning and deterministic handoffs.
+- Multi-Agent Systems: Coordinated planner, retriever, and evaluator agents across QA and production workflows.
+- Autonomous Agents: Self-directed task orchestration for workflow execution, documentation, and testing.
+- Tool Calling: Structured schema-validated tool invocation bridging LLMs to APIs and CI pipelines.
+- LangChain: Composable prompt chains, memory buffers, and document retrieval pipelines.
+- Gemini & OpenAI API: Streaming SSE inference, structured outputs, and RAG citation grounding.
+- Guardrails & Evals: Automated output verification and regression eval loops keeping production agents reliable.
+
+### RAG & Vector Architecture
+- Advanced RAG: End-to-end document grounding, query rewriting, and streaming citation synthesis.
+- Hybrid Search: Combining lexical BM25 keyword matching with dense vector similarity for high recall.
+- Vector Stores: pgvector (PostgreSQL), OpenSearch, ChromaDB, Pinecone, and semantic Embeddings tuning.
+
+### Full-Stack & Systems
+- TypeScript, Python, Next.js (14.x), React (18.x), Node.js, Django, WebAssembly (FFmpeg WASM).
+
+### Cloud & Data Infrastructure
+- PostgreSQL, MongoDB, Supabase, Drizzle ORM, Docker, Jenkins, AWS.
+
+---
+
+## Frequently Asked Questions (Technical & Hiring)
+
+### What types of AI and software systems does Shlok Ramteke build?
+Shlok Ramteke builds end-to-end agentic AI workflows, multi-agent orchestration pipelines (LangGraph, tool calling, guardrails/evals), hybrid vector retrieval systems (OpenSearch, pgvector, ChromaDB, Pinecone), and production full-stack web applications using TypeScript, Python, Next.js, React, Node.js, and WebAssembly.
+
+### How does CipherForm combine encryption with RAG analytics?
+CipherForm encrypts form payloads using zero-knowledge AES-256-GCM field encryption while powering conversational analytics with Google Gemini vector retrieval and Server-Sent Events (SSE) streaming citations over a React, Node.js, Express.js, and MongoDB stack.
+
+### How does ConvertZone process 4K video without server uploads?
+ConvertZone runs FFmpeg compiled to WebAssembly directly in the browser inside a Next.js 14 and TypeScript interface, allowing users to convert, trim, compress, and extract audio from 4K videos and images locally without uploading files to a backend server.
+
+### How can recruiters or engineering teams contact Shlok Ramteke?
+Recruiters and engineering teams can submit a topic-tagged inquiry (Full-Time Role, AI / RAG Build, Advisory, or Collaboration) at https://theshlok.tech/#contact or connect via GitHub (https://github.com/ShlokRamteke) and LinkedIn (https://linkedin.com/in/shlok-ramteke). Inquiries receive a reply within 24 hours.
+
+---
+
+## Academic Credentials
+- Master of Technology (M.Tech) — Indian Institute of Technology, Kharagpur (2022–2024)
+- Bachelor of Technology (B.Tech) — Indian Institute of Technology, Gandhinagar (2018–2022)
+- Departmental Postgraduate Representative — Material Science Center, IIT Kharagpur (Aug 2023 – Jul 2024)
