@@ -1,11 +1,72 @@
 
-  import { defineConfig } from 'vite';
+  import { defineConfig, type Plugin } from 'vite';
   import react from '@vitejs/plugin-react-swc';
   import tailwindcss from '@tailwindcss/vite';
   import path from 'path';
+  import fs from 'fs';
+  import { createRequire } from 'module';
+  import * as esbuild from 'esbuild';
+
+  /** Prerenders Vertical Mode App markup into build/index.html so non-JS crawlers & AI agents receive full content. */
+  function prerenderRootPlugin(): Plugin {
+    let outDir = 'build';
+    return {
+      name: 'prerender-root-shell',
+      apply: 'build',
+      configResolved(config) {
+        outDir = config.build.outDir || 'build';
+      },
+      async closeBundle() {
+        const result = await esbuild.build({
+          entryPoints: [path.resolve(__dirname, 'src/App.tsx')],
+          bundle: true,
+          write: false,
+          platform: 'node',
+          format: 'cjs',
+          jsx: 'automatic',
+          external: ['react', 'react-dom', 'react/jsx-runtime', 'react/jsx-dev-runtime'],
+          define: {
+            'import.meta.env': '{}',
+          },
+          plugins: [
+            {
+              name: 'stub-webgl-terrain',
+              setup(build) {
+                build.onResolve({ filter: /TerrainCanvas$/ }, () => ({
+                  path: 'terrain-stub',
+                  namespace: 'terrain-stub',
+                }));
+                build.onLoad({ filter: /.*/, namespace: 'terrain-stub' }, () => ({
+                  contents: 'export function TerrainCanvas() { return null; }',
+                  loader: 'js',
+                }));
+              },
+            },
+          ],
+        });
+
+        const nodeRequire = createRequire(import.meta.url);
+        const mod = { exports: {} as { default?: unknown } };
+        const fn = new Function('exports', 'require', 'module', result.outputFiles[0].text);
+        fn(mod.exports, nodeRequire, mod);
+
+        const React = nodeRequire('react');
+        const { renderToString } = nodeRequire('react-dom/server');
+        const App = mod.exports.default;
+        const html = renderToString(React.createElement(App));
+
+        const htmlPath = path.resolve(__dirname, outDir, 'index.html');
+        const rawHtml = fs.readFileSync(htmlPath, 'utf-8');
+        if (!rawHtml.includes('<div id="root"></div>')) {
+          throw new Error('Could not find <div id="root"></div> placeholder in built index.html');
+        }
+        fs.writeFileSync(htmlPath, rawHtml.replace('<div id="root"></div>', `<div id="root">${html}</div>`));
+      },
+    };
+  }
 
   export default defineConfig({
-    plugins: [tailwindcss(), react()],
+    plugins: [tailwindcss(), react(), prerenderRootPlugin()],
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
       alias: {
@@ -53,6 +114,14 @@
     build: {
       target: 'esnext',
       outDir: 'build',
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            three: ['three'],
+            motion: ['motion'],
+          },
+        },
+      },
     },
     server: {
       open: true,

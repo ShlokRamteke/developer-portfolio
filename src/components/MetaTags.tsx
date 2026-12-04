@@ -2,43 +2,10 @@ import { useEffect } from 'react';
 import { ENV } from '../utils/env';
 
 const metadata = {
-  title: "Shlok Ramteke | Agentic AI Engineer | Multi-Agent Systems & RAG",
+  title: "Shlok Ramteke — Agentic AI & RAG Systems Engineer",
   description:
-    "Agentic AI Engineer in India building autonomous multi-agent systems, advanced RAG architectures, LLM reasoning loops, and production AI platforms.",
-  applicationName: "Shlok Ramteke - Agentic AI Engineer",
-  keywords: [
-    // Branded
-    "Shlok Ramteke",
-    "Shlok Ramteke portfolio",
-    "shlok-ramteke",
-    // Core Role
-    "Agentic AI Engineer",
-    "AI Agent Developer",
-    "Multi-Agent Systems Engineer",
-    "Autonomous Agents Developer",
-    "AI Engineer",
-    "AI Engineer Bengaluru",
-    "Full Stack AI Engineer",
-    // AI / LLM Tech Stack
-    "LangGraph",
-    "LangChain",
-    "RAG systems developer",
-    "Advanced RAG",
-    "LLM applications developer",
-    "GenAI engineer",
-    "Vector Databases",
-    "Pinecone",
-    "ChromaDB",
-    "pgvector",
-    "AI Agents orchestration",
-    // Full Stack & Systems
-    "React developer",
-    "Next.js developer",
-    "Node.js developer",
-    "TypeScript developer",
-    "Python AI developer",
-    "WebAssembly AI",
-  ],
+    "Agentic AI Engineer in Bengaluru building autonomous multi-agent systems, advanced RAG pipelines, and production AI platforms. Explore live systems.",
+  applicationName: "Shlok Ramteke — Agentic AI Engineer",
   author: "Shlok Ramteke",
   creator: "Shlok Ramteke",
   publisher: "Shlok Ramteke",
@@ -67,7 +34,6 @@ export function MetaTags() {
     // Basic meta tags
     setMetaTag('description', metadata.description);
     setMetaTag('application-name', metadata.applicationName);
-    setMetaTag('keywords', metadata.keywords.join(', '));
     setMetaTag('author', metadata.author);
     setMetaTag('creator', metadata.creator);
     setMetaTag('publisher', metadata.publisher);
@@ -147,7 +113,7 @@ export function MetaTags() {
       };
 
       const existingGaScript = document.querySelector(
-        `script[src*="googletagmanager.com/gtag/js?id=${normalizedGaId}"]`
+        `script[src*="googletagmanager.com/gtag/js"]`
       ) as HTMLScriptElement | null;
 
       if (!existingGaScript) {
@@ -179,20 +145,22 @@ export function MetaTags() {
     }
 
     // Robots
-    setMetaTag('robots', 'index, follow, nocache');
-    setMetaTag('googlebot', 'index, follow, noimageindex, max-video-preview:-1, max-image-preview:large, max-snippet:-1');
+    setMetaTag('robots', 'index, follow');
+    setMetaTag('googlebot', 'index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1');
 
     // Open Graph tags
     if (websiteUrl) {
+      const normalizedUrl = websiteUrl.endsWith('/') ? websiteUrl : `${websiteUrl}/`;
       setMetaTag('og:type', 'website', 'property');
-      setMetaTag('og:url', websiteUrl, 'property');
+      setMetaTag('og:url', normalizedUrl, 'property');
       setMetaTag('og:title', metadata.title, 'property');
       setMetaTag('og:description', metadata.description, 'property');
       setMetaTag('og:site_name', metadata.applicationName, 'property');
       setMetaTag('og:locale', 'en_US', 'property');
-      setMetaTag('og:image', `${websiteUrl}/og-image.png`, 'property');
-      setMetaTag('og:image:width', '1200', 'property');
-      setMetaTag('og:image:height', '630', 'property');
+      setMetaTag('og:image', `${normalizedUrl}og-image.jpeg`, 'property');
+      setMetaTag('og:image:type', 'image/jpeg', 'property');
+      setMetaTag('og:image:width', '1376', 'property');
+      setMetaTag('og:image:height', '768', 'property');
       setMetaTag('og:image:alt', metadata.title, 'property');
     }
 
@@ -201,11 +169,12 @@ export function MetaTags() {
     setMetaTag('twitter:title', metadata.title, 'name');
     setMetaTag('twitter:description', metadata.description, 'name');
     if (websiteUrl) {
-      setMetaTag('twitter:url', websiteUrl, 'name');
-      setMetaTag('twitter:image', `${websiteUrl}/og-image.png`, 'name');
+      const normalizedUrl = websiteUrl.endsWith('/') ? websiteUrl : `${websiteUrl}/`;
+      setMetaTag('twitter:url', normalizedUrl, 'name');
+      setMetaTag('twitter:image', `${normalizedUrl}og-image.jpeg`, 'name');
     }
 
-    // Icons
+    // Icons & Canonical
     const setLinkTag = (rel: string, href: string, sizes?: string) => {
       let link = document.querySelector(`link[rel="${rel}"]`);
       if (!link) {
@@ -218,6 +187,13 @@ export function MetaTags() {
         link.setAttribute('sizes', sizes);
       }
     };
+
+    const canonicalBase = websiteUrl
+      ? websiteUrl.endsWith('/')
+        ? websiteUrl
+        : `${websiteUrl}/`
+      : 'https://theshlok.tech/';
+    setLinkTag('canonical', canonicalBase);
 
     setLinkTag('icon', '/favicon.ico');
     setLinkTag('shortcut icon', '/favicon.ico');

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ChevronUp, ChevronDown, MapPin, Play, Square } from 'lucide-react';
 import { FLIGHT_STATIONS } from '../data/flightStations';
-import { subscribeTerrainTelemetry, type TerrainTelemetry } from './TerrainCanvas';
+import { subscribeTerrainTelemetry, type TerrainTelemetry } from '../utils/terrainTelemetry';
 
 interface FlightMinimapProps {
   flightProgress: number;

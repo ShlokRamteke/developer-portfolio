@@ -35,6 +35,7 @@ export function SystemFooter() {
             value={githubUrl.replace('https://', '')}
             href={githubUrl}
             external
+            relMe
           />
           <FooterLinkCard
             icon={<Linkedin className="h-4 w-4 text-[#62b6ff]" />}
@@ -42,6 +43,7 @@ export function SystemFooter() {
             value={linkedinUrl.replace('https://', '')}
             href={linkedinUrl}
             external
+            relMe
           />
         </div>
 
@@ -51,8 +53,11 @@ export function SystemFooter() {
           style={{ borderColor: 'rgba(232, 238, 250, 0.08)' }}
         >
           <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <span>BUILD: 2026.12.02</span>
+            <span>BUILD: 2026.12.04</span>
             <span>RUNTIME: Production</span>
+            <a href="/llms.txt" className="text-[#9aa4b8] transition-colors hover:text-[#62b6ff]">
+              llms.txt
+            </a>
           </div>
           <span>Shlok Ramteke — Bengaluru, India</span>
         </div>
@@ -67,18 +72,20 @@ function FooterLinkCard({
   value,
   href,
   external = false,
+  relMe = false,
 }: {
   icon: React.ReactNode;
   label: string;
   value: string;
   href: string;
   external?: boolean;
+  relMe?: boolean;
 }) {
   return (
     <a
       href={href}
       target={external ? '_blank' : undefined}
-      rel={external ? 'noopener noreferrer' : undefined}
+      rel={external ? (relMe ? 'me noopener noreferrer' : 'noopener noreferrer') : undefined}
       className="spatial-plate group flex flex-col justify-between rounded-lg p-5"
     >
       <div className="flex items-center justify-between">

@@ -3,8 +3,6 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   MapPin,
-  Play,
-  Square,
 } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { SpatialTiltCard } from './SpatialTiltCard';
@@ -13,8 +11,6 @@ import { ENV } from '../utils/env';
 interface SystemHeaderProps {
   motionEnabled: boolean;
   inFlight?: boolean;
-  autoFly?: boolean;
-  onToggleAutoFly?: () => void;
   onNavigateSection?: (sectionId: string) => void;
 }
 
@@ -34,8 +30,6 @@ const PROOF_STRIP_ITEMS: Array<{
 export function SystemHeader({
   motionEnabled,
   inFlight = false,
-  autoFly = false,
-  onToggleAutoFly,
   onNavigateSection,
 }: SystemHeaderProps) {
   const navigateTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -67,73 +61,54 @@ export function SystemHeader({
               }}
             />
 
-            <h1
-              className="font-display-3d font-extrabold text-[#f2f5fa]"
-              style={{
-                fontSize: 'clamp(2.85rem, 7vw, 5.6rem)',
-                lineHeight: 0.94,
-              }}
-            >
-              SHLOK RAMTEKE
+            <h1>
+              <span
+                className="block font-display-3d font-extrabold text-[#f2f5fa]"
+                style={{
+                  fontSize: 'clamp(2.85rem, 7vw, 5.6rem)',
+                  lineHeight: 0.94,
+                }}
+              >
+                SHLOK RAMTEKE
+              </span>
+              <span className="mt-4 block font-mono-tech text-sm font-medium tracking-wide text-[#ff7e36] md:text-base">
+                Agentic AI Engineer — Multi-Agent Systems &amp; RAG
+              </span>
             </h1>
 
-            <p className="mt-4 font-mono-tech text-sm font-medium tracking-wide text-[#ff7e36] md:text-base">
-              Agentic AI Engineer — Multi-Agent Systems &amp; RAG
-            </p>
-
             <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-[#c4cde0] md:text-lg">
-              Obsessed with autonomous multi-agent systems, sharp RAG retrieval, LLM reasoning
-              loops, and shipping fast production AI platforms from Bengaluru,{'\u00A0'}India.
+              Designing and shipping autonomous multi-agent workflows, low-latency RAG pipelines,
+              and production AI platforms from Bengaluru,{'\u00A0'}India.
             </p>
 
             {/* Primary & Secondary Actions */}
             <div className="mt-6 flex flex-wrap items-center gap-2.5">
               <a
+                href="#contact"
+                onClick={(e) => navigateTo(e, 'contact')}
+                className="btn-spatial-primary whitespace-nowrap"
+              >
+                <span>Start a Conversation</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+
+              <a
                 href="#services"
                 onClick={(e) => navigateTo(e, 'services')}
-                className="btn-spatial-primary whitespace-nowrap"
+                className="btn-spatial-secondary whitespace-nowrap"
               >
                 <span>Explore AI Systems</span>
                 <ArrowDownRight className="h-4 w-4" />
               </a>
 
-              {inFlight && onToggleAutoFly && (
-                <button
-                  type="button"
-                  onClick={onToggleAutoFly}
-                  className="btn-spatial-secondary whitespace-nowrap"
-                  style={{
-                    borderColor: autoFly
-                      ? 'rgba(255, 126, 54, 0.65)'
-                      : 'rgba(98, 182, 255, 0.42)',
-                    color: autoFly ? '#ff7e36' : '#f2f5fa',
-                  }}
-                >
-                  {autoFly ? (
-                    <Square className="h-3.5 w-3.5" />
-                  ) : (
-                    <Play className="h-3.5 w-3.5 text-[#62b6ff]" />
-                  )}
-                  <span>{autoFly ? 'Stop Tour' : 'Auto-Fly 3D'}</span>
-                </button>
-              )}
-
               <a
                 href={ENV.GITHUB_PROFILE_URL || 'https://github.com/ShlokRamteke'}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="btn-spatial-secondary whitespace-nowrap"
               >
                 <span>GitHub</span>
                 <ArrowUpRight className="h-4 w-4" />
-              </a>
-
-              <a
-                href="#contact"
-                onClick={(e) => navigateTo(e, 'contact')}
-                className="btn-spatial-secondary whitespace-nowrap"
-              >
-                <span>Get in Touch</span>
               </a>
             </div>
 
@@ -177,7 +152,10 @@ export function SystemHeader({
               >
                 <ImageWithFallback
                   src="/photo.jpeg"
-                  alt="Shlok Ramteke"
+                  alt="Shlok Ramteke — Agentic AI Engineer"
+                  width={640}
+                  height={640}
+                  fetchPriority="high"
                   className="h-full w-full object-cover object-[50%_34%] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
 
@@ -203,7 +181,7 @@ export function SystemHeader({
                   <div>
                     <div className="flex items-center gap-1.5 font-mono-tech text-xs text-[#34d399]">
                       <span className="h-2 w-2 rounded-full bg-[#34d399]" />
-                      <span>Building AI Systems</span>
+                      <span>Open to AI Roles &amp; Builds</span>
                     </div>
                     <div className="mt-0.5 font-display-3d text-lg font-bold text-[#f2f5fa]">
                       Shlok Ramteke
@@ -225,9 +203,9 @@ export function SystemHeader({
 
               <dl className="mt-4 grid grid-cols-2 gap-3 font-mono-tech text-xs">
                 <div>
-                  <dt className="text-[#9aa4b8]">EXPERIENCE</dt>
-                  <dd className="mt-0.5 text-[#f2f5fa]">SWE · Autodesk</dd>
-                  <dd className="mt-0.5 text-[#b4bfd4]">Prev: SWE II · Pepper Square</dd>
+                  <dt className="text-[#9aa4b8]">CORE FOCUS</dt>
+                  <dd className="mt-0.5 text-[#f2f5fa]">Multi-Agent Systems</dd>
+                  <dd className="mt-0.5 text-[#b4bfd4]">RAG &amp; Retrieval Loops</dd>
                 </div>
                 <div>
                   <dt className="text-[#9aa4b8]">EDUCATION</dt>

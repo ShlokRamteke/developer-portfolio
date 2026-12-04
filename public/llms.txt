@@ -1,0 +1,26 @@
+# Shlok Ramteke — Agentic AI & Full-Stack Engineer
+
+> Portfolio and live systems showcase of Shlok Ramteke, an Agentic AI & RAG Systems Engineer based in Bengaluru, India (M.Tech, IIT Kharagpur; B.Tech, IIT Gandhinagar). Focuses on autonomous multi-agent workflows, advanced retrieval-augmented generation (RAG), and full-stack production web applications.
+
+## Full Context
+- [Complete Technical Profile & Project Details](https://theshlok.tech/llms-full.txt): Single-file overview of live systems, architecture stacks, capabilities, academic credentials, and contact channels.
+- [Portfolio Homepage](https://theshlok.tech/): Interactive 3D spatial portfolio and live deployment showcase.
+
+## Live AI & Full-Stack Systems
+- [CipherForm](https://cipherforms.vercel.app): Privacy-first form builder and conversational RAG analytics engine with zero-knowledge AES-256-GCM field encryption and Google Gemini vector retrieval with SSE streaming citations. ([Source](https://github.com/ShlokRamteke/cipherForms))
+- [ConvertZone](https://convertzone.vercel.app/): Client-side 4K video, audio, and image conversion suite powered by FFmpeg WebAssembly and Next.js 14 with zero server uploads. ([Source](https://github.com/ShlokRamteke/convert-zone))
+- [Budget Beam](https://budget-beam-buddy.vercel.app/): Personal finance tracker built with Next.js, Drizzle ORM, Clerk, and PostgreSQL featuring 30% faster expense data retrieval. ([Source](https://github.com/ShlokRamteke/Budget-Beam))
+- [The Inkling](https://inklings-tech.netlify.app/): Full-stack publishing platform built with Next.js, React, MongoDB, and Node.js. ([Source](https://github.com/ShlokRamteke/the-inkling))
+- [Game Manager](https://mygamemanager.netlify.app/): Game library organizer built with React, Node.js, and Tailwind CSS. ([Source](https://github.com/ShlokRamteke/game-manger))
+
+## Core Technical Capabilities
+- Agentic AI & Orchestration: LangGraph, Multi-Agent Systems, Autonomous Agents, Tool Calling, LangChain, Gemini & OpenAI API, Guardrails & Evals
+- RAG & Vector Architecture: Advanced RAG, Hybrid Search, pgvector, OpenSearch, ChromaDB, Pinecone, Embeddings
+- Full-Stack & Systems: TypeScript, Python, Next.js 14, React 18, Node.js, Django, WebAssembly
+- Cloud & Data Infrastructure: PostgreSQL, MongoDB, Supabase, Drizzle ORM, Docker, Jenkins, AWS
+
+## Profiles & Contact
+- [GitHub](https://github.com/ShlokRamteke)
+- [LinkedIn](https://linkedin.com/in/shlok-ramteke)
+- [Contact Form](https://theshlok.tech/#contact)
+- [Sitemap](https://theshlok.tech/sitemap.xml)
