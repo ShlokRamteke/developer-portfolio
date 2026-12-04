@@ -17,7 +17,7 @@ const TerrainCanvas = lazy(() =>
   import('./components/TerrainCanvas').then((m) => ({ default: m.TerrainCanvas }))
 );
 
-const TOTAL_RUNWAY_UNITS = 8; // 0..4 (100vh each), 4..7 (Services 5-project dwell), 7..8 (to Contact)
+const TOTAL_RUNWAY_UNITS = 6; // 0..1 Hero, 1..2 Services 5-project dwell, 2..6 remaining stations
 const PROJECT_COUNT = 5;
 
 function getInitialStationIndex(): number {
@@ -31,8 +31,8 @@ function getInitialStationIndex(): number {
 }
 
 function stationIndexToRunwayUnit(idx: number): number {
-  if (idx <= 4) return idx;
-  return TOTAL_RUNWAY_UNITS;
+  if (idx <= 1) return idx;
+  return Math.min(TOTAL_RUNWAY_UNITS, idx + 1);
 }
 
 function mapRunwayUnitToFlight(u: number): {
@@ -40,16 +40,16 @@ function mapRunwayUnitToFlight(u: number): {
   projectIndex: number;
   serviceSubProgress: number;
 } {
-  if (u <= 4) {
+  if (u <= 1) {
     return { flightProgress: u, projectIndex: 0, serviceSubProgress: 0 };
   }
-  if (u < 7) {
-    const sub = (u - 4) / 3; // 0..1 across the 5 projects
+  if (u < 2) {
+    const sub = u - 1; // 0..1 across the 5 projects
     const projectIndex = Math.min(PROJECT_COUNT - 1, Math.floor(sub * PROJECT_COUNT));
-    return { flightProgress: 4, projectIndex, serviceSubProgress: sub };
+    return { flightProgress: 1, projectIndex, serviceSubProgress: sub };
   }
   return {
-    flightProgress: 4 + (u - 7),
+    flightProgress: u - 1,
     projectIndex: PROJECT_COUNT - 1,
     serviceSubProgress: 1,
   };
@@ -228,7 +228,7 @@ export default function App() {
       setActiveProjectIndex(projectIdx);
       if (!isFlightMode) return;
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const u = 4 + ((projectIdx + 0.15) / PROJECT_COUNT) * 3;
+      const u = 1 + (projectIdx + 0.15) / PROJECT_COUNT;
       window.scrollTo({ top: (u / TOTAL_RUNWAY_UNITS) * maxScroll, behavior: 'smooth' });
     },
     [isFlightMode]
@@ -329,8 +329,15 @@ export default function App() {
       key="hero"
       motionEnabled={motionEnabled}
       inFlight={isFlightMode}
-      autoFly={autoFly}
-      onToggleAutoFly={() => setAutoFly((prev) => !prev)}
+      onNavigateSection={handleNavigateSection}
+    />,
+    <RunningServices
+      key="services"
+      motionEnabled={motionEnabled}
+      flightDeckMode={isFlightMode}
+      activeProjectIndex={activeProjectIndex}
+      onSelectProjectIndex={handleSelectProjectIndex}
+      onCardPulse={handleCardPulse}
       onNavigateSection={handleNavigateSection}
     />,
     <Capabilities
@@ -341,15 +348,6 @@ export default function App() {
     />,
     <ExecutionLog key="experience" motionEnabled={motionEnabled} inFlight={isFlightMode} />,
     <AuxiliaryModules key="auxiliary-modules" inFlight={isFlightMode} />,
-    <RunningServices
-      key="services"
-      motionEnabled={motionEnabled}
-      flightDeckMode={isFlightMode}
-      activeProjectIndex={activeProjectIndex}
-      onSelectProjectIndex={handleSelectProjectIndex}
-      onCardPulse={handleCardPulse}
-      onNavigateSection={handleNavigateSection}
-    />,
     <Contact key="contact" inFlight={isFlightMode} />,
   ];
 
@@ -384,13 +382,13 @@ export default function App() {
 
       {isFlightMode ? (
         <>
-          {/* Virtual scroll runway: 400vh for stations 0..3, 400vh for 5-project scroll dwell, 100vh for Contact */}
+          {/* Virtual scroll runway: 100vh Hero, 200vh for 5-project scroll dwell, 100vh each for remaining stations */}
           <div aria-hidden="true">
             <div data-runway-id="hero" className="h-screen w-full" />
+            <div data-runway-id="services" style={{ height: '200vh' }} className="w-full" />
             <div data-runway-id="capabilities" className="h-screen w-full" />
             <div data-runway-id="experience" className="h-screen w-full" />
             <div data-runway-id="auxiliary-modules" className="h-screen w-full" />
-            <div data-runway-id="services" style={{ height: '400vh' }} className="w-full" />
             <div data-runway-id="contact" className="h-screen w-full" />
           </div>
 
@@ -442,18 +440,18 @@ export default function App() {
               motionEnabled={motionEnabled}
               onNavigateSection={handleNavigateSection}
             />
-            <Capabilities
-              onNodePulse={handleCardPulse}
-              onNavigateSection={handleNavigateSection}
-            />
-            <ExecutionLog motionEnabled={motionEnabled} />
-            <AuxiliaryModules />
             <RunningServices
               motionEnabled={motionEnabled}
               flightDeckMode={false}
               onCardPulse={handleCardPulse}
               onNavigateSection={handleNavigateSection}
             />
+            <Capabilities
+              onNodePulse={handleCardPulse}
+              onNavigateSection={handleNavigateSection}
+            />
+            <ExecutionLog motionEnabled={motionEnabled} />
+            <AuxiliaryModules />
             <Contact />
           </main>
           <SystemFooter />

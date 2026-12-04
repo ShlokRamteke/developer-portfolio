@@ -4,7 +4,7 @@ import { ENV } from '../utils/env';
 const metadata = {
   title: "Shlok Ramteke — Agentic AI & RAG Systems Engineer",
   description:
-    "Agentic AI Engineer (Autodesk, ex-Pepper Square, IIT Kharagpur) building production multi-agent systems and RAG pipelines in Bengaluru. Explore live systems.",
+    "Agentic AI Engineer in Bengaluru building autonomous multi-agent systems, advanced RAG pipelines, and production AI platforms. Explore live systems.",
   applicationName: "Shlok Ramteke — Agentic AI Engineer",
   author: "Shlok Ramteke",
   creator: "Shlok Ramteke",

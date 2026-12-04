@@ -9,10 +9,10 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
+  { label: 'AI Systems', href: '#services', id: 'services' },
   { label: 'Capabilities', href: '#capabilities', id: 'capabilities' },
   { label: 'Experience', href: '#experience', id: 'experience' },
   { label: 'Academic', href: '#auxiliary-modules', id: 'auxiliary-modules' },
-  { label: 'AI Systems', href: '#services', id: 'services' },
   { label: 'Contact', href: '#contact', id: 'contact' },
 ];
 
@@ -190,7 +190,7 @@ export function NavigationDock({
               color: '#fff4ec',
             }}
           >
-            <span>Connect</span>
+            <span>Get in Touch</span>
             <ArrowUpRight className="h-3.5 w-3.5 text-[#ff7e36]" />
           </a>
 
@@ -267,7 +267,7 @@ export function NavigationDock({
                 onClick={(e) => handleAnchorClick(e, 'contact')}
                 className="btn-spatial-primary mt-2 w-full"
               >
-                <span>Initiate Contact</span>
+                <span>Start a Conversation</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </nav>
