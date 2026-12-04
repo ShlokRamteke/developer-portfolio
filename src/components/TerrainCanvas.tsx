@@ -1,7 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { FLIGHT_STATIONS } from '../data/flightStations';
-import { publishTerrainTelemetry, type TerrainTelemetry } from '../utils/terrainTelemetry';
+import {
+  hasTerrainTelemetryListeners,
+  publishTerrainTelemetry,
+  type TerrainTelemetry,
+} from '../utils/terrainTelemetry';
 
 export type { TerrainTelemetry };
 
@@ -879,7 +883,7 @@ export function TerrainCanvas({
 
       renderer.render(scene, camera);
 
-      if (now - lastTelemetryTime > 120 && (telemetryListeners.size > 0 || stateRef.current.onTelemetry)) {
+      if (now - lastTelemetryTime > 120 && (hasTerrainTelemetryListeners() || stateRef.current.onTelemetry)) {
         lastTelemetryTime = now;
         const snapshot: TerrainTelemetry = {
           elevation: `${terrainUniforms.uAmplitude.value.toFixed(2)}m`,

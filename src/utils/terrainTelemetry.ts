@@ -30,6 +30,10 @@ export function subscribeTerrainTelemetry(
   };
 }
 
+export function hasTerrainTelemetryListeners(): boolean {
+  return telemetryListeners.size > 0;
+}
+
 export function publishTerrainTelemetry(next: TerrainTelemetry) {
   latestTelemetry = next;
   telemetryListeners.forEach((listener) => listener(next));
