@@ -1,405 +1,751 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>OG Image Generator</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenGraph Generator — Shlok Ramteke</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
+    :root {
+      --void-bg: #06070b;
+      --obsidian: #0c1019;
+      --amber: #ff7e36;
+      --amber-bright: #ff975c;
+      --cobalt: #62b6ff;
+      --mint: #34d399;
+      --text-primary: #f2f5fa;
+      --text-secondary: #c4cde0;
+      --text-muted: #9aa4b8;
+      --border-ghost: rgba(232, 238, 250, 0.11);
+      --border-subtle: rgba(232, 238, 250, 0.16);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
     body {
-      background: #111;
-      color: #eee;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #030407;
+      color: var(--text-primary);
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 40px 20px;
+      justify-content: center;
       min-height: 100vh;
-    }
-    h1 {
-      margin-bottom: 20px;
-      font-size: 24px;
-      font-weight: 600;
-    }
-    .preview-container {
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-      border-radius: 12px;
-      overflow: hidden;
-      margin-bottom: 30px;
-    }
-    /* 1200 x 630 exact OG dimensions */
-    #og-card {
-      width: 1200px;
-      height: 630px;
-      position: relative;
-      background: radial-gradient(circle at 20% 30%, #ffffff 0%, #f0f3f8 45%, #e6ecf4 100%);
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 32px 20px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Ambient soft background lighting */
-    .bg-glow {
-      position: absolute;
-      top: -100px;
-      left: -100px;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(240, 244, 250, 0) 70%);
-      pointer-events: none;
-    }
-    .bg-glow-2 {
-      position: absolute;
-      bottom: -150px;
-      right: -100px;
-      width: 700px;
-      height: 700px;
-      background: radial-gradient(circle, rgba(225, 232, 245, 0.6) 0%, rgba(240, 244, 250, 0) 70%);
-      pointer-events: none;
-    }
-
-    /* Left photo container */
-    .photo-wrapper {
-      position: absolute;
-      left: 75px;
-      top: 50%;
-      transform: translateY(-50%) rotate(-6deg);
-      width: 380px;
-      height: 420px;
-      background: #ffffff;
-      padding: 6px;
-      border-radius: 34px;
-      box-shadow: 
-        0 24px 48px -10px rgba(15, 23, 42, 0.16),
-        0 12px 24px -8px rgba(15, 23, 42, 0.1),
-        0 0 0 1px rgba(255, 255, 255, 0.8) inset;
-      z-index: 2;
-    }
-    .photo-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 28px;
+    body.export-mode {
+      padding: 0;
+      margin: 0;
+      min-height: 0;
+      background: var(--void-bg);
       overflow: hidden;
-      position: relative;
-      background: #e2e8f0;
-    }
-    .photo-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 30%;
       display: block;
     }
 
-    /* Right content area */
-    .content-area {
-      position: absolute;
-      left: 515px;
-      top: 50%;
-      transform: translateY(-50%);
-      max-width: 630px;
+    body.export-mode .ui-chrome {
+      display: none !important;
+    }
+
+    body.export-mode .preview-frame {
+      box-shadow: none;
+      border-radius: 0;
+      border: none;
+      margin: 0;
+    }
+
+    .ui-chrome {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      z-index: 2;
-    }
-
-    /* Domain pill badge */
-    .badge {
-      display: inline-flex;
       align-items: center;
-      background: #e4e7ed;
-      color: #334155;
-      font-size: 21px;
-      font-weight: 500;
-      padding: 8px 24px;
-      border-radius: 9999px;
-      margin-bottom: 24px;
-      letter-spacing: -0.01em;
+      justify-content: space-between;
+      width: 1200px;
+      max-width: 100%;
+      margin-bottom: 18px;
     }
 
-    /* Main Title */
-    .title {
-      color: #090a0f;
-      font-size: 46px;
-      font-weight: 800;
-      line-height: 1.22;
-      letter-spacing: -0.025em;
-      margin-bottom: 30px;
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    .ui-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
     }
 
-    /* CTA Button */
-    .cta-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #000000;
-      color: #ffffff;
-      font-size: 22px;
-      font-weight: 500;
-      padding: 13px 36px;
-      border-radius: 9999px;
-      box-shadow: 0 10px 22px -4px rgba(0, 0, 0, 0.4);
-      letter-spacing: -0.01em;
-    }
-
-    /* Canvas hidden for export */
-    #export-canvas {
-      display: none;
+    .ui-title strong {
+      color: var(--text-primary);
     }
 
     .controls {
       display: flex;
-      gap: 16px;
+      gap: 10px;
     }
-    button {
-      background: #2563eb;
-      color: white;
-      border: none;
-      padding: 12px 24px;
-      font-size: 16px;
+
+    .btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
       font-weight: 600;
-      border-radius: 8px;
+      padding: 9px 16px;
+      border-radius: 6px;
       cursor: pointer;
-      transition: background 0.2s;
+      border: 1px solid var(--border-subtle);
+      background: rgba(12, 16, 25, 0.85);
+      color: var(--text-primary);
+      transition: border-color 0.2s, background 0.2s;
     }
-    button:hover {
-      background: #1d4ed8;
+
+    .btn:hover {
+      border-color: var(--cobalt);
     }
-    #status {
-      margin-top: 12px;
-      font-size: 14px;
-      color: #10b981;
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff7e36 0%, #ff631a 100%);
+      border-color: #ff975c;
+      color: #06070b;
+    }
+
+    .preview-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(232, 238, 250, 0.14);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Exact 1200 x 630 OpenGraph Card */
+    #og-card {
+      position: relative;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background-color: var(--void-bg);
+      color: var(--text-primary);
+    }
+
+    #terrain-bg {
+      position: absolute;
+      inset: 0;
+      width: 1200px;
+      height: 630px;
+      display: block;
+      z-index: 0;
+    }
+
+    /* Atmospheric horizon and depth legibility vignette */
+    .atmosphere-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 56% 58% at 27% 44%, rgba(6, 7, 11, 0.74) 0%, rgba(6, 7, 11, 0.34) 55%, transparent 82%),
+        radial-gradient(ellipse 55% 42% at 80% 16%, rgba(98, 182, 255, 0.12) 0%, transparent 72%),
+        linear-gradient(180deg, rgba(6, 7, 11, 0.35) 0%, transparent 25%, transparent 80%, rgba(6, 7, 11, 0.78) 100%);
+    }
+
+    /* Subtle outer calibration frame */
+    .frame-hairline {
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(232, 238, 250, 0.07);
+      border-radius: 10px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .card-grid {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      padding: 50px 58px;
+      display: grid;
+      grid-template-columns: 1fr 404px;
+      gap: 44px;
+      align-items: center;
+    }
+
+    /* Left Editorial Stack */
+    .left-stack {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-name {
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      font-weight: 800;
+      font-size: 78px;
+      line-height: 0.92;
+      letter-spacing: -0.035em;
+      color: var(--text-primary);
+      text-shadow: 0 4px 28px rgba(6, 7, 11, 0.95);
+    }
+
+    .heading-rule {
+      width: 88px;
+      height: 2px;
+      margin-top: 18px;
+      background: linear-gradient(90deg, var(--amber), var(--cobalt) 72%, transparent);
+    }
+
+    .role-line {
+      margin-top: 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--amber);
+      text-shadow: 0 2px 14px rgba(6, 7, 11, 0.98);
+    }
+
+    .summary-copy {
+      margin-top: 14px;
+      max-width: 585px;
+      font-family: 'Manrope', system-ui, sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      text-shadow: 0 2px 16px rgba(6, 7, 11, 0.98);
+    }
+
+    /* Bottom-left Now & Proof strip */
+    .proof-strip {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(232, 238, 250, 0.16);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      max-width: 630px;
+    }
+
+    .proof-item {
+      display: flex;
+      flex-direction: column;
+      text-shadow: 0 2px 14px rgba(6, 7, 11, 0.98);
+    }
+
+    .proof-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .proof-label.live {
+      color: var(--mint);
+    }
+
+    .proof-value {
+      margin-top: 4px;
+      font-family: 'Manrope', system-ui, sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    /* Right Spatial Operator Plate */
+    .operator-plate {
+      position: relative;
+      background: rgba(12, 16, 25, 0.85);
+      border: 1px solid rgba(232, 238, 250, 0.13);
+      border-radius: 14px;
+      padding: 16px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow:
+        0 28px 68px -18px rgba(0, 0, 0, 0.85),
+        0 4px 18px -4px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(255, 126, 54, 0.06) inset;
+    }
+
+    .portrait-frame {
+      position: relative;
+      width: 100%;
+      height: 294px;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 126, 54, 0.38);
+      background: var(--void-bg);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 30%;
+      display: block;
+      filter: contrast(1.03) saturate(0.96);
+    }
+
+    .portrait-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(6, 7, 11, 0.44) 0%,
+        transparent 25%,
+        transparent 52%,
+        rgba(12, 16, 25, 0.68) 76%,
+        rgba(12, 16, 25, 0.97) 100%
+      );
+      pointer-events: none;
+    }
+
+    .corner-tl {
+      position: absolute;
+      left: 9px;
+      top: 9px;
+      width: 12px;
+      height: 12px;
+      border-left: 1.5px solid var(--amber);
+      border-top: 1.5px solid var(--amber);
+    }
+
+    .corner-tr {
+      position: absolute;
+      right: 9px;
+      top: 9px;
+      width: 12px;
+      height: 12px;
+      border-right: 1.5px solid var(--cobalt);
+      border-top: 1.5px solid var(--cobalt);
+    }
+
+    .domain-pill {
+      position: absolute;
+      right: 22px;
+      top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(98, 182, 255, 0.36);
+      background: rgba(6, 7, 11, 0.82);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .portrait-footer {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--mint);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: var(--mint);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 238, 250, 0.16);
+      background: rgba(6, 7, 11, 0.80);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .plate-meta {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .meta-k {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .meta-v {
+      margin-top: 3px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .plate-deployments {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(232, 238, 250, 0.09);
+    }
+
+    .deployments-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .deployments-head span:last-child {
+      color: var(--amber);
+    }
+
+    .chips-row {
+      display: flex;
+      gap: 7px;
+    }
+
+    .chip {
+      flex: 1;
+      text-align: center;
+      padding: 6px 8px;
+      border-radius: 5px;
+      border: 1px solid rgba(232, 238, 250, 0.12);
+      background: rgba(6, 7, 11, 0.65);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
     }
   </style>
 </head>
 <body>
+  <div class="ui-chrome">
+    <div class="ui-title">
+      <strong>OpenGraph Card (1200 × 630)</strong> · Latent Vector Cartography · theshlok.tech
+    </div>
+    <div class="controls">
+      <button class="btn" id="btn-download-png">Download PNG</button>
+      <button class="btn btn-primary" id="btn-download-jpg">Download JPEG</button>
+    </div>
+  </div>
 
-  <h1>OpenGraph Social Card (1200 x 630)</h1>
-
-  <div class="preview-container">
+  <div class="preview-frame">
     <div id="og-card">
-      <div class="bg-glow"></div>
-      <div class="bg-glow-2"></div>
-      
-      <div class="photo-wrapper">
-        <div class="photo-inner">
-          <img id="profile-img" src="/photo.jpeg" alt="Shlok Ramteke">
-        </div>
-      </div>
+      <canvas id="terrain-bg" width="2400" height="1260"></canvas>
+      <div class="atmosphere-overlay"></div>
+      <div class="frame-hairline"></div>
 
-      <div class="content-area">
-        <div class="badge" id="card-badge">theshlok.tech</div>
-        <h2 class="title" id="card-title">Shlok Ramteke | AI Engineer | React & Next.js Developer</h2>
-        <div class="cta-btn" id="card-cta">View Portfolio</div>
+      <div class="card-grid">
+        <!-- Left Editorial Stack -->
+        <div class="left-stack">
+          <h1 class="hero-name">SHLOK<br />RAMTEKE</h1>
+          <div class="heading-rule"></div>
+          <div class="role-line">Agentic AI Engineer — Multi-Agent Systems &amp; RAG</div>
+          <p class="summary-copy">
+            Designing and shipping autonomous multi-agent workflows, low-latency RAG pipelines, and
+            production AI platforms from Bengaluru, India.
+          </p>
+
+          <div class="proof-strip">
+            <div class="proof-item">
+              <span class="proof-label">NOW</span>
+              <span class="proof-value">SWE · Autodesk</span>
+            </div>
+            <div class="proof-item">
+              <span class="proof-label">PREV</span>
+              <span class="proof-value">SWE II · Pepper Square</span>
+            </div>
+            <div class="proof-item">
+              <span class="proof-label">IIT</span>
+              <span class="proof-value">M.Tech KGP · B.Tech GN</span>
+            </div>
+            <div class="proof-item">
+              <span class="proof-label live">SHIPPED</span>
+              <span class="proof-value">5 Live Systems</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Spatial Operator Plate -->
+        <aside class="operator-plate">
+          <div class="portrait-frame">
+            <img src="/photo.jpeg" alt="Shlok Ramteke" crossorigin="anonymous" />
+            <div class="portrait-vignette"></div>
+            <span class="corner-tl"></span>
+            <span class="corner-tr"></span>
+            <div class="domain-pill">theshlok.tech</div>
+            <div class="portrait-footer">
+              <div class="status-line">
+                <span class="status-dot"></span>
+                <span>Open to AI Roles &amp; Builds</span>
+              </div>
+              <div class="location-pill">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ff7e36" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>Bengaluru, IN</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="plate-meta">
+            <div>
+              <div class="meta-k">CORE FOCUS</div>
+              <div class="meta-v">Multi-Agent &amp; RAG</div>
+            </div>
+            <div>
+              <div class="meta-k">PRODUCTION STACK</div>
+              <div class="meta-v">LangGraph · Next.js</div>
+            </div>
+          </div>
+
+          <div class="plate-deployments">
+            <div class="deployments-head">
+              <span>LIVE DEPLOYMENTS</span>
+              <span>5 ACTIVE →</span>
+            </div>
+            <div class="chips-row">
+              <div class="chip">CipherForm</div>
+              <div class="chip">ConvertZone</div>
+              <div class="chip">Budget Beam</div>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   </div>
 
-  <canvas id="export-canvas" width="1200" height="630"></canvas>
-
-  <div class="controls">
-    <button id="btn-save">Generate & Save Image to Project</button>
-    <button id="btn-download">Download PNG</button>
-  </div>
-  <div id="status"></div>
-
   <script>
-    async function renderToCanvas() {
-      const canvas = document.getElementById('export-canvas');
+    if (new URLSearchParams(window.location.search).get('export') === '1') {
+      document.body.classList.add('export-mode');
+    }
+
+    function drawLatentTerrain() {
+      const canvas = document.getElementById('terrain-bg');
       const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, 1200, 630);
+      const W = canvas.width;
+      const H = canvas.height;
 
-      // 1. Background gradient
-      const bgGrad = ctx.createRadialGradient(240, 190, 20, 600, 315, 750);
-      bgGrad.addColorStop(0, '#ffffff');
-      bgGrad.addColorStop(0.45, '#eff3f8');
-      bgGrad.addColorStop(1, '#e5ecf5');
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, 1200, 630);
+      // Base volcanic void
+      ctx.fillStyle = '#06070b';
+      ctx.fillRect(0, 0, W, H);
 
-      // Ambient glows
-      const glow1 = ctx.createRadialGradient(0, 0, 0, 0, 0, 450);
-      glow1.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
-      glow1.addColorStop(1, 'rgba(240, 244, 250, 0)');
-      ctx.fillStyle = glow1;
-      ctx.fillRect(0, 0, 600, 600);
+      // Atmospheric aurora & horizon glow (Ice Cobalt + Solar Amber)
+      const horizonGlowLeft = ctx.createRadialGradient(W * 0.24, H * 0.62, 20, W * 0.24, H * 0.62, W * 0.50);
+      horizonGlowLeft.addColorStop(0, 'rgba(255, 126, 54, 0.16)');
+      horizonGlowLeft.addColorStop(0.5, 'rgba(98, 182, 255, 0.08)');
+      horizonGlowLeft.addColorStop(1, 'rgba(6, 7, 11, 0)');
+      ctx.fillStyle = horizonGlowLeft;
+      ctx.fillRect(0, 0, W, H);
 
-      // 2. Profile Photo with shadow, border, and tilt
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      await new Promise((resolve, reject) => {
-        img.onload = resolve;
-        img.onerror = reject;
-        img.src = '/photo.jpeg';
-      });
+      const horizonGlowRight = ctx.createRadialGradient(W * 0.72, H * 0.28, 20, W * 0.72, H * 0.28, W * 0.48);
+      horizonGlowRight.addColorStop(0, 'rgba(98, 182, 255, 0.18)');
+      horizonGlowRight.addColorStop(0.55, 'rgba(255, 126, 54, 0.06)');
+      horizonGlowRight.addColorStop(1, 'rgba(6, 7, 11, 0)');
+      ctx.fillStyle = horizonGlowRight;
+      ctx.fillRect(0, 0, W, H);
 
-      const cardW = 380;
-      const cardH = 420;
-      const cardRadius = 34;
-      const innerRadius = 28;
-      const padding = 6;
-      const centerX = 265;
-      const centerY = 315;
-      const angle = -6 * (Math.PI / 180);
-
-      ctx.save();
-      ctx.translate(centerX, centerY);
-      ctx.rotate(angle);
-
-      // Card drop shadow
-      ctx.save();
-      ctx.shadowColor = 'rgba(15, 23, 42, 0.16)';
-      ctx.shadowBlur = 40;
-      ctx.shadowOffsetX = 0;
-      ctx.shadowOffsetY = 20;
-
-      // Draw outer white card
-      ctx.fillStyle = '#ffffff';
-      roundRect(ctx, -cardW / 2, -cardH / 2, cardW, cardH, cardRadius);
-      ctx.fill();
-      ctx.restore();
-
-      // Draw crisp white base
-      ctx.fillStyle = '#ffffff';
-      roundRect(ctx, -cardW / 2, -cardH / 2, cardW, cardH, cardRadius);
-      ctx.fill();
-
-      // Clip for inner photo
-      ctx.save();
-      const innerW = cardW - padding * 2;
-      const innerH = cardH - padding * 2;
-      roundRect(ctx, -innerW / 2, -innerH / 2, innerW, innerH, innerRadius);
-      ctx.clip();
-
-      // Draw photo inside clip (centered on upper-middle area)
-      const aspect = img.width / img.height;
-      let drawW = innerW;
-      let drawH = innerW / aspect;
-      if (drawH < innerH) {
-        drawH = innerH;
-        drawW = innerH * aspect;
-      }
-      const drawX = -drawW / 2;
-      const drawY = -innerH / 2 - (drawH - innerH) * 0.28;
-      ctx.drawImage(img, drawX, drawY, drawW, drawH);
-      ctx.restore();
-
-      ctx.restore(); // restore from tilt & translation
-
-      // 3. Right Content
-      const textLeft = 515;
-
-      // Pill badge: theshlok.tech
-      const badgeY = 160;
-      const badgeText = document.getElementById('card-badge').innerText;
-      ctx.font = '500 21px Inter, sans-serif';
-      const badgeMetrics = ctx.measureText(badgeText);
-      const badgeW = badgeMetrics.width + 48;
-      const badgeH = 40;
-
-      ctx.fillStyle = '#e4e7ed';
-      roundRect(ctx, textLeft, badgeY, badgeW, badgeH, 20);
-      ctx.fill();
-
-      ctx.fillStyle = '#334155';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(badgeText, textLeft + 24, badgeY + badgeH / 2 + 1);
-
-      // Title: Shlok Ramteke | AI Engineer \n React & Next.js Developer
-      ctx.fillStyle = '#090a0f';
-      ctx.font = '800 46px "Plus Jakarta Sans", Inter, sans-serif';
-      ctx.textBaseline = 'top';
-      const titleLines = [
-        'Shlok Ramteke | AI Engineer',
-        'React & Next.js Developer'
-      ];
-      let titleY = badgeY + badgeH + 28;
-      const lineHeight = 58;
-      for (const line of titleLines) {
-        ctx.fillText(line, textLeft, titleY);
-        titleY += lineHeight;
+      // Deterministic pseudo-random helper
+      function hash(n) {
+        const s = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+        return s - Math.floor(s);
       }
 
-      // CTA Button: View Portfolio
-      const ctaY = titleY + 24;
-      const ctaText = document.getElementById('card-cta').innerText;
-      ctx.font = '500 22px Inter, sans-serif';
-      const ctaMetrics = ctx.measureText(ctaText);
-      const ctaW = ctaMetrics.width + 72;
-      const ctaH = 54;
+      // Elevation function with pronounced peaks & low cobalt valleys
+      function elevation(x, z) {
+        const ridge1 = Math.sin(x * 0.27 + z * 0.16) * Math.cos(z * 0.22 - x * 0.11);
+        const ridge2 = Math.abs(Math.sin(x * 0.42 - z * 0.26 + 1.2)) * 0.55;
+        const swell = Math.sin(x * 0.13 + 0.6) * Math.cos(z * 0.15) * 0.85;
+        const fine = Math.sin(x * 0.75 + z * 0.62) * 0.15;
+        const peakLeft = Math.exp(-((x + 5.2) * (x + 5.2) * 0.045 + (z - 8.2) * (z - 8.2) * 0.065)) * 2.25;
+        const peakCenter = Math.exp(-((x - 1.2) * (x - 1.2) * 0.055 + (z - 12.5) * (z - 12.5) * 0.055)) * 1.65;
+        const peakRight = Math.exp(-((x - 6.8) * (x - 6.8) * 0.045 + (z - 9.5) * (z - 9.5) * 0.06)) * 2.0;
+        return ridge1 * 0.95 + ridge2 + swell + fine + peakLeft + peakCenter + peakRight - 0.55;
+      }
 
-      ctx.save();
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.38)';
-      ctx.shadowBlur = 22;
-      ctx.shadowOffsetX = 0;
-      ctx.shadowOffsetY = 10;
-      ctx.fillStyle = '#000000';
-      roundRect(ctx, textLeft, ctaY, ctaW, ctaH, 27);
-      ctx.fill();
-      ctx.restore();
+      // Perspective camera projection
+      const camY = 4.9;
+      const camZ = -3.5;
+      const fov = 980;
+      const horizonY = H * 0.21;
 
-      ctx.fillStyle = '#ffffff';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(ctaText, textLeft + 36, ctaY + ctaH / 2);
+      function project(x, y, z) {
+        const dz = z - camZ;
+        if (dz <= 0.4) return null;
+        const scale = fov / dz;
+        const sx = W * 0.5 + x * scale * 1.38;
+        const sy = horizonY + (camY - y) * scale * 0.95;
+        return { x: sx, y: sy, scale, yVal: y, z };
+      }
 
-      return canvas;
-    }
+      const rows = 58;
+      const cols = 108;
+      const zMin = 2.0;
+      const zMax = 28.0;
+      const xMin = -24.0;
+      const xMax = 24.0;
 
-    function roundRect(ctx, x, y, width, height, radius) {
-      ctx.beginPath();
-      ctx.moveTo(x + radius, y);
-      ctx.lineTo(x + width - radius, y);
-      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
-      ctx.lineTo(x + width, y + height - radius);
-      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
-      ctx.lineTo(x + radius, y + height);
-      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
-      ctx.lineTo(x, y + radius);
-      ctx.quadraticCurveTo(x, y, x + radius, y);
-      ctx.closePath();
-    }
-
-    document.getElementById('btn-download').addEventListener('click', async () => {
-      const canvas = await renderToCanvas();
-      const a = document.createElement('a');
-      a.download = 'og-image.png';
-      a.href = canvas.toDataURL('image/png');
-      a.click();
-    });
-
-    document.getElementById('btn-save').addEventListener('click', async () => {
-      const statusEl = document.getElementById('status');
-      statusEl.textContent = 'Rendering and saving...';
-      const canvas = await renderToCanvas();
-      const dataUrl = canvas.toDataURL('image/png');
-      try {
-        const res = await fetch('/api/save-og', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ image: dataUrl })
-        });
-        if (res.ok) {
-          statusEl.textContent = 'Successfully saved to public/og-image.png and public/photo.png!';
-        } else {
-          statusEl.textContent = 'Server response error';
+      // Precompute grid points
+      const grid = [];
+      for (let r = 0; r < rows; r++) {
+        const tz = r / (rows - 1);
+        const z = zMin + tz * (zMax - zMin);
+        const rowPts = [];
+        for (let c = 0; c < cols; c++) {
+          const tx = c / (cols - 1);
+          const x = xMin + tx * (xMax - xMin);
+          const y = elevation(x, z);
+          const p = project(x, y, z);
+          rowPts.push(p);
         }
-      } catch (err) {
-        statusEl.textContent = 'Error saving: ' + err.message;
+        grid.push(rowPts);
       }
+
+      function colorForElev(y, alpha) {
+        // Valleys stay vivid Ice Cobalt (#62b6ff), ridges ignite into Solar Amber (#ff7e36)
+        const norm = Math.max(0, Math.min(1, (y + 0.55) / 2.65));
+        const t = Math.pow(norm, 1.55);
+        const r = Math.round(98 + (255 - 98) * t);
+        const g = Math.round(182 + (126 - 182) * t);
+        const b = Math.round(255 + (54 - 255) * t);
+        return `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+      }
+
+      // Draw longitudinal wireframe ribs (Ice Cobalt vector grid)
+      ctx.lineWidth = 1.25;
+      for (let c = 0; c < cols; c += 2) {
+        for (let r = 0; r < rows - 1; r++) {
+          const p1 = grid[r][c];
+          const p2 = grid[r + 1][c];
+          if (!p1 || !p2) continue;
+          const depthFade = 1 - r / rows;
+          const alpha = 0.09 + depthFade * 0.16;
+          ctx.strokeStyle = colorForElev((p1.yVal + p2.yVal) * 0.5, alpha);
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        }
+      }
+
+      // Draw transverse contour ridges back-to-front with volcanic fill occlusion
+      for (let r = rows - 1; r >= 0; r--) {
+        const depthFade = 1 - r / rows;
+        const rowPts = grid[r];
+
+        ctx.beginPath();
+        let started = false;
+        for (let c = 0; c < cols; c++) {
+          const p = rowPts[c];
+          if (!p) continue;
+          if (!started) {
+            ctx.moveTo(p.x, p.y);
+            started = true;
+          } else {
+            ctx.lineTo(p.x, p.y);
+          }
+        }
+        if (started) {
+          ctx.lineTo(W + 40, H + 40);
+          ctx.lineTo(-40, H + 40);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(6, 7, 11, 0.36)';
+          ctx.fill();
+        }
+
+        ctx.lineWidth = 1.2 + depthFade * 1.5;
+        for (let c = 0; c < cols - 1; c++) {
+          const p1 = rowPts[c];
+          const p2 = rowPts[c + 1];
+          if (!p1 || !p2) continue;
+          const avgY = (p1.yVal + p2.yVal) * 0.5;
+          const elevBoost = Math.max(0, Math.min(1, (avgY + 0.5) / 2.6));
+          const alpha = (0.18 + depthFade * 0.36 + elevBoost * 0.38) * (0.48 + 0.52 * depthFade);
+          ctx.strokeStyle = colorForElev(avgY, Math.min(0.92, alpha));
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        }
+      }
+
+      // Orbital vector particles
+      for (let i = 0; i < 120; i++) {
+        const px = hash(i * 3.1) * W;
+        const py = hash(i * 7.7) * H * 0.88;
+        const radius = 1.2 + hash(i * 11.3) * 2.4;
+        const isAmber = hash(i * 17.9) > 0.5;
+        const alpha = 0.25 + hash(i * 23.1) * 0.55;
+        const col = isAmber ? `rgba(255, 126, 54, ${alpha})` : `rgba(98, 182, 255, ${alpha})`;
+
+        const glow = ctx.createRadialGradient(px, py, 0, px, py, radius * 4.4);
+        glow.addColorStop(0, col);
+        glow.addColorStop(1, 'rgba(6, 7, 11, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(px, py, radius * 4.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = isAmber ? 'rgba(255, 200, 165, 0.92)' : 'rgba(205, 232, 255, 0.92)';
+        ctx.beginPath();
+        ctx.arc(px, py, radius * 0.65, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    drawLatentTerrain();
+
+    function exportCard(mimeType, ext) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = 630;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(document.getElementById('terrain-bg'), 0, 0, 1200, 630);
+      const a = document.createElement('a');
+      a.download = `og-terrain-backdrop.${ext}`;
+      a.href = canvas.toDataURL(mimeType, 0.92);
+      a.click();
+    }
+
+    document.getElementById('btn-download-png').addEventListener('click', () => {
+      exportCard('image/png', 'png');
     });
 
-    // Auto-render to verify on load
-    window.addEventListener('load', () => {
-      renderToCanvas();
+    document.getElementById('btn-download-jpg').addEventListener('click', () => {
+      exportCard('image/jpeg', 'jpeg');
     });
   </script>
 </body>

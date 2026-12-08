@@ -159,8 +159,8 @@ export function MetaTags() {
       setMetaTag('og:locale', 'en_US', 'property');
       setMetaTag('og:image', `${normalizedUrl}og-image.jpeg`, 'property');
       setMetaTag('og:image:type', 'image/jpeg', 'property');
-      setMetaTag('og:image:width', '1376', 'property');
-      setMetaTag('og:image:height', '768', 'property');
+      setMetaTag('og:image:width', '1200', 'property');
+      setMetaTag('og:image:height', '630', 'property');
       setMetaTag('og:image:alt', metadata.title, 'property');
     }
 
