@@ -48,8 +48,8 @@ const SERVICES: Service[] = [
     stack: ['React', 'Next.js 14', 'TypeScript', 'Tailwind CSS', 'FFmpeg WASM', 'WebAssembly', 'Radix UI'],
     status: 'live',
     image: '/convertzone.png',
-    width: 2400,
-    height: 1582,
+    width: 1200,
+    height: 791,
     links: {
       demo: 'https://convertzone.vercel.app/',
       code: 'https://github.com/ShlokRamteke/convert-zone',
