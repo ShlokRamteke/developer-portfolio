@@ -3,8 +3,8 @@
 > Portfolio and live systems showcase of Shlok Ramteke, an Agentic AI & RAG Systems Engineer based in Bengaluru, India (M.Tech, IIT Kharagpur; B.Tech, IIT Gandhinagar). Focuses on autonomous multi-agent workflows, advanced retrieval-augmented generation (RAG), and full-stack production web applications.
 
 ## Full Context
-- [Complete Technical Profile & Project Details](https://theshlok.tech/llms-full.txt): Single-file overview of live systems, architecture stacks, capabilities, academic credentials, and contact channels.
-- [Portfolio Homepage](https://theshlok.tech/): Interactive 3D spatial portfolio and live deployment showcase.
+- [Complete Technical Profile & Project Details](https://www.theshlok.tech/llms-full.txt): Single-file overview of live systems, architecture stacks, capabilities, academic credentials, and contact channels.
+- [Portfolio Homepage](https://www.theshlok.tech/): Interactive 3D spatial portfolio and live deployment showcase.
 
 ## Live AI & Full-Stack Systems
 - [CipherForm](https://cipherforms.vercel.app): Privacy-first form builder and conversational RAG analytics engine with zero-knowledge AES-256-GCM field encryption and Google Gemini vector retrieval with SSE streaming citations. ([Source](https://github.com/ShlokRamteke/cipherForms))
@@ -22,5 +22,5 @@
 ## Profiles & Contact
 - [GitHub](https://github.com/ShlokRamteke)
 - [LinkedIn](https://linkedin.com/in/shlok-ramteke)
-- [Contact Form](https://theshlok.tech/#contact)
-- [Sitemap](https://theshlok.tech/sitemap.xml)
+- [Contact Form](https://www.theshlok.tech/#contact)
+- [Sitemap](https://www.theshlok.tech/sitemap.xml)
