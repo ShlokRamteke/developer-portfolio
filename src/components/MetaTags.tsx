@@ -192,7 +192,7 @@ export function MetaTags() {
       ? websiteUrl.endsWith('/')
         ? websiteUrl
         : `${websiteUrl}/`
-      : 'https://theshlok.tech/';
+      : 'https://www.theshlok.tech/';
     setLinkTag('canonical', canonicalBase);
 
     setLinkTag('icon', '/favicon.ico');

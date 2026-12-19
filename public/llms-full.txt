@@ -1,9 +1,9 @@
 # Shlok Ramteke — Complete Technical Profile
 
-URL: https://theshlok.tech/
+URL: https://www.theshlok.tech/
 Location: Bengaluru, India
 Primary Role Focus: Agentic AI Engineer, Multi-Agent Systems, Advanced RAG, Full-Stack Software Engineering
-Status: Open to full-time AI / Software Engineering roles, builds, and collaborations (replies within 24h via https://theshlok.tech/#contact)
+Status: Open to full-time AI / Software Engineering roles, builds, and collaborations (replies within 24h via https://www.theshlok.tech/#contact)
 
 ---
 
@@ -87,7 +87,7 @@ CipherForm encrypts form payloads using zero-knowledge AES-256-GCM field encrypt
 ConvertZone runs FFmpeg compiled to WebAssembly directly in the browser inside a Next.js 14 and TypeScript interface, allowing users to convert, trim, compress, and extract audio from 4K videos and images locally without uploading files to a backend server.
 
 ### How can recruiters or engineering teams contact Shlok Ramteke?
-Recruiters and engineering teams can submit a topic-tagged inquiry (Full-Time Role, AI / RAG Build, Advisory, or Collaboration) at https://theshlok.tech/#contact or connect via GitHub (https://github.com/ShlokRamteke) and LinkedIn (https://linkedin.com/in/shlok-ramteke). Inquiries receive a reply within 24 hours.
+Recruiters and engineering teams can submit a topic-tagged inquiry (Full-Time Role, AI / RAG Build, Advisory, or Collaboration) at https://www.theshlok.tech/#contact or connect via GitHub (https://github.com/ShlokRamteke) and LinkedIn (https://linkedin.com/in/shlok-ramteke). Inquiries receive a reply within 24 hours.
 
 ---
 
